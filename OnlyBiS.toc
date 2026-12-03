@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: Only BiS
+## Notes: Phase 1 best in slot lists for WoW Forever with sources, waypoints, quest chains and Dungeon Journal highlights.
+## Notes-deDE: Best-in-Slot-Listen für Phase 1 auf WoW Forever, mit Quellen, Wegpunkten, Questreihen und Hinweisen im Dungeonjournal.
+## Author: Catto
+## Version: 0.1.0
+## IconTexture: Interface\Icons\INV_10_Specialization_ProfessionBook_Tailoring_Color2
+## SavedVariablesPerCharacter: OnlyBiSCharDB
+## OptionalDeps: ForeverDungeonJournal, TomTom
+
+Locale.lua
+Data\Paladin.lua
+Data\Shaman.lua
+Core.lua
+Tooltip.lua
+Window.lua
+PaperDoll.lua

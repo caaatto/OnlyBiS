@@ -1,0 +1,39 @@
+# Only BiS
+
+Die einzige BiS-Liste, die du je brauchst: Best-in-Slot-Ausrüstung für Phase 1 auf WoW Forever, mit Quellen, Wegpunkten, Questreihen und Hinweisen im Dungeonjournal.
+
+English version: [README.md](README.md)
+
+## Unterstützte Spezialisierungen
+
+- Heilig-Paladin
+- Verstärker-Schamane
+
+Die Liste richtet sich automatisch nach deiner Klasse. Weitere Klassen und Spezialisierungen folgen. Charaktere anderer Klassen sehen vom Addon nichts.
+
+## Funktionen
+
+- **Ausrüstungsfenster** (`/bis`): jeder Slot mit seinen BiS-, Great-, Good- und Option-Items, was du angelegt hast und was noch fehlt. Ringe und Schmuckstücke zählen zwei Plätze.
+- **Quelle für jedes Item**: Boss und Dungeon, Händler und Preis, Ehre und Marken, Ruf, hergestellte Items mit Rezept und Reagenzien, Quests mit kompletter Questreihe und deinem Fortschritt.
+- **Wegpunkte** per Klick (Blizzard-Wegpunkt, TomTom falls installiert).
+- **Planansicht**: alles, was dir noch fehlt, nach Ort gruppiert, damit du einen Dungeon oder Händler nach dem anderen abarbeiten kannst. Items in Taschen oder Bank stehen oben.
+- **Taschen und Bank**: Items in Taschen oder Bank zählen als vorhanden. Die Bank merkt sich das Addon, sobald du sie einmal geöffnet hast.
+- **Tooltips**: jedes Listen-Item zeigt Rang, Quelle und Preis. Rezepte für hergestellte Listen-Items sagen, welches Item sie herstellen.
+- **Markierungen im Charakterfenster**: Haken oder Warte-Symbol an jedem Slot.
+- **Hinweise im Dungeonjournal** (mit dem Addon DungeonJournal): Bosse, Beutezeilen und der Tracker im Dungeon leuchten, wenn sie etwas droppen, das du noch brauchst, auch Rezepte für hergestellte Ausrüstung.
+- **Jetzt kaufbar**: ein Slot leuchtet, wenn du genug Münzen oder Ehre für sein bestes fehlendes Item hast.
+- **Tier 0.5**: die Questreihe, die Tier-0-Teile für jeden Schritt, welche Kiste du wählen sollst und was du sonst mitbringen musst.
+- **Verzauberungen** je Slot, getrennt nach selbst machbar und von anderen Spielern.
+- **Filter** für PvP-, Ruf-, Handwerks-, Münz- und Quest-Items und zum Ausblenden schlechterer Items.
+
+## Befehle
+
+`/bis` öffnet das Fenster. `/bis plan`, `/bis pvp`, `/bis rep`, `/bis craft`, `/bis coins`, `/bis quests`, `/bis worse`, `/bis glow`, `/bis doll`, `/bis minimap`, `/bis help`.
+
+## Quellen und Dank
+
+Die Itemlisten folgen den BiS-Guides von Wowhead für WoW Forever, Phase 1. Quellen, Wegpunkte und Questreihen beruhen auf Daten aus [GearQuest Forever](https://www.curseforge.com/projects/1698950) von Henrik8210 und DungeonJournal von Exehn. Danke an beide. Wenn dir eine falsche Quelle oder ein fehlendes Item auffällt, mach bitte ein Issue auf.
+
+## Lizenz
+
+Only BiS hat eine eigene Lizenz, siehe `LICENSE`. Du darfst es frei nutzen, den Quelltext lesen und forken, es für dich ändern und Beiträge schicken. Das Addon oder eine geänderte Fassung anderswo zu veröffentlichen ist nicht erlaubt, solange das Projekt gepflegt wird, also innerhalb von zwölf Monaten nach dem letzten Release oder innerhalb eines Monats, nachdem ein Spielupdate das Addon komplett lahmgelegt hat. Danach dürfen geänderte Fassungen unter anderem Namen mit Link hierher veröffentlicht werden. Das Addon oder einen Fork zu verkaufen oder hinter eine Bezahlschranke zu stellen ist nie erlaubt.

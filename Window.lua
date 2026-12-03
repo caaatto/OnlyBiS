@@ -1,0 +1,831 @@
+local addonName, HB = ...
+if HB.off then return end
+local L = HB.L
+
+local Window = {}
+HB.Window = Window
+
+local WIDTH, HEIGHT = 760, 520
+local LEFT_W = 200
+local TOP = 56
+local DETAIL_W = WIDTH - LEFT_W - 4 - 4 - 6 - 6 - 30
+local PLAN_W = WIDTH - 4 - 6 - 6 - 30
+local SLOT_NAMES = {
+    [1] = "HeadSlot", [2] = "NeckSlot", [3] = "ShoulderSlot", [15] = "BackSlot", [5] = "ChestSlot",
+    [9] = "WristSlot", [10] = "HandsSlot", [6] = "WaistSlot", [7] = "LegsSlot", [8] = "FeetSlot",
+    [11] = "Finger0Slot", [13] = "Trinket0Slot", [16] = "MainHandSlot", [17] = "SecondaryHandSlot", [18] = "RangedSlot",
+}
+
+local frame, left, right, planInset, detail, plan
+local slotRows, cards, groups = {}, {}, {}
+local selected = "HEAD"
+local view = "gear"
+local expanded = {}
+
+local function text(parent, font)
+    local fs = parent:CreateFontString(nil, "OVERLAY", font or "GameFontHighlight")
+    fs:SetJustifyH("LEFT")
+    return fs
+end
+
+local function panelButton(parent, label, onClick)
+    local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
+    b:SetText(label)
+    b:SetHeight(22)
+    local fs = b:GetFontString()
+    b:SetWidth(math.max(70, (fs and fs:GetStringWidth() or 50) + 24))
+    b:SetScript("OnClick", onClick)
+    return b
+end
+
+local function hideTooltip()
+    GameTooltip:Hide()
+end
+
+local function itemEnter(self)
+    local en = self.enchant
+    if en then
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        if en.item then
+            GameTooltip:SetItemByID(en.item)
+        elseif en.spell then
+            GameTooltip:SetSpellByID(en.spell)
+        end
+        GameTooltip:Show()
+        return
+    end
+    if not self.entry then return end
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:SetItemByID(HB:ItemID(self.entry))
+    GameTooltip:Show()
+end
+
+local function itemClick(self)
+    local link
+    if self.enchant then
+        link = HB:EnchantLink(self.enchant)
+    else
+        link = self.entry and HB:Link(self.entry)
+    end
+    if link and HandleModifiedItemClick then HandleModifiedItemClick(link) end
+end
+
+local function slotTexture(inv)
+    local name = SLOT_NAMES[inv]
+    if not name or not GetInventorySlotInfo then return nil end
+    local ok, _, texture = pcall(GetInventorySlotInfo, name)
+    return ok and texture or nil
+end
+
+local FILTERS = {
+    { "pvp", "PvP items", "Show items that need honor or battleground marks." },
+    { "rep", "Reputation items", "Show items that need a reputation standing." },
+    { "craft", "Profession items", "Show crafted items. Enchants are always listed, any enchanter can apply them." },
+    { "coins", "Coin items", "Show items bought with Tarnished Undermine Real." },
+    { "quests", "Quest items", "Show items and enchants you get from quests, Tier 0.5 included." },
+    { "hideWorse", "Hide worse items", "Only list items up to the best one you already own." },
+    { "tooltip", "Tooltips", "Add the BiS rank and source to item tooltips." },
+    { "journalGlow", "Dungeon Journal glow", "Bosses and loot that still drop BiS or Great items for you glow in the Dungeon Journal." },
+}
+
+local function filterMenu(owner)
+    if not (MenuUtil and MenuUtil.CreateContextMenu) then return end
+    MenuUtil.CreateContextMenu(owner, function(_, root)
+        for _, f in ipairs(FILTERS) do
+            local key, label, tip = f[1], L[f[2]], L[f[3]]
+            local item = root:CreateCheckbox(label, function() return HB.db[key] and true or false end, function()
+                HB.db[key] = not HB.db[key]
+                HB:Changed()
+            end)
+            if item and item.SetTooltip then
+                item:SetTooltip(function(tooltip)
+                    GameTooltip_SetTitle(tooltip, label)
+                    GameTooltip_AddNormalLine(tooltip, tip)
+                end)
+            end
+        end
+    end)
+end
+
+local function newSlotRow(index, slot)
+    local row = CreateFrame("Button", nil, left)
+    row:SetHeight(28)
+    row:SetPoint("TOPLEFT", left, "TOPLEFT", 4, -5 - (index - 1) * 29)
+    row:SetPoint("RIGHT", left, "RIGHT", -4, 0)
+    row.slot = slot
+    row.sel = row:CreateTexture(nil, "BACKGROUND")
+    row.sel:SetAllPoints()
+    row.sel:SetTexture("Interface\\QuestFrame\\UI-QuestLogTitleHighlight")
+    row.sel:SetBlendMode("ADD")
+    row.sel:SetVertexColor(1, 0.82, 0, 0.55)
+    row.sel:Hide()
+    row.buy = row:CreateTexture(nil, "BACKGROUND")
+    row.buy:SetAllPoints()
+    row.buy:SetTexture("Interface\\QuestFrame\\UI-QuestLogTitleHighlight")
+    row.buy:SetBlendMode("ADD")
+    row.buy:SetVertexColor(0.2, 1, 0.3, 0.7)
+    row.buy:Hide()
+    row.pulse = row:CreateAnimationGroup()
+    row.pulse:SetLooping("BOUNCE")
+    local fade = row.pulse:CreateAnimation("Alpha")
+    fade:SetTarget(row.buy)
+    fade:SetFromAlpha(1)
+    fade:SetToAlpha(0.25)
+    fade:SetDuration(0.8)
+    row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+    row.icon = row:CreateTexture(nil, "ARTWORK")
+    row.icon:SetSize(24, 24)
+    row.icon:SetPoint("LEFT", 2, 0)
+    row.name = text(row, "GameFontNormal")
+    row.name:SetPoint("TOPLEFT", row.icon, "TOPRIGHT", 6, 0)
+    row.name:SetText(L[slot.label])
+    row.sub = text(row, "GameFontHighlightSmall")
+    row.sub:SetPoint("BOTTOMLEFT", row.icon, "BOTTOMRIGHT", 6, 0)
+    row.sub:SetPoint("RIGHT", row, "RIGHT", -22, 0)
+    row.sub:SetWordWrap(false)
+    row.mark = row:CreateTexture(nil, "OVERLAY")
+    row.mark:SetSize(16, 16)
+    row.mark:SetPoint("RIGHT", -4, 0)
+    row:SetScript("OnClick", function()
+        selected = slot.key
+        Window:Refresh()
+    end)
+    return row
+end
+
+local function newCard()
+    local c = CreateFrame("Button", nil, detail)
+    c:SetWidth(DETAIL_W)
+    c.bg = c:CreateTexture(nil, "BACKGROUND")
+    c.bg:SetAllPoints()
+    c.bg:SetColorTexture(1, 1, 1, 0.045)
+    c.stripe = c:CreateTexture(nil, "BORDER")
+    c.stripe:SetWidth(3)
+    c.stripe:SetPoint("TOPLEFT")
+    c.stripe:SetPoint("BOTTOMLEFT")
+    c.iconButton = CreateFrame("Button", nil, c)
+    c.iconButton:SetSize(34, 34)
+    c.iconButton:SetPoint("TOPLEFT", 9, -6)
+    c.iconButton:SetScript("OnEnter", itemEnter)
+    c.iconButton:SetScript("OnLeave", hideTooltip)
+    c.iconButton:SetScript("OnClick", itemClick)
+    c.icon = c.iconButton:CreateTexture(nil, "ARTWORK")
+    c.icon:SetAllPoints()
+    c.border = c.iconButton:CreateTexture(nil, "OVERLAY")
+    c.border:SetTexture("Interface\\Common\\WhiteIconFrame")
+    c.border:SetAllPoints()
+    c.name = text(c, "GameFontNormal")
+    c.name:SetPoint("TOPLEFT", c.iconButton, "TOPRIGHT", 8, -1)
+    c.name:SetWordWrap(false)
+    c.rank = text(c, "GameFontNormalSmall")
+    c.rank:SetPoint("TOPLEFT", c.name, "BOTTOMLEFT", 0, -3)
+    c.rank:SetWordWrap(false)
+    c.source = text(c, "GameFontHighlightSmall")
+    c.source:SetPoint("TOPLEFT", c.rank, "BOTTOMLEFT", 0, -3)
+    c.source:SetWidth(DETAIL_W - 62)
+    c.info = text(c, "GameFontHighlightSmall")
+    c.info:SetPoint("TOPLEFT", c.source, "BOTTOMLEFT", 0, -3)
+    c.info:SetWidth(DETAIL_W - 62)
+    c.info:SetJustifyV("TOP")
+    c.info:SetSpacing(2)
+    c.info:SetTextColor(0.75, 0.75, 0.75)
+    c.wp = panelButton(c, L["Waypoint"], function(self)
+        local p = self:GetParent()
+        HB:SetWaypoint(HB:Field(p.enchant or p.entry, "spot"))
+    end)
+    c.journal = panelButton(c, L["Journal"], function(self)
+        local p = self:GetParent()
+        if p.enchant then HB:OpenEnchantJournal(p.enchant) else HB:OpenJournal(p.entry) end
+    end)
+    c.quests = panelButton(c, L["Quests"], function(self)
+        local e = self:GetParent().entry
+        expanded[e] = not expanded[e]
+        Window:Refresh()
+    end)
+    c.steps = {}
+    c:SetScript("OnEnter", itemEnter)
+    c:SetScript("OnLeave", hideTooltip)
+    c:SetScript("OnClick", itemClick)
+    return c
+end
+
+local function stepEnter(self)
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:SetText(self.questName or "", 1, 1, 1)
+    GameTooltip:AddLine(L["Click a step to set a waypoint to the start."], nil, nil, nil, true)
+    GameTooltip:Show()
+end
+
+local function stepClick(self)
+    local c = self:GetParent()
+    HB:SetWaypoint(HB:Field(c.entry, "spot"))
+end
+
+local function step(c, i)
+    local s = c.steps[i]
+    if s then return s end
+    s = CreateFrame("Button", nil, c)
+    s:SetHeight(15)
+    s:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+    s.label = text(s, "GameFontHighlightSmall")
+    s.label:SetPoint("LEFT", 2, 0)
+    s.label:SetPoint("RIGHT", -2, 0)
+    s.label:SetWordWrap(false)
+    s:SetScript("OnEnter", stepEnter)
+    s:SetScript("OnLeave", hideTooltip)
+    s:SetScript("OnClick", stepClick)
+    c.steps[i] = s
+    return s
+end
+
+local function stateText(state)
+    if state == "equipped" then return "|cff40ff40" .. L["Equipped"] .. "|r" end
+    if state == "owned" then return "|cffffd200" .. L["In your bags"] .. "|r" end
+    if state == "bank" then return "|cffffd200" .. L["In your bank"] .. "|r" end
+    return ""
+end
+
+local function placeButtons(c, list)
+    local prev
+    local width = 0
+    for _, b in ipairs({ c.wp, c.journal, c.quests }) do b:Hide() end
+    for _, b in ipairs(list) do
+        b:ClearAllPoints()
+        if prev then b:SetPoint("RIGHT", prev, "LEFT", -3, 0) else b:SetPoint("TOPRIGHT", c, "TOPRIGHT", -6, -6) end
+        b:Show()
+        width = width + (b:GetWidth() or 70) + 3
+        prev = b
+    end
+    local w = math.max(80, DETAIL_W - 51 - 8 - width)
+    c.name:SetWidth(w)
+    c.rank:SetWidth(w)
+end
+
+local function cardHeight(c, lines)
+    local h = 6 + 14 + 3 + 12 + 3 + c.source:GetStringHeight()
+    if lines > 0 then h = h + 3 + c.info:GetStringHeight() end
+    return math.max(h, 40) + 6
+end
+
+local function fillEnchant(c, en, y)
+    c.entry = nil
+    c.iconButton.entry = nil
+    c.enchant = en
+    c.iconButton.enchant = en
+    c.icon:SetTexture(HB:EnchantIcon(en))
+    c.border:SetVertexColor(0.1, 1, 0.1)
+    c.name:SetText(HB:EnchantName(en))
+    c.name:SetTextColor(0.1, 1, 0.1)
+    c.rank:SetText("|cff1aff1a" .. L["Enchant"] .. "|r")
+    c.stripe:SetColorTexture(0.1, 1, 0.1, 0.9)
+    c.source:SetText(HB:EnchantSource(en))
+    local lines = HB:EnchantLines(en)
+    c.info:SetText(table.concat(lines, "\n"))
+    c.info:SetShown(#lines > 0)
+    for _, s in ipairs(c.steps) do s:Hide() end
+    local buttons = {}
+    if HB:Field(en, "spot") then buttons[#buttons + 1] = c.wp end
+    if HB:EnchantHasJournal(en) then buttons[#buttons + 1] = c.journal end
+    placeButtons(c, buttons)
+    local h = cardHeight(c, #lines)
+    c:SetHeight(h)
+    c:ClearAllPoints()
+    c:SetPoint("TOPLEFT", detail, "TOPLEFT", 0, -y)
+    c:Show()
+    return h
+end
+
+local function fillCard(c, e, y)
+    c.entry = e
+    c.iconButton.entry = e
+    c.enchant = nil
+    c.iconButton.enchant = nil
+    local r, g, b = HB:QualityColor(e)
+    c.icon:SetTexture(HB:Icon(e))
+    c.border:SetVertexColor(r, g, b)
+    c.name:SetText(HB:Name(e))
+    c.name:SetTextColor(r, g, b)
+    local state = stateText(HB:State(e))
+    c.rank:SetText(HB:RankText(e.rank) .. (state ~= "" and ("|cff808080  |r" .. state) or ""))
+    local rc = HB.RANK_COLORS[e.rank] or HB.RANK_COLORS[4]
+    c.stripe:SetColorTexture(rc[1], rc[2], rc[3], 0.9)
+    c.source:SetText(HB:SourceText(e))
+    local lines = HB:CostLines(e)
+    c.info:SetText(table.concat(lines, "\n"))
+    c.info:SetShown(#lines > 0)
+    local chain = HB:Field(e, "chain")
+    local buttons = {}
+    if HB:Field(e, "spot") then buttons[#buttons + 1] = c.wp end
+    if HB:HasJournal(e) then buttons[#buttons + 1] = c.journal end
+    if chain then buttons[#buttons + 1] = c.quests end
+    placeButtons(c, buttons)
+    local h = cardHeight(c, #lines)
+    for _, s in ipairs(c.steps) do s:Hide() end
+    if chain and expanded[e] then
+        local nextFound = false
+        for i, q in ipairs(chain) do
+            local s = step(c, i)
+            local st = HB:ChainState(q[1])
+            local prefix
+            if st == "done" then
+                prefix = "|T" .. HB.READY .. ":12|t |cff40ff40"
+            elseif st == "active" then
+                prefix = "|TInterface\\GossipFrame\\ActiveQuestIcon:12|t |cffffd200"
+                nextFound = true
+            elseif not nextFound then
+                prefix = "|TInterface\\GossipFrame\\AvailableQuestIcon:12|t |cffffd200"
+                nextFound = true
+            else
+                prefix = "|TInterface\\GossipFrame\\AvailableQuestIcon:12|t |cff9d9d9d"
+            end
+            s.questName = q[2]
+            s.label:SetText(prefix .. i .. ". " .. q[2] .. "|r")
+            s:ClearAllPoints()
+            s:SetPoint("TOPLEFT", c, "TOPLEFT", 51, -h)
+            s:SetPoint("RIGHT", c, "RIGHT", -8, 0)
+            s:Show()
+            h = h + 15
+        end
+        h = h + 4
+    end
+    c:SetHeight(h)
+    c:ClearAllPoints()
+    c:SetPoint("TOPLEFT", detail, "TOPLEFT", 0, -y)
+    c:Show()
+    return h
+end
+
+local function equippedLine(slot)
+    local parts = {}
+    for _, inv in ipairs(slot.inv) do
+        local link = HB.Plain(GetInventoryItemLink("player", inv))
+        if link then parts[#parts + 1] = link end
+    end
+    if #parts == 0 then return L["Nothing equipped"] end
+    return L["Equipped: %s"]:format(table.concat(parts, ", "))
+end
+
+Window.rows = slotRows
+
+local function refreshGear()
+    for _, row in ipairs(slotRows) do
+        local slot = row.slot
+        local r = HB:Evaluate(slot)
+        row.icon:SetTexture(GetInventoryItemTexture("player", slot.inv[1]) or slotTexture(slot.inv[1]))
+        row.sel:SetShown(selected == slot.key)
+        row.mark:Show()
+        local buy = not r.done and HB:Buyable(slot)
+        row.buy:SetShown(buy and true or false)
+        if buy and not row.pulse:IsPlaying() then row.pulse:Play() end
+        if not buy and row.pulse:IsPlaying() then row.pulse:Stop() end
+        if buy then
+            row.sub:SetText("|cff40ff40" .. L["You can buy it now"] .. "|r")
+            row.mark:SetTexture(HB.READY)
+        elseif r.done then
+            row.sub:SetText("|cff40ff40" .. L["Best available"] .. "|r")
+            row.mark:SetTexture(HB.READY)
+        elseif #r.top == 0 then
+            row.sub:SetText("")
+            row.mark:Hide()
+        elseif r.best then
+            row.sub:SetText(HB:RankText(r.best) .. "|cffbbbbbb, " .. L["Upgrade available"] .. "|r")
+            row.mark:SetTexture(HB.WAITING)
+        elseif GetInventoryItemID("player", slot.inv[1]) then
+            row.sub:SetText("|cffbbbbbb" .. L["Not on the list"] .. "|r")
+            row.mark:SetTexture(HB.WAITING)
+        else
+            row.sub:SetText("|cffbbbbbb" .. L["Nothing equipped"] .. "|r")
+            row.mark:SetTexture(HB.WAITING)
+        end
+    end
+    local slot = HB.slotByKey[selected]
+    detail.title:SetText(L[slot.label])
+    detail.equipped:SetText(equippedLine(slot))
+    local r = HB:Evaluate(slot)
+    local y = 40
+    for _, c in ipairs(cards) do c:Hide() end
+    local n = 0
+    local function card()
+        n = n + 1
+        local c = cards[n]
+        if not c then
+            c = newCard()
+            cards[n] = c
+        end
+        return c
+    end
+    for _, e in ipairs(HB.db.hideWorse and r.visible or r.shown) do
+        y = y + fillCard(card(), e, y) + 4
+    end
+    local own, others = {}, {}
+    for _, en in ipairs(HB.enchantsBySlot[slot.key] or {}) do
+        if HB:EnchantShown(en) then
+            local list = HB:EnchantSelf(en) and own or others
+            list[#list + 1] = en
+        end
+    end
+    detail.selfTitle:Hide()
+    detail.otherTitle:Hide()
+    if #own + #others > 0 then
+        detail.enchantTitle:ClearAllPoints()
+        detail.enchantTitle:SetPoint("TOPLEFT", detail, "TOPLEFT", 4, -(y + 4))
+        detail.enchantTitle:Show()
+        y = y + 24
+        for _, part in ipairs({ { detail.selfTitle, own }, { detail.otherTitle, others } }) do
+            local title, list = part[1], part[2]
+            if #list > 0 then
+                title:ClearAllPoints()
+                title:SetPoint("TOPLEFT", detail, "TOPLEFT", 6, -y)
+                title:Show()
+                y = y + 16
+                for _, en in ipairs(list) do
+                    y = y + fillEnchant(card(), en, y) + 4
+                end
+                y = y + 4
+            end
+        end
+    else
+        detail.enchantTitle:Hide()
+    end
+    detail.hint:ClearAllPoints()
+    detail.hint:SetPoint("TOPLEFT", detail, "TOPLEFT", 4, -(y + 4))
+    detail:SetHeight(y + 30)
+end
+
+local function placeKey(e)
+    local state = HB:State(e)
+    if state == "owned" then return "bags", L["Already in your bags"], nil, nil end
+    if state == "bank" then return "bank", L["Already in your bank"], nil, nil end
+    if e.t05 then return "t05", L["Tier 0.5 quest chain"], HB:Field(e, "spot"), e end
+    if e.dungeon then return "d:" .. e.dungeon, e.dungeon, HB:Field(e, "spot"), e end
+    local npc = HB:Field(e, "npc")
+    if e.kind == "pvp" then return "pvp", L["Honor vendor: %s"]:format(npc or ""), HB:Field(e, "spot"), e end
+    if e.kind == "vendor" then return "v:" .. (npc or e.id), HB:SourceText(e), HB:Field(e, "spot"), e end
+    return "x:" .. e.id, HB:SourceText(e), HB:Field(e, "spot"), e
+end
+
+function HB:Plan()
+    local list, byKey = {}, {}
+    for _, slot in ipairs(self.SLOTS) do
+        local r = self:Evaluate(slot)
+        for _, e in ipairs(r.goals) do
+            local key, title, spot, journalEntry = placeKey(e)
+            local g = byKey[key]
+            if not g then
+                g = { key = key, title = title, spot = spot, journal = journalEntry, items = {} }
+                byKey[key] = g
+                list[#list + 1] = g
+            end
+            g.items[#g.items + 1] = e
+        end
+    end
+    table.sort(list, function(a, b)
+        local pa = a.key == "bags" and 0 or a.key == "bank" and 1 or 2
+        local pb = b.key == "bags" and 0 or b.key == "bank" and 1 or 2
+        if pa ~= pb then return pa < pb end
+        if #a.items ~= #b.items then return #a.items > #b.items end
+        return a.title < b.title
+    end)
+    return list
+end
+
+local function groupLine(g, i)
+    local line = g.lines[i]
+    if line then return line end
+    line = CreateFrame("Button", nil, g)
+    line:SetHeight(20)
+    line:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+    line.icon = line:CreateTexture(nil, "ARTWORK")
+    line.icon:SetSize(18, 18)
+    line.icon:SetPoint("LEFT", 2, 0)
+    line.label = text(line, "GameFontHighlight")
+    line.label:SetPoint("LEFT", line.icon, "RIGHT", 6, 0)
+    line.label:SetWordWrap(false)
+    line.detail = text(line, "GameFontHighlightSmall")
+    line.detail:SetJustifyH("RIGHT")
+    line.detail:SetPoint("RIGHT", -6, 0)
+    line.detail:SetTextColor(0.75, 0.75, 0.75)
+    line:SetScript("OnEnter", itemEnter)
+    line:SetScript("OnLeave", hideTooltip)
+    line:SetScript("OnClick", itemClick)
+    g.lines[i] = line
+    return line
+end
+
+local function newGroup()
+    local g = CreateFrame("Frame", nil, plan)
+    g:SetWidth(PLAN_W)
+    g.bg = g:CreateTexture(nil, "BACKGROUND")
+    g.bg:SetAllPoints()
+    g.bg:SetColorTexture(1, 1, 1, 0.045)
+    g.title = text(g, "GameFontNormal")
+    g.title:SetPoint("TOPLEFT", 10, -9)
+    g.count = text(g, "GameFontDisableSmall")
+    g.count:SetPoint("LEFT", g.title, "RIGHT", 8, 0)
+    g.wp = panelButton(g, L["Waypoint"], function(self)
+        HB:SetWaypoint(self:GetParent().spot)
+    end)
+    g.journal = panelButton(g, L["Journal"], function(self)
+        HB:OpenJournal(self:GetParent().entry)
+    end)
+    g.lines = {}
+    return g
+end
+
+local function refreshPlan()
+    local list = HB:Plan()
+    for _, g in ipairs(groups) do g:Hide() end
+    local y = 4
+    if #list == 0 then
+        plan.empty:Show()
+    else
+        plan.empty:Hide()
+    end
+    for gi, data in ipairs(list) do
+        local g = groups[gi]
+        if not g then
+            g = newGroup()
+            groups[gi] = g
+        end
+        g.spot = data.spot
+        g.entry = data.journal
+        g.title:SetText(data.title)
+        g.count:SetText(L["%d items"]:format(#data.items))
+        g.wp:ClearAllPoints()
+        g.journal:ClearAllPoints()
+        local prev
+        g.wp:Hide()
+        g.journal:Hide()
+        if data.spot then
+            g.wp:SetPoint("TOPRIGHT", -6, -5)
+            g.wp:Show()
+            prev = g.wp
+        end
+        if data.journal and HB:HasJournal(data.journal) then
+            if prev then g.journal:SetPoint("RIGHT", prev, "LEFT", -3, 0) else g.journal:SetPoint("TOPRIGHT", -6, -5) end
+            g.journal:Show()
+        end
+        for _, line in ipairs(g.lines) do line:Hide() end
+        local h = 30
+        for i, e in ipairs(data.items) do
+            local line = groupLine(g, i)
+            line.entry = e
+            line.icon:SetTexture(HB:Icon(e))
+            local r, gg, b = HB:QualityColor(e)
+            line.label:SetText(HB:Name(e))
+            line.label:SetTextColor(r, gg, b)
+            local where = e.dungeon and e.boss or nil
+            if where == "Trash" then where = L["Trash"] elseif where == "Several bosses" then where = L["Several bosses"] end
+            line.detail:SetText((where and (where .. "   ") or "") .. HB:SlotLabel(e.slot) .. "   " .. HB:RankText(e.rank))
+            line:ClearAllPoints()
+            line:SetPoint("TOPLEFT", g, "TOPLEFT", 10, -h)
+            line:SetPoint("RIGHT", g, "RIGHT", -6, 0)
+            line:Show()
+            h = h + 20
+        end
+        h = h + 6
+        g:SetHeight(h)
+        g:ClearAllPoints()
+        g:SetPoint("TOPLEFT", plan, "TOPLEFT", 0, -y)
+        g:Show()
+        y = y + h + 4
+    end
+    plan:SetHeight(y + 10)
+end
+
+local function setView(v)
+    view = v
+    local gear = v == "gear"
+    left:SetShown(gear)
+    right:SetShown(gear)
+    planInset:SetShown(not gear)
+    if gear then
+        frame.gearTab:LockHighlight()
+        frame.planTab:UnlockHighlight()
+    else
+        frame.planTab:LockHighlight()
+        frame.gearTab:UnlockHighlight()
+    end
+end
+
+local function scrollArea(parent, width)
+    local scroll = CreateFrame("ScrollFrame", nil, parent, "ScrollFrameTemplate")
+    scroll:SetPoint("TOPLEFT", 6, -6)
+    scroll:SetPoint("BOTTOMRIGHT", -28, 6)
+    local content = CreateFrame("Frame", nil, scroll)
+    content:SetSize(width, 10)
+    scroll:SetScrollChild(content)
+    return content, scroll
+end
+
+local function build()
+    frame = CreateFrame("Frame", addonName .. "Frame", UIParent, "ButtonFrameTemplate")
+    frame:Hide()
+    frame:SetSize(WIDTH, HEIGHT)
+    frame:SetPoint("CENTER")
+    frame:SetFrameStrata("HIGH")
+    frame:SetToplevel(true)
+    frame:SetClampedToScreen(true)
+    frame:SetMovable(true)
+    frame:EnableMouse(true)
+    frame:RegisterForDrag("LeftButton")
+    frame:SetScript("OnDragStart", frame.StartMoving)
+    frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
+    frame:SetTitle(HB.TITLE .. ": " .. HB.SPEC_NAME .. "  |cffbbbbbb" .. L["Phase %d"]:format(HB.PHASE) .. "|r")
+    if frame.SetPortraitToAsset then frame:SetPortraitToAsset(HB.ICON) end
+    if ButtonFrameTemplate_HideButtonBar then ButtonFrameTemplate_HideButtonBar(frame) end
+    if frame.Inset then frame.Inset:Hide() end
+    tinsert(UISpecialFrames, addonName .. "Frame")
+
+    frame.gearTab = panelButton(frame, L["Gear"], function()
+        setView("gear")
+        Window:Refresh()
+    end)
+    frame.gearTab:SetPoint("TOPLEFT", frame, "TOPLEFT", 66, -30)
+    frame.planTab = panelButton(frame, L["Plan"], function()
+        setView("plan")
+        Window:Refresh()
+    end)
+    frame.planTab:SetPoint("LEFT", frame.gearTab, "RIGHT", 4, 0)
+
+    frame.filter = panelButton(frame, L["Filter"], filterMenu)
+    frame.filter:SetPoint("LEFT", frame.planTab, "RIGHT", 12, 0)
+
+    frame.progress = text(frame, "GameFontNormal")
+    frame.progress:SetJustifyH("RIGHT")
+    frame.progress:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -14, -35)
+
+    left = CreateFrame("Frame", nil, frame, "InsetFrameTemplate")
+    left:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -TOP)
+    left:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 4, 4)
+    left:SetWidth(LEFT_W)
+
+    right = CreateFrame("Frame", nil, frame, "InsetFrameTemplate")
+    right:SetPoint("TOPLEFT", left, "TOPRIGHT", 4, 0)
+    right:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -6, 4)
+
+    planInset = CreateFrame("Frame", nil, frame, "InsetFrameTemplate")
+    planInset:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -TOP)
+    planInset:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -6, 4)
+
+    for i, slot in ipairs(HB.SLOTS) do slotRows[i] = newSlotRow(i, slot) end
+
+    detail = scrollArea(right, DETAIL_W)
+    detail.title = text(detail, "GameFontNormalLarge")
+    detail.title:SetPoint("TOPLEFT", 4, -2)
+    detail.equipped = text(detail, "GameFontHighlightSmall")
+    detail.equipped:SetPoint("TOPLEFT", detail.title, "BOTTOMLEFT", 0, -4)
+    detail.equipped:SetWidth(DETAIL_W - 8)
+    detail.equipped:SetWordWrap(false)
+    detail.enchantTitle = text(detail, "GameFontNormal")
+    detail.enchantTitle:SetText(L["Enchant"])
+    detail.selfTitle = text(detail, "GameFontNormalSmall")
+    detail.selfTitle:SetText(L["You can do this yourself"])
+    detail.selfTitle:SetTextColor(0.25, 1, 0.25)
+    detail.otherTitle = text(detail, "GameFontNormalSmall")
+    detail.otherTitle:SetText(L["From other players"])
+    detail.otherTitle:SetTextColor(0.75, 0.75, 0.75)
+    detail.hint = text(detail, "GameFontDisableSmall")
+    detail.hint:SetText(L["Shift click links, Ctrl click previews."])
+
+    plan = scrollArea(planInset, PLAN_W)
+    plan.empty = text(plan, "GameFontNormalLarge")
+    plan.empty:SetPoint("TOP", plan, "TOP", 0, -40)
+    plan.empty:SetWidth(PLAN_W)
+    plan.empty:SetJustifyH("CENTER")
+    plan.empty:SetText(L["Everything on your list is equipped."])
+
+    frame:SetScript("OnShow", function() Window:Refresh() end)
+    setView(view)
+end
+
+function Window:Refresh()
+    if not frame or not frame:IsShown() or not HB.db then return end
+    local done, total = HB:Progress()
+    frame.progress:SetText(L["BiS slots: %d/%d"]:format(done, total))
+    if view == "gear" then refreshGear() else refreshPlan() end
+end
+
+function Window:Show(v)
+    if not frame then build() end
+    if v then setView(v) end
+    frame:Show()
+    self:Refresh()
+end
+
+function Window:Toggle()
+    if frame and frame:IsShown() then
+        frame:Hide()
+    else
+        self:Show()
+    end
+end
+
+function Window:Frame()
+    return frame
+end
+
+function Window:IsShown()
+    return frame ~= nil and frame:IsShown()
+end
+
+do
+    local button
+
+    local function click(_, mouse)
+        if mouse == "RightButton" then
+            HB.Window:Show("plan")
+        else
+            HB.Window:Toggle()
+        end
+    end
+
+    local function fillTooltip(tt)
+        tt:AddDoubleLine(HB.TITLE .. ": " .. HB.SPEC_NAME, L["Phase %d"]:format(HB.PHASE), 1, 1, 1, 0.7, 0.7, 0.7)
+        local done, total = HB:Progress()
+        tt:AddLine(L["BiS slots: %d/%d"]:format(done, total), 1, 0.82, 0)
+        tt:AddLine(L["Left click: window. Right click: plan."], 0.8, 0.8, 0.8)
+    end
+
+    local function place(b)
+        local angle = math.rad(HB.db.minimap.angle or 200)
+        local radius = (Minimap:GetWidth() or 140) / 2 + 10
+        b:ClearAllPoints()
+        b:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * radius, math.sin(angle) * radius)
+    end
+
+    local function dragUpdate(b)
+        local mx, my = Minimap:GetCenter()
+        local px, py = GetCursorPosition()
+        local scale = Minimap:GetEffectiveScale()
+        if not (mx and px and scale and scale > 0) then return end
+        HB.db.minimap.angle = math.deg(math.atan2(py / scale - my, px / scale - mx))
+        place(b)
+    end
+
+    local function ownButton()
+        local b = CreateFrame("Button", addonName .. "MinimapButton", Minimap)
+        b:SetSize(31, 31)
+        b:SetFrameStrata("MEDIUM")
+        b:SetFrameLevel(8)
+        b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+        b:RegisterForDrag("LeftButton")
+        b:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
+        local bg = b:CreateTexture(nil, "BACKGROUND")
+        bg:SetSize(20, 20)
+        bg:SetTexture("Interface\\Minimap\\UI-Minimap-Background")
+        bg:SetPoint("TOPLEFT", 7, -5)
+        local icon = b:CreateTexture(nil, "ARTWORK")
+        icon:SetSize(17, 17)
+        icon:SetTexture(HB.ICON)
+        icon:SetPoint("TOPLEFT", 7, -6)
+        local border = b:CreateTexture(nil, "OVERLAY")
+        border:SetSize(53, 53)
+        border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+        border:SetPoint("TOPLEFT")
+        b:SetScript("OnClick", click)
+        b:SetScript("OnDragStart", function(self) self:SetScript("OnUpdate", dragUpdate) end)
+        b:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
+        b:SetScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+            fillTooltip(GameTooltip)
+            GameTooltip:Show()
+        end)
+        b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        place(b)
+        return b
+    end
+
+    function HB:InitMinimap()
+        local db = self.db
+        if type(db.minimap) ~= "table" then db.minimap = {} end
+        local stub = _G.LibStub
+        local broker = stub and stub("LibDataBroker-1.1", true)
+        local lib = stub and stub("LibDBIcon-1.0", true)
+        if broker and lib then
+            local object = broker:NewDataObject(addonName, {
+                type = "launcher",
+                icon = HB.ICON,
+                label = HB.TITLE,
+                OnClick = click,
+                OnTooltipShow = fillTooltip,
+            })
+            lib:Register(addonName, object, db.minimap)
+            self.minimapLib = lib
+            return
+        end
+        button = ownButton()
+        button:SetShown(not db.minimap.hide)
+    end
+
+    function HB:ToggleMinimap()
+        local db = self.db.minimap
+        db.hide = not db.hide
+        if self.minimapLib then
+            if db.hide then self.minimapLib:Hide(addonName) else self.minimapLib:Show(addonName) end
+        elseif button then
+            button:SetShown(not db.hide)
+        end
+        HB.Print(L["Minimap button: %s"]:format(db.hide and L["off"] or L["on"]))
+    end
+end

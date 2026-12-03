@@ -1,0 +1,39 @@
+# Only BiS
+
+The only BiS list you will ever need: Phase 1 best in slot gear for WoW Forever, with sources, waypoints, quest chains and Dungeon Journal highlights.
+
+Deutsche Fassung: [README.de.md](README.de.md)
+
+## Supported specs
+
+- Holy Paladin
+- Enhancement Shaman
+
+The list follows your class automatically. More classes and specs will follow. Characters of other classes see nothing from the addon.
+
+## Features
+
+- **Gear window** (`/bis`): every slot with its BiS, Great, Good and Option items, what you have equipped, and what is still missing. Rings and trinkets count two slots.
+- **Sources for every item**: boss and dungeon, vendor and price, honor and marks, reputation, crafted items with recipe and reagents, quests with the full quest chain and your progress.
+- **Waypoints** with one click (Blizzard waypoint, TomTom if installed).
+- **Plan view**: everything you still need, grouped by place, so you can farm one dungeon or vendor at a time. Items already in your bags or bank come first.
+- **Bags and bank**: items in your bags or bank count as owned. The bank is remembered after you open it once.
+- **Tooltips**: every listed item shows its rank, source and price. Recipes of listed crafted items say which item they make.
+- **Character frame marks**: a check or a waiting mark on every slot.
+- **Dungeon Journal highlights** (with the DungeonJournal addon installed): bosses, loot rows and the in-dungeon tracker glow when they drop something you still need, including recipes for crafted gear.
+- **Buyable now**: a slot glows when you have enough coins or honor for its best missing item.
+- **Tier 0.5**: the quest chain, the Tier 0 pieces each step needs, which box to pick and what else to bring.
+- **Enchants** per slot, split into the ones you can do yourself and the ones you need another player for.
+- **Filters** for PvP, reputation, crafted, coin and quest items, and to hide worse items.
+
+## Commands
+
+`/bis` opens the window. `/bis plan`, `/bis pvp`, `/bis rep`, `/bis craft`, `/bis coins`, `/bis quests`, `/bis worse`, `/bis glow`, `/bis doll`, `/bis minimap`, `/bis help`.
+
+## Sources and credits
+
+The item lists follow the Wowhead WoW Forever BiS guides for Phase 1. Sources, waypoints and quest chains build on data from [GearQuest Forever](https://www.curseforge.com/projects/1698950) by Henrik8210 and DungeonJournal by Exehn. Thanks to both. If you see a wrong source or a missing item, please open an issue.
+
+## License
+
+Only BiS uses its own license, see `LICENSE`. You may use it freely, read and fork the source, change it for yourself and send contributions. Publishing the addon or a modified version somewhere else is not allowed while the project is maintained, meaning a release within the last twelve months, or within one month after a game update left the addon completely non functional. After that, modified versions may be published under a different name with a link back here. Selling the addon or a fork, or putting it behind a paywall, is never allowed.

@@ -1,0 +1,7 @@
+package-as: OnlyBiS
+
+ignore:
+  - README.md
+  - README.de.md
+  - Screenshots
+  - .github
