@@ -486,6 +486,10 @@ function HB:CostLines(e)
     end
     local note = self:Field(e, "note")
     if note then lines[#lines + 1] = "|cffffd200" .. L[note] .. "|r" end
+    if e.kind ~= "quest" then
+        local status = self:ChainLine(self:Field(e, "chain"))
+        if status then lines[#lines + 1] = status end
+    end
     if e.trade then
         local name = HB.Plain(GetItemInfo(e.trade)) or ("item:" .. e.trade)
         local where = self:WhereText(e.trade)
@@ -751,6 +755,27 @@ function HB:ChainState(questID)
     return nil
 end
 
+function HB:QuestTitle(q)
+    local title = C_QuestLog and C_QuestLog.GetTitleForQuestID and HB.Plain(C_QuestLog.GetTitleForQuestID(q[1]))
+    if type(title) == "string" and title ~= "" then return title end
+    return q[2]
+end
+
+function HB:ChainLine(chain)
+    if not chain or #chain == 0 then return nil end
+    local nextStep
+    for i, q in ipairs(chain) do
+        local st = self:ChainState(q[1])
+        if st == "active" then
+            return "|cff40c0ff" .. L["In your quest log: %s (%d/%d)"]:format(self:QuestTitle(q), i, #chain) .. "|r"
+        elseif st ~= "done" and not nextStep then
+            nextStep = i
+        end
+    end
+    if not nextStep then return "|cff40ff40" .. L["Quest chain done"] .. "|r" end
+    return "|cffbbbbbb" .. L["Next quest: %s (%d/%d)"]:format(self:QuestTitle(chain[nextStep]), nextStep, #chain) .. "|r"
+end
+
 local bankOpen = false
 
 local function bankBags()
@@ -907,6 +932,7 @@ events:SetScript("OnEvent", function(_, event, ...)
                     load(e.upgrade)
                 end
                 for _, r in ipairs(e.reagents or {}) do load(r[1]) end
+                for _, r in ipairs(e.bring or {}) do load(r[1]) end
             end
             for _, en in ipairs(HB.Enchants or {}) do
                 if en.item then load(en.item) end
@@ -916,6 +942,8 @@ events:SetScript("OnEvent", function(_, event, ...)
         events:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
         events:RegisterEvent("BAG_UPDATE_DELAYED")
         events:RegisterEvent("QUEST_TURNED_IN")
+        events:RegisterEvent("QUEST_ACCEPTED")
+        events:RegisterEvent("QUEST_REMOVED")
         events:RegisterEvent("UPDATE_FACTION")
         events:RegisterEvent("GET_ITEM_INFO_RECEIVED")
         events:RegisterEvent("MERCHANT_SHOW")
