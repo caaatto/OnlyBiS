@@ -60,5 +60,14 @@ HB.SPECS[#HB.SPECS + 1] = { class = "SHAMAN", title = "Enhancement Shaman", colo
         { id = 272432, slot = "RELIC", rank = 4, kind = "vendor", npc = "Pix Xizzix", zone = "Stranglethorn Vale", currency = { 3469, 50 }, spot = { map = 1434, x = 28.4, y = 75.8, label = "Pix Xizzix" } },
     },
     enchants = {
+        { slot = "HEAD", item = 18329, kind = "quest", npc = "Lorekeeper Lydros", dungeon = "Dire Maul: North", quest = { 7483, "Libram of Rapidity" }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
+        { slot = "NECK", spell = 1249019, name = "Enchant Necklace - Strength", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 11175, 4 }, { 11178, 4 }, { 11176, 10 }, { 249410, 4 }, { 249425, 4 } } },
+        { slot = "BACK", spell = 13882, name = "Enchant Cloak - Lesser Agility", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 11174, 1 } } },
+        { slot = "CHEST", spell = 20025, name = "Enchant Chest - Greater Stats", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 4 }, { 16204, 15 }, { 16203, 10 } } },
+        { slot = "WRIST", spell = 20010, name = "Enchant Bracer - Superior Strength", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 16204, 6 }, { 16203, 6 } } },
+        { slot = "HANDS", spell = 1248640, name = "Enchant Gloves - Superior Strength", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 20725, 4 }, { 16203, 8 }, { 7076, 4 } } },
+        { slot = "LEGS", item = 18329, kind = "quest", npc = "Lorekeeper Lydros", dungeon = "Dire Maul: North", quest = { 7483, "Libram of Rapidity" }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
+        { slot = "FEET", spell = 20023, name = "Enchant Boots - Greater Agility", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 16203, 8 } } },
+        { slot = "MAINHAND", spell = 20034, name = "Enchant Weapon - Crusader", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 4 }, { 12811, 2 } } },
     },
 }

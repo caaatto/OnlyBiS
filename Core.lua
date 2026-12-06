@@ -578,7 +578,7 @@ function HB:EnchantSource(en)
     return ""
 end
 
-local PROFESSION_LINES = { Enchanting = 333, Leatherworking = 165, Tailoring = 197 }
+local PROFESSION_LINES = { Enchanting = 333, Leatherworking = 165, Tailoring = 197, Blacksmithing = 164 }
 
 function HB:HasProfession(name)
     local line = PROFESSION_LINES[name]
