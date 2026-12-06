@@ -477,9 +477,13 @@ function HB:CostLines(e)
     if bring or e.gold then
         local parts = {}
         for _, r in ipairs(bring or {}) do
-            local owned = total(r[1])
+            local bags, bank = self:Count(r[1])
+            local owned = bags + bank
             local name = HB.Plain(GetItemInfo(r[1])) or ("item:" .. r[1])
-            parts[#parts + 1] = (owned >= r[2] and "|cff40ff40" or "|cffff8080") .. owned .. "/" .. r[2] .. "|r " .. name
+            local color = bags >= r[2] and "|cff40ff40" or owned >= r[2] and "|cffffd200" or "|cffff8080"
+            local text = color .. owned .. "/" .. r[2] .. "|r " .. name
+            if bank > 0 and bags < r[2] then text = text .. " |cffffd200(" .. L["In your bank"] .. ")|r" end
+            parts[#parts + 1] = text
         end
         if e.gold then parts[#parts + 1] = HB.Money(e.gold) end
         lines[#lines + 1] = L["Also bring: %s"]:format(table.concat(parts, ", "))
