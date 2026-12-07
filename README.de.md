@@ -9,6 +9,7 @@ English version: [README.md](README.md)
 - Heilig-Paladin
 - Meucheln-Schurke
 - Verstärker-Schamane
+- Furor-Krieger
 
 Die Liste richtet sich automatisch nach deiner Klasse. Weitere Klassen und Spezialisierungen folgen. Charaktere anderer Klassen sehen vom Addon nichts.
 

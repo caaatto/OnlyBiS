@@ -163,7 +163,7 @@ HB.STAT_TEXTS = {
     agi = "+%s Agility", str = "+%s Strength", int = "+%s Intellect", sta = "+%s Stamina", ap = "+%s Attack Power",
     crit = "+%s%% critical hit", spellcrit = "+%s%% spell critical hit", hit = "+%s%% hit", heal = "+%s Healing", sp = "+%s spell damage",
     mp5 = "%s mana every 5 sec", maxmana = "+%s maximum mana", maxhealth = "+%s maximum health", mana = "Restores %s mana",
-    health = "Restores %s health", energy = "Restores %s energy", damage = "+%s weapon damage",
+    health = "Restores %s health", energy = "Restores %s energy", rage = "+%s Rage", damage = "+%s weapon damage", physical = "+%s physical damage",
     armor = "+%s Armor", haste = "+%s%% haste", avoided = "%s%% less chance to be dodged or parried", fire = "%s Fire damage",
     beasts = "+%s Attack Power against Beasts", demons = "+%s Attack Power against Demons",
     nature = "Absorbs %s Nature damage", shadow = "Absorbs %s Shadow damage",
@@ -293,14 +293,23 @@ function HB:ActiveCombo(key)
     return nil
 end
 
+local function taken(e, state)
+    if not e.unique or state == "equipped" then return false end
+    if state == "hand" then return true end
+    if e.slot ~= "OFFHAND" then return false end
+    local id = GetInventoryItemID("player", HANDS.MAINHAND)
+    local main = id and entryFor(id, "MAINHAND")
+    return not (main and main.rank == 1)
+end
+
 local function pickTop(shown, states, need)
     local top, used, ranks = {}, {}, {}
     for _, e in ipairs(shown) do ranks[e] = states[e] == "equipped" and e.rank or HB:Rank(e) end
     for rank = 1, 4 do
-        for pass = 1, 2 do
+        for pass = 1, 3 do
             for _, e in ipairs(shown) do
                 if #top == need then return top end
-                if ranks[e] == rank and not used[e] and (pass == 2 or states[e] == "equipped") then
+                if ranks[e] == rank and not used[e] and (pass == 3 or states[e] == "equipped" or pass == 2 and not taken(e, states[e])) then
                     used[e] = true
                     top[#top + 1] = e
                 end
@@ -323,7 +332,7 @@ function HB:Evaluate(slot)
                 result.shown[#result.shown + 1] = e
                 if have < need then
                     result.visible[#result.visible + 1] = e
-                    if state then have = have + 1 end
+                    if state and not (e.unique and state == "hand") then have = have + 1 end
                 end
             end
         end

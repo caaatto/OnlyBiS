@@ -9,6 +9,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 - Holy Paladin
 - Assassination Rogue
 - Enhancement Shaman
+- Fury Warrior
 
 The list follows your class automatically. More classes and specs will follow. Characters of other classes see nothing from the addon.
 
