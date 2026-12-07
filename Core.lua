@@ -32,6 +32,7 @@ end
 HB.SPEC = SPEC
 HB.Items = SPEC.items
 HB.Enchants = SPEC.enchants or {}
+HB.Consumables = SPEC.consumables or {}
 HB.SPEC_NAME = L[SPEC.title]
 HB.ICON = SPEC.icon
 HB.TAG = "|cff" .. SPEC.color .. HB.TITLE .. "|r"
@@ -141,6 +142,27 @@ for _, en in ipairs(HB.Enchants or {}) do
         t[#t + 1] = en
     end
 end
+
+HB.consumableByItem = {}
+for _, c in ipairs(HB.Consumables) do HB.consumableByItem[c.item] = c end
+HB.CONSUMABLE_GROUPS = {
+    { key = "FLASK", label = "Flask", hint = "Only one flask at a time. It stays through death." },
+    { key = "ELIXIR", label = "Elixirs", hint = "Work together with a flask. Two elixirs for the same stat may not both count." },
+    { key = "BUFF", label = "More buffs" },
+    { key = "FOOD", label = "Food", hint = "Only one food buff at a time." },
+    { key = "POTION", label = "Potions and more", hint = "Potions share one cooldown." },
+    { key = "WEAPON", label = "On your weapon" },
+    { key = "BOMB", label = "Explosives", hint = "Explosives share one cooldown." },
+}
+HB.STAT_TEXTS = {
+    agi = "+%s Agility", str = "+%s Strength", int = "+%s Intellect", sta = "+%s Stamina", ap = "+%s Attack Power",
+    crit = "+%s%% critical hit", spellcrit = "+%s%% spell critical hit", hit = "+%s%% hit", heal = "+%s Healing", sp = "+%s spell damage",
+    mp5 = "%s mana every 5 sec", maxmana = "+%s maximum mana", maxhealth = "+%s maximum health", mana = "Restores %s mana",
+    health = "Restores %s health", energy = "Restores %s energy", damage = "+%s weapon damage",
+    armor = "+%s Armor", haste = "+%s%% haste", avoided = "%s%% less chance to be dodged or parried", fire = "%s Fire damage",
+    beasts = "+%s Attack Power against Beasts", demons = "+%s Attack Power against Demons",
+    nature = "Absorbs %s Nature damage", shadow = "Absorbs %s Shadow damage",
+}
 
 HB.faction = "Horde"
 HB.version = 0
@@ -790,6 +812,50 @@ function HB:ProgressText()
     return text .. "   " .. L["Enchants: %d/%d"]:format(done, total)
 end
 
+function HB:ConsumableEffect(c)
+    local parts = {}
+    for _, s in ipairs(c.stats or {}) do parts[#parts + 1] = L[HB.STAT_TEXTS[s[1]]]:format(s[2]) end
+    if c.minutes then
+        parts[#parts + 1] = L["%d min"]:format(c.minutes)
+    elseif c.seconds then
+        parts[#parts + 1] = L["%d sec"]:format(c.seconds)
+    end
+    return table.concat(parts, ", ")
+end
+
+function HB:ConsumableActive(c)
+    if c.buff and C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID then
+        local ok, aura = pcall(C_UnitAuras.GetPlayerAuraBySpellID, c.buff)
+        return ok and HB.Plain(aura) ~= nil
+    end
+    if c.temp and C_Item and C_Item.GetWeaponEnchantInfo and Enum.WeaponSlot then
+        for _, slot in pairs(Enum.WeaponSlot) do
+            local ok, list = pcall(C_Item.GetWeaponEnchantInfo, slot)
+            for _, info in pairs(ok and HB.Plain(list) or {}) do
+                if HB.Plain(info.hasEnchant) and HB.Plain(info.enchantID) == c.temp then return true end
+            end
+        end
+    end
+    return false
+end
+
+function HB:ConsumableState(c)
+    if self:ConsumableActive(c) then return "|cff40ff40" .. L["Active"] .. "|r" end
+    local bags, bank = self:Count(c.item)
+    if bags > 0 then return "|cffffd200" .. L["%d in your bags"]:format(bags) .. "|r" end
+    if bank > 0 then return "|cffffd200" .. L["%d in your bank"]:format(bank) .. "|r" end
+    return ""
+end
+
+function HB:ConsumableLines(c)
+    local lines = {}
+    if c.note then lines[#lines + 1] = "|cffffd200" .. L[c.note] .. "|r" end
+    if c.text then lines[#lines + 1] = L[c.text] end
+    if c.profession then lines[#lines + 1] = L["Crafted"] .. ": " .. L[c.profession] end
+    if c.reagents then lines[#lines + 1] = self:ReagentText(c.reagents) end
+    return lines
+end
+
 local lastEnchants
 local function enchantsChanged()
     local now = {}
@@ -1105,6 +1171,8 @@ SlashCmdList[SLASH_KEY] = function(msg)
     msg = (msg or ""):lower():match("^%s*(.-)%s*$")
     if msg == "plan" then
         HB.Window:Show("plan")
+    elseif msg == "consumables" or msg == "cons" then
+        HB.Window:Show("consumables")
     elseif msg == "pvp" then
         setFlag("pvp", "PvP items: %s")
     elseif msg == "rep" then
@@ -1124,7 +1192,7 @@ SlashCmdList[SLASH_KEY] = function(msg)
     elseif msg == "doll" then
         setFlag("paperdoll", "Character frame marks: %s")
     elseif msg == "help" then
-        HB.Print(L["Commands: /bis, /bis plan, /bis pvp, /bis rep, /bis craft, /bis coins, /bis quests, /bis worse, /bis glow, /bis doll, /bis minimap"])
+        HB.Print(L["Commands: /bis, /bis plan, /bis consumables, /bis pvp, /bis rep, /bis craft, /bis coins, /bis quests, /bis worse, /bis glow, /bis doll, /bis minimap"])
     else
         HB.Window:Toggle()
     end
@@ -1168,6 +1236,10 @@ events:SetScript("OnEvent", function(_, event, ...)
             for _, en in ipairs(HB.Enchants or {}) do
                 if en.item then load(en.item) end
                 for _, r in ipairs(en.reagents or {}) do load(r[1]) end
+            end
+            for _, c in ipairs(HB.Consumables) do
+                load(c.item)
+                for _, r in ipairs(c.reagents or {}) do load(r[1]) end
             end
         end
         events:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")

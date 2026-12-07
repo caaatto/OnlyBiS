@@ -16,8 +16,8 @@ local SLOT_NAMES = {
     [11] = "Finger0Slot", [13] = "Trinket0Slot", [16] = "MainHandSlot", [17] = "SecondaryHandSlot", [18] = "RangedSlot",
 }
 
-local frame, left, right, planInset, detail, plan
-local slotRows, cards, groups = {}, {}, {}
+local frame, left, right, planInset, detail, plan, goodsInset, goods
+local slotRows, cards, groups, goodsTitles, goodsRows = {}, {}, {}, {}, {}
 local selected = "HEAD"
 local view = "gear"
 local expanded = {}
@@ -620,19 +620,135 @@ local function refreshPlan()
     plan:SetHeight(y + 10)
 end
 
+local function newGoodsRow()
+    local row = CreateFrame("Button", nil, goods)
+    row:SetWidth(PLAN_W)
+    row.bg = row:CreateTexture(nil, "BACKGROUND")
+    row.bg:SetAllPoints()
+    row.bg:SetColorTexture(1, 1, 1, 0.045)
+    row.stripe = row:CreateTexture(nil, "BORDER")
+    row.stripe:SetWidth(3)
+    row.stripe:SetPoint("TOPLEFT")
+    row.stripe:SetPoint("BOTTOMLEFT")
+    row.icon = row:CreateTexture(nil, "ARTWORK")
+    row.icon:SetSize(30, 30)
+    row.icon:SetPoint("TOPLEFT", 9, -5)
+    row.state = text(row, "GameFontHighlightSmall")
+    row.state:SetPoint("TOPRIGHT", -8, -7)
+    row.state:SetJustifyH("RIGHT")
+    row.name = text(row, "GameFontNormal")
+    row.name:SetPoint("TOPLEFT", row.icon, "TOPRIGHT", 8, -1)
+    row.name:SetPoint("RIGHT", row.state, "LEFT", -8, 0)
+    row.name:SetWordWrap(false)
+    row.effect = text(row, "GameFontHighlightSmall")
+    row.effect:SetPoint("TOPLEFT", row.icon, "TOPRIGHT", 8, -18)
+    row.effect:SetWidth(PLAN_W - 60)
+    row.info = text(row, "GameFontHighlightSmall")
+    row.info:SetPoint("TOPLEFT", row.effect, "BOTTOMLEFT", 0, -3)
+    row.info:SetWidth(PLAN_W - 60)
+    row.info:SetSpacing(2)
+    row.info:SetTextColor(0.75, 0.75, 0.75)
+    row:SetScript("OnEnter", itemEnter)
+    row:SetScript("OnLeave", hideTooltip)
+    row:SetScript("OnClick", itemClick)
+    return row
+end
+
+local function newGoodsTitle()
+    local t = CreateFrame("Frame", nil, goods)
+    t:SetSize(PLAN_W, 20)
+    t.label = text(t, "GameFontNormalLarge")
+    t.label:SetPoint("LEFT", 4, 0)
+    t.hint = text(t, "GameFontDisableSmall")
+    t.hint:SetPoint("LEFT", t.label, "RIGHT", 10, 0)
+    t.hint:SetPoint("RIGHT", -4, 0)
+    t.hint:SetWordWrap(false)
+    return t
+end
+
+local function refreshGoods()
+    for _, t in ipairs(goodsTitles) do t:Hide() end
+    for _, row in ipairs(goodsRows) do row:Hide() end
+    local y, n = 4, 0
+    for gi, group in ipairs(HB.CONSUMABLE_GROUPS) do
+        local title
+        for _, c in ipairs(HB.Consumables) do
+            if c.cat == group.key then
+                if not title then
+                    title = goodsTitles[gi] or newGoodsTitle()
+                    goodsTitles[gi] = title
+                    title.label:SetText(L[group.label])
+                    title.hint:SetText(group.hint and L[group.hint] or "")
+                    title:ClearAllPoints()
+                    title:SetPoint("TOPLEFT", goods, "TOPLEFT", 0, -y)
+                    title:Show()
+                    y = y + 24
+                end
+                n = n + 1
+                local row = goodsRows[n] or newGoodsRow()
+                goodsRows[n] = row
+                row.enchant = c
+                row.icon:SetTexture(HB:EnchantIcon(c))
+                row.name:SetText(HB:EnchantName(c) .. "  " .. HB:RankText(c.rank))
+                row.state:SetText(HB:ConsumableState(c))
+                row.effect:SetText(HB:ConsumableEffect(c))
+                local rc = HB.RANK_COLORS[c.rank]
+                row.stripe:SetColorTexture(rc[1], rc[2], rc[3], 0.9)
+                local lines = HB:ConsumableLines(c)
+                row.info:SetText(table.concat(lines, "\n"))
+                row.info:SetShown(#lines > 0)
+                local h = 23 + row.effect:GetStringHeight()
+                if #lines > 0 then h = h + 3 + row.info:GetStringHeight() end
+                h = math.max(h, 35) + 5
+                row:SetHeight(h)
+                row:ClearAllPoints()
+                row:SetPoint("TOPLEFT", goods, "TOPLEFT", 0, -y)
+                row:Show()
+                y = y + h + 4
+            end
+        end
+        if title then y = y + 8 end
+    end
+    goods:SetHeight(y + 10)
+end
+
+Window.goodsRows = goodsRows
+
+local function watchBuffs()
+    if frame:IsShown() and view == "consumables" then
+        frame:RegisterUnitEvent("UNIT_AURA", "player")
+        frame:RegisterUnitEvent("UNIT_INVENTORY_CHANGED", "player")
+        pcall(frame.RegisterEvent, frame, "WEAPON_ENCHANT_CHANGED")
+    else
+        frame:UnregisterEvent("UNIT_AURA")
+        frame:UnregisterEvent("UNIT_INVENTORY_CHANGED")
+        pcall(frame.UnregisterEvent, frame, "WEAPON_ENCHANT_CHANGED")
+    end
+end
+
+local buffsPending = false
+local function buffsChanged()
+    if buffsPending then return end
+    buffsPending = true
+    C_Timer.After(0.3, function()
+        buffsPending = false
+        if not frame:IsShown() or view ~= "consumables" then return end
+        for _, row in ipairs(goodsRows) do
+            if row:IsShown() then row.state:SetText(HB:ConsumableState(row.enchant)) end
+        end
+    end)
+end
+
 local function setView(v)
     view = v
-    local gear = v == "gear"
-    left:SetShown(gear)
-    right:SetShown(gear)
-    planInset:SetShown(not gear)
-    if gear then
-        frame.gearTab:LockHighlight()
-        frame.planTab:UnlockHighlight()
-    else
-        frame.planTab:LockHighlight()
-        frame.gearTab:UnlockHighlight()
+    left:SetShown(v == "gear")
+    right:SetShown(v == "gear")
+    planInset:SetShown(v == "plan")
+    goodsInset:SetShown(v == "consumables")
+    for key, tab in pairs({ gear = frame.gearTab, plan = frame.planTab, consumables = frame.goodsTab }) do
+        if key == v then tab:LockHighlight() else tab:UnlockHighlight() end
     end
+    watchBuffs()
 end
 
 local function scrollArea(parent, width)
@@ -674,9 +790,14 @@ local function build()
         Window:Refresh()
     end)
     frame.planTab:SetPoint("LEFT", frame.gearTab, "RIGHT", 4, 0)
+    frame.goodsTab = panelButton(frame, L["Consumables"], function()
+        setView("consumables")
+        Window:Refresh()
+    end)
+    frame.goodsTab:SetPoint("LEFT", frame.planTab, "RIGHT", 4, 0)
 
     frame.filter = panelButton(frame, L["Filter"], filterMenu)
-    frame.filter:SetPoint("LEFT", frame.planTab, "RIGHT", 12, 0)
+    frame.filter:SetPoint("LEFT", frame.goodsTab, "RIGHT", 12, 0)
 
     frame.progress = text(frame, "GameFontNormal")
     frame.progress:SetJustifyH("RIGHT")
@@ -694,6 +815,11 @@ local function build()
     planInset = CreateFrame("Frame", nil, frame, "InsetFrameTemplate")
     planInset:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -TOP)
     planInset:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -6, 4)
+
+    goodsInset = CreateFrame("Frame", nil, frame, "InsetFrameTemplate")
+    goodsInset:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -TOP)
+    goodsInset:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -6, 4)
+    goods = scrollArea(goodsInset, PLAN_W)
 
     for i, slot in ipairs(HB.SLOTS) do slotRows[i] = newSlotRow(i, slot) end
 
@@ -722,14 +848,25 @@ local function build()
     plan.empty:SetJustifyH("CENTER")
     plan.empty:SetText(L["Everything on your list is equipped."])
 
-    frame:SetScript("OnShow", function() Window:Refresh() end)
+    frame:SetScript("OnShow", function()
+        watchBuffs()
+        Window:Refresh()
+    end)
+    frame:SetScript("OnHide", watchBuffs)
+    frame:SetScript("OnEvent", buffsChanged)
     setView(view)
 end
 
 function Window:Refresh()
     if not frame or not frame:IsShown() or not HB.db then return end
     frame.progress:SetText(HB:ProgressText())
-    if view == "gear" then refreshGear() else refreshPlan() end
+    if view == "gear" then
+        refreshGear()
+    elseif view == "plan" then
+        refreshPlan()
+    else
+        refreshGoods()
+    end
 end
 
 function Window:Show(v)

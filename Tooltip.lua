@@ -25,6 +25,13 @@ local function itemLines(tooltip, data)
         tooltip:AddLine(HB:EnchantSource(enchants[1]), 0.9, 0.9, 0.9, true)
         return
     end
+    local goods = id and HB.consumableByItem[id]
+    if goods then
+        tooltip:AddLine(" ")
+        tooltip:AddDoubleLine(HB.TAG .. " |cffffffff" .. L["Consumables"] .. "|r", HB:RankText(goods.rank))
+        if goods.note then tooltip:AddLine(L[goods.note], 1, 0.82, 0, true) end
+        return
+    end
     local made = id and not HB.byID[id] and HB.byRecipe[id]
     if made and HB:Owns(made) then
         local name = HB.Plain(GetItemInfo(HB:ItemID(made))) or ("item:" .. HB:ItemID(made))
