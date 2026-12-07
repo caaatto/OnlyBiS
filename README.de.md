@@ -7,6 +7,7 @@ English version: [README.md](README.md)
 ## Unterstützte Spezialisierungen
 
 - Heilig-Paladin
+- Meucheln-Schurke
 - Verstärker-Schamane
 
 Die Liste richtet sich automatisch nach deiner Klasse. Weitere Klassen und Spezialisierungen folgen. Charaktere anderer Klassen sehen vom Addon nichts.
@@ -18,6 +19,7 @@ Die Liste richtet sich automatisch nach deiner Klasse. Weitere Klassen und Spezi
 - **Wegpunkte** per Klick (Blizzard-Wegpunkt, TomTom falls installiert).
 - **Planansicht**: alles, was dir noch fehlt, nach Ort gruppiert, damit du einen Dungeon oder Händler nach dem anderen abarbeiten kannst. Items in Taschen oder Bank stehen oben.
 - **Taschen und Bank**: Items in Taschen oder Bank zählen als vorhanden. Die Bank merkt sich das Addon, sobald du sie einmal geöffnet hast.
+- **Kombinationen**: Items, die nur zusammen Best in Slot sind, gelten als erledigt, sobald du alle trägst, auch bei Setboni. Gleichwertige Items heißen BiS (Optional).
 - **Tooltips**: jedes Listen-Item zeigt Rang, Quelle und Preis. Rezepte für hergestellte Listen-Items sagen, welches Item sie herstellen.
 - **Markierungen im Charakterfenster**: Haken oder Warte-Symbol an jedem Slot.
 - **Hinweise im Dungeonjournal** (mit dem Addon DungeonJournal): Bosse, Beutezeilen und der Tracker im Dungeon leuchten, wenn sie etwas droppen, das du noch brauchst, auch Rezepte für hergestellte Ausrüstung.
@@ -32,7 +34,7 @@ Die Liste richtet sich automatisch nach deiner Klasse. Weitere Klassen und Spezi
 
 ## Quellen und Dank
 
-Die Itemlisten folgen den BiS-Guides von Wowhead für WoW Forever, Phase 1. Quellen, Wegpunkte und Questreihen beruhen auf Daten aus [GearQuest Forever](https://www.curseforge.com/projects/1698950) von Henrik8210 und DungeonJournal von Exehn. Danke an beide. Wenn dir eine falsche Quelle oder ein fehlendes Item auffällt, mach bitte ein Issue auf.
+Die Itemlisten und Ränge folgen den BiS-Guides von Wowhead für WoW Forever, Phase 1, dazu kommen weitere Alternativen aus den Pre-Raid-Listen von Method und anderen Guides für WoW Forever. Quellen, Wegpunkte und Questreihen beruhen auf Daten aus [GearQuest Forever](https://www.curseforge.com/projects/1698950) von Henrik8210 und DungeonJournal von Exehn. Danke an beide. Wenn dir eine falsche Quelle oder ein fehlendes Item auffällt, mach bitte ein Issue auf.
 
 ## Lizenz
 

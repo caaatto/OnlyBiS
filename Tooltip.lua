@@ -31,7 +31,7 @@ local function onItem(tooltip, data)
     if made and HB:Owns(made) then
         local name = HB.Plain(GetItemInfo(HB:ItemID(made))) or ("item:" .. HB:ItemID(made))
         tooltip:AddLine(" ")
-        tooltip:AddDoubleLine(HB.TAG .. " |cffffffff" .. HB:SlotLabel(made.slot) .. "|r", HB:RankText(made.rank))
+        tooltip:AddDoubleLine(HB.TAG .. " |cffffffff" .. HB:SlotLabel(made.slot) .. "|r", HB:RankLabel(made))
         tooltip:AddLine(L["Recipe for %s"]:format(name), 0.9, 0.9, 0.9, true)
         if HB:KnowsRecipe(made) then tooltip:AddLine(L["You know this recipe."], 0.25, 1, 0.25) end
         return
@@ -40,17 +40,18 @@ local function onItem(tooltip, data)
     if not e or not HB:Owns(e) or HB:ItemID(e) ~= id then return end
     local slot = HB.slotByKey[e.slot]
     tooltip:AddLine(" ")
-    tooltip:AddDoubleLine(HB.TAG .. " |cffffffff" .. HB:SlotLabel(e.slot) .. "|r", HB:RankText(e.rank))
+    tooltip:AddDoubleLine(HB.TAG .. " |cffffffff" .. HB:SlotLabel(e.slot) .. "|r", HB:RankLabel(e))
+    if e.twin then tooltip:AddDoubleLine(HB.TAG .. " |cffffffff" .. HB:SlotLabel(e.twin.slot) .. "|r", HB:RankLabel(e.twin)) end
     tooltip:AddLine(HB:SourceText(e), 0.9, 0.9, 0.9, true)
     for _, line in ipairs(HB:CostLines(e)) do tooltip:AddLine(line, 0.8, 0.8, 0.8, true) end
     local state = HB:State(e)
-    if state == "equipped" then
+    if state == "equipped" or state == "hand" then
         tooltip:AddLine(L["Equipped"], 0.25, 1, 0.25)
     elseif not HB:Shown(e) then
         tooltip:AddLine(L["Hidden by your filters"], 0.5, 0.5, 0.5)
     elseif slot then
         local r = HB:Evaluate(slot)
-        if not r.best or e.rank < r.best then tooltip:AddLine(L["Upgrade for you"], 0.25, 1, 0.25) end
+        if not r.best or HB:Rank(e) < r.best or HB:Wanted(id) then tooltip:AddLine(L["Upgrade for you"], 0.25, 1, 0.25) end
         if state == "owned" then tooltip:AddLine(L["In your bags"], 1, 0.82, 0) end
         if state == "bank" then tooltip:AddLine(L["In your bank"], 1, 0.82, 0) end
     end

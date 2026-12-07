@@ -10,6 +10,7 @@
 
 Locale.lua
 Data\Paladin.lua
+Data\Rogue.lua
 Data\Shaman.lua
 Core.lua
 Tooltip.lua

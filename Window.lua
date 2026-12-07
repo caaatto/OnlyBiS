@@ -240,6 +240,7 @@ end
 
 local function stateText(state)
     if state == "equipped" then return "|cff40ff40" .. L["Equipped"] .. "|r" end
+    if state == "hand" then return "|cffffd200" .. L["In your other hand"] .. "|r" end
     if state == "owned" then return "|cffffd200" .. L["In your bags"] .. "|r" end
     if state == "bank" then return "|cffffd200" .. L["In your bank"] .. "|r" end
     return ""
@@ -306,8 +307,8 @@ local function fillCard(c, e, y)
     c.name:SetText(HB:Name(e))
     c.name:SetTextColor(r, g, b)
     local state = stateText(HB:State(e))
-    c.rank:SetText(HB:RankText(e.rank) .. (state ~= "" and ("|cff808080  |r" .. state) or ""))
-    local rc = HB.RANK_COLORS[e.rank] or HB.RANK_COLORS[4]
+    c.rank:SetText(HB:RankLabel(e) .. (state ~= "" and ("|cff808080  |r" .. state) or ""))
+    local rc = HB.RANK_COLORS[HB:Rank(e)] or HB.RANK_COLORS[4]
     c.stripe:SetColorTexture(rc[1], rc[2], rc[3], 0.9)
     c.source:SetText(HB:SourceText(e))
     local lines = HB:CostLines(e)
@@ -454,6 +455,7 @@ end
 
 local function placeKey(e)
     local state = HB:State(e)
+    if state == "hand" then return "hand", L["In your other hand"], nil, nil end
     if state == "owned" then return "bags", L["Already in your bags"], nil, nil end
     if state == "bank" then return "bank", L["Already in your bank"], nil, nil end
     if e.t05 then return "t05", L["Tier 0.5 quest chain"], HB:Field(e, "spot"), e end
@@ -463,6 +465,8 @@ local function placeKey(e)
     if e.kind == "vendor" then return "v:" .. (npc or e.id), HB:SourceText(e), HB:Field(e, "spot"), e end
     return "x:" .. e.id, HB:SourceText(e), HB:Field(e, "spot"), e
 end
+
+local PLACE_ORDER = { hand = 0, bags = 1, bank = 2 }
 
 function HB:Plan()
     local list, byKey = {}, {}
@@ -480,8 +484,8 @@ function HB:Plan()
         end
     end
     table.sort(list, function(a, b)
-        local pa = a.key == "bags" and 0 or a.key == "bank" and 1 or 2
-        local pb = b.key == "bags" and 0 or b.key == "bank" and 1 or 2
+        local pa = PLACE_ORDER[a.key] or 3
+        local pb = PLACE_ORDER[b.key] or 3
         if pa ~= pb then return pa < pb end
         if #a.items ~= #b.items then return #a.items > #b.items end
         return a.title < b.title
@@ -576,7 +580,7 @@ local function refreshPlan()
             line.label:SetTextColor(r, gg, b)
             local where = e.dungeon and e.boss or nil
             if where == "Trash" then where = L["Trash"] elseif where == "Several bosses" then where = L["Several bosses"] end
-            line.detail:SetText((where and (where .. "   ") or "") .. HB:SlotLabel(e.slot) .. "   " .. HB:RankText(e.rank))
+            line.detail:SetText((where and (where .. "   ") or "") .. HB:SlotLabel(e.slot) .. "   " .. HB:RankLabel(e))
             line:ClearAllPoints()
             line:SetPoint("TOPLEFT", g, "TOPLEFT", 10, -h)
             line:SetPoint("RIGHT", g, "RIGHT", -6, 0)

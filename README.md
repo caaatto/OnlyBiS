@@ -7,6 +7,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 ## Supported specs
 
 - Holy Paladin
+- Assassination Rogue
 - Enhancement Shaman
 
 The list follows your class automatically. More classes and specs will follow. Characters of other classes see nothing from the addon.
@@ -18,6 +19,7 @@ The list follows your class automatically. More classes and specs will follow. C
 - **Waypoints** with one click (Blizzard waypoint, TomTom if installed).
 - **Plan view**: everything you still need, grouped by place, so you can farm one dungeon or vendor at a time. Items already in your bags or bank come first.
 - **Bags and bank**: items in your bags or bank count as owned. The bank is remembered after you open it once.
+- **Combinations**: items that are only best in slot together count as done once you wear all of them, set bonuses included. Equal items are marked BiS (Optional).
 - **Tooltips**: every listed item shows its rank, source and price. Recipes of listed crafted items say which item they make.
 - **Character frame marks**: a check or a waiting mark on every slot.
 - **Dungeon Journal highlights** (with the DungeonJournal addon installed): bosses, loot rows and the in-dungeon tracker glow when they drop something you still need, including recipes for crafted gear.
@@ -32,7 +34,7 @@ The list follows your class automatically. More classes and specs will follow. C
 
 ## Sources and credits
 
-The item lists follow the Wowhead WoW Forever BiS guides for Phase 1. Sources, waypoints and quest chains build on data from [GearQuest Forever](https://www.curseforge.com/projects/1698950) by Henrik8210 and DungeonJournal by Exehn. Thanks to both. If you see a wrong source or a missing item, please open an issue.
+The item lists and ranks follow the Wowhead WoW Forever BiS guides for Phase 1, with extra alternatives from the pre-raid lists on Method and other WoW Forever guides. Sources, waypoints and quest chains build on data from [GearQuest Forever](https://www.curseforge.com/projects/1698950) by Henrik8210 and DungeonJournal by Exehn. Thanks to both. If you see a wrong source or a missing item, please open an issue.
 
 ## License
 

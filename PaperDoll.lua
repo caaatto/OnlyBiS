@@ -21,6 +21,7 @@ local function badgeFor(inv, results)
         r = HB:Evaluate(slot)
         results[slot.key] = r
     end
+    if r.combo then return HB.READY end
     if #r.top == 0 then return nil end
     local id = GetInventoryItemID("player", inv)
     if id then
@@ -116,6 +117,12 @@ do
     local elapsed = 0
     local attached = false
 
+    local function byRank(a, b)
+        local ra, rb = HB:Rank(a), HB:Rank(b)
+        if ra ~= rb then return ra < rb end
+        return a.rank < b.rank
+    end
+
     local function lootIDs(FDJ, dungeon, boss)
         local ids = {}
         for _, item in ipairs(boss.loot or {}) do
@@ -139,13 +146,13 @@ do
             if id and not seen[id] then
                 seen[id] = true
                 local e = HB:Wanted(id)
-                if e and e.rank <= HB.GLOW_MAX_RANK then
+                if e and HB:Rank(e) <= HB.GLOW_MAX_RANK then
                     list = list or {}
                     list[#list + 1] = e
                 end
             end
         end
-        if list then table.sort(list, function(a, b) return a.rank < b.rank end) end
+        if list then table.sort(list, byRank) end
         return list
     end
 
@@ -161,7 +168,7 @@ do
         GameTooltip:AddLine(HB.TAG .. " |cffffffff" .. L["Still needed from here"] .. "|r")
         for _, e in ipairs(g.items) do
             local r, gg, b = HB:QualityColor(e)
-            GameTooltip:AddDoubleLine("|T" .. HB:Icon(e) .. ":14|t " .. HB:Name(e), HB:SlotLabel(e.slot) .. "  " .. HB:RankText(e.rank), r, gg, b, 0.8, 0.8, 0.8)
+            GameTooltip:AddDoubleLine("|T" .. HB:Icon(e) .. ":14|t " .. HB:Name(e), HB:SlotLabel(e.slot) .. "  " .. HB:RankLabel(e), r, gg, b, 0.8, 0.8, 0.8)
         end
         GameTooltip:Show()
     end
@@ -227,7 +234,7 @@ do
         else
             g.ring:Hide()
         end
-        local best = items[1].rank
+        local best = HB:Rank(items[1])
         local c = HB.RANK_COLORS[best] or HB.RANK_COLORS[4]
         g.label:SetTextColor(c[1], c[2], c[3])
         g.row:SetShown(kind ~= "portrait")
@@ -246,7 +253,7 @@ do
     local function lootItems(id)
         if not (id and HB.db and HB.db.journalGlow) then return nil end
         local e = HB:Wanted(id)
-        if e and e.rank <= HB.GLOW_MAX_RANK then return { e } end
+        if e and HB:Rank(e) <= HB.GLOW_MAX_RANK then return { e } end
         return nil
     end
 
@@ -272,7 +279,7 @@ do
                     end
                 end
             end
-            if list then table.sort(list, function(a, b) return a.rank < b.rank end) end
+            if list then table.sort(list, byRank) end
         end
         cache[f.boss] = list or false
         return list or false

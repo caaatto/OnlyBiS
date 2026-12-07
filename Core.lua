@@ -73,7 +73,7 @@ for i = #HB.SLOTS, 1, -1 do
     end
 end
 
-HB.PVP_KEYS = { [729] = "AV", [730] = "AV", [889] = "WSG", [890] = "WSG" }
+HB.PVP_KEYS = { [729] = "AV", [730] = "AV", [889] = "WSG", [890] = "WSG", [509] = "AB", [510] = "AB", [2798] = "DI", [2799] = "DI" }
 HB.CURRENCY_NAMES = { [3469] = "Tarnished Undermine Real" }
 HB.HONOR_CURRENCY = 1792
 
@@ -88,10 +88,38 @@ end
 for _, e in ipairs(HB.Items) do
     local list = bySlot[e.slot]
     if list then
-        byID[e.id] = e
-        if e.horde then byID[e.horde] = e end
+        local first = byID[e.id]
+        if first then
+            first.twin = e
+        else
+            byID[e.id] = e
+            if e.horde then byID[e.horde] = e end
+        end
         if e.recipe then byRecipe[e.recipe] = e end
         list[#list + 1] = e
+    end
+end
+
+local combosBySlot, combosByEntry = {}, {}
+for _, combo in ipairs(SPEC.combos or {}) do
+    local c = { bis = combo.bis, name = combo.name, need = combo.need or #combo.items, entries = {}, covers = {} }
+    local slots = {}
+    for _, id in ipairs(combo.items) do
+        local e = byID[id]
+        c.entries[#c.entries + 1] = e
+        slots[#slots + 1] = e.slot
+        combosByEntry[e] = combosByEntry[e] or {}
+        table.insert(combosByEntry[e], c)
+    end
+    for _, key in ipairs(combo.covers or {}) do
+        slots[#slots + 1] = key
+        c.covers[key] = true
+    end
+    if c.bis then
+        for _, key in ipairs(slots) do
+            combosBySlot[key] = combosBySlot[key] or {}
+            table.insert(combosBySlot[key], c)
+        end
     end
 end
 
@@ -198,46 +226,99 @@ function HB:Owns(e)
     return e.faction == nil or e.faction == self.faction
 end
 
+local HANDS = { MAINHAND = 16, OFFHAND = 17 }
+
+local function entryFor(id, key)
+    local e = byID[id]
+    if e and e.slot ~= key then e = e.twin end
+    return e and e.slot == key and e or nil
+end
+
 function HB:State(e)
     local id = self:ItemID(e)
-    if IsEquipped and IsEquipped(id) then return "equipped" end
+    local hand = HANDS[e.slot]
+    local worn = IsEquipped and IsEquipped(id)
+    if worn and (not hand or GetInventoryItemID("player", hand) == id) then return "equipped" end
     local bags, bank = self:Count(id)
+    if worn and bags < 2 then return "hand" end
     if bags > 0 then return "owned" end
     if bank > 0 then return "bank" end
     return nil
 end
 
+function HB:ComboCount(c, key)
+    local count, here = 0, c.covers[key] or false
+    for _, e in ipairs(c.entries) do
+        if self:State(e) == "equipped" then
+            count = count + 1
+            if e.slot == key then here = true end
+        end
+    end
+    return count, here
+end
+
+function HB:ActiveCombo(key)
+    for _, c in ipairs(combosBySlot[key] or {}) do
+        local count, here = self:ComboCount(c, key)
+        if here and count >= c.need then return c end
+    end
+    return nil
+end
+
+local function pickTop(shown, states, need)
+    local top, used, ranks = {}, {}, {}
+    for _, e in ipairs(shown) do ranks[e] = states[e] == "equipped" and e.rank or HB:Rank(e) end
+    for rank = 1, 4 do
+        for pass = 1, 2 do
+            for _, e in ipairs(shown) do
+                if #top == need then return top end
+                if ranks[e] == rank and not used[e] and (pass == 2 or states[e] == "equipped") then
+                    used[e] = true
+                    top[#top + 1] = e
+                end
+            end
+        end
+    end
+    return top
+end
+
 function HB:Evaluate(slot)
     local need = #slot.inv
-    local result = { shown = {}, goals = {}, top = {}, visible = {}, best = nil }
-    local taken, have = 0, 0
+    local result = { shown = {}, goals = {}, visible = {}, best = nil }
+    local states, have = {}, 0
     for _, e in ipairs(bySlot[slot.key]) do
         if self:Owns(e) then
             local state = self:State(e)
             if state == "equipped" and (not result.best or e.rank < result.best) then result.best = e.rank end
             if self:Shown(e) then
+                states[e] = state
                 result.shown[#result.shown + 1] = e
                 if have < need then
                     result.visible[#result.visible + 1] = e
                     if state then have = have + 1 end
                 end
-                if taken < need then
-                    taken = taken + 1
-                    result.top[#result.top + 1] = e
-                    if state ~= "equipped" then result.goals[#result.goals + 1] = e end
-                end
             end
         end
     end
-    result.done = #result.top > 0 and #result.goals == 0
+    result.top = pickTop(result.shown, states, need)
+    for _, e in ipairs(result.top) do
+        if states[e] ~= "equipped" then result.goals[#result.goals + 1] = e end
+    end
+    result.combo = self:ActiveCombo(slot.key)
+    if result.combo then
+        result.best = 1
+        result.goals = {}
+    end
+    result.done = result.combo ~= nil or (#result.top > 0 and #result.goals == 0)
     return result
 end
 
 function HB:Floor(slot)
+    if self:ActiveCombo(slot.key) then return 1 end
     local worst, count = 0, 0
     for _, inv in ipairs(slot.inv) do
         local id = GetInventoryItemID("player", inv)
-        local e = id and byID[id]
+        local e = id and entryFor(id, slot.key)
         if e and self:ItemID(e) == id then
             count = count + 1
             if e.rank > worst then worst = e.rank end
@@ -245,6 +326,46 @@ function HB:Floor(slot)
     end
     if count < #slot.inv then return 5 end
     return worst
+end
+
+local function reachable(c, e)
+    local count = 1
+    for _, other in ipairs(c.entries) do
+        if other ~= e and HB:Owns(other) and (HB:Shown(other) or HB:State(other)) then count = count + 1 end
+    end
+    return count >= c.need
+end
+
+function HB:Rank(e)
+    local worn = self:State(e) == "equipped"
+    if e.rank == 1 then return 1, not worn and self:Floor(slotByKey[e.slot]) == 1 end
+    local active = worn and self:ActiveCombo(e.slot)
+    for _, c in ipairs(combosByEntry[e] or {}) do
+        if c.bis and c == active then return 1, false end
+        if c.bis and reachable(c, e) then return 1, true end
+    end
+    return e.rank, false
+end
+
+function HB:ComboLines(e, lines)
+    for _, c in ipairs(combosByEntry[e] or {}) do
+        if c.name then
+            local count = self:ComboCount(c)
+            local color = count >= c.need and "|cff40ff40" or "|cffffd200"
+            lines[#lines + 1] = L["BiS with %d pieces of %s"]:format(c.need, c.name) .. " " .. color .. "(" .. L["you: %s"]:format(count) .. ")|r"
+        end
+        local names = {}
+        for _, other in ipairs(c.entries) do
+            if other ~= e then
+                local state = self:State(other)
+                local color = state == "equipped" and "|cff40ff40" or state and "|cffffd200" or "|cffff8080"
+                names[#names + 1] = color .. self:Name(other) .. "|r"
+            end
+        end
+        if #names > 0 and not c.name then
+            lines[#lines + 1] = L[c.bis and "BiS together with %s" or "Set bonus with %s"]:format(table.concat(names, ", "))
+        end
+    end
 end
 
 function HB:KnowsRecipe(e)
@@ -255,18 +376,25 @@ function HB:KnowsRecipe(e)
     return e.recipe and total(e.recipe) > 0 or false
 end
 
+local function needed(e)
+    if not HB:Owns(e) or not HB:Shown(e) or HB:State(e) then return nil end
+    if HB:Rank(e) >= HB:Floor(slotByKey[e.slot]) then return nil end
+    return e
+end
+
 function HB:Wanted(id)
     local e = byID[id]
     if not e and byRecipe[id] then
         e = byRecipe[id]
         if not self:Owns(e) or not self:Shown(e) or self:KnowsRecipe(e) then return nil end
-        if self:State(e) or e.rank >= self:Floor(slotByKey[e.slot]) then return nil end
+        if self:State(e) or self:Rank(e) >= self:Floor(slotByKey[e.slot]) then return nil end
         return e
     end
-    if not e or self:ItemID(e) ~= id or not self:Owns(e) or not self:Shown(e) then return nil end
-    if self:State(e) then return nil end
-    if e.rank >= self:Floor(slotByKey[e.slot]) then return nil end
-    return e
+    if not e or self:ItemID(e) ~= id then return nil end
+    local hit = needed(e)
+    local twin = e.twin and needed(e.twin)
+    if twin and (not hit or self:Rank(twin) < self:Rank(hit)) then hit = twin end
+    return hit
 end
 
 function HB:Progress()
@@ -281,9 +409,13 @@ function HB:Progress()
     return done, total
 end
 
-function HB:RankText(rank)
+function HB:RankText(rank, optional)
     local c = self.RANK_COLORS[rank] or self.RANK_COLORS[4]
-    return string.format("|cff%02x%02x%02x%s|r", c[1] * 255, c[2] * 255, c[3] * 255, L[self.RANK_NAMES[rank] or "Option"])
+    return string.format("|cff%02x%02x%02x%s|r", c[1] * 255, c[2] * 255, c[3] * 255, L[optional and "BiS (Optional)" or self.RANK_NAMES[rank] or "Option"])
+end
+
+function HB:RankLabel(e)
+    return self:RankText(self:Rank(e))
 end
 
 function HB:SlotLabel(key)
@@ -452,6 +584,7 @@ end
 
 function HB:CostLines(e)
     local lines = {}
+    self:ComboLines(e, lines)
     if e.upgrade then
         local list = type(e.upgrade) == "table" and e.upgrade or { e.upgrade }
         local names, where = {}, nil
