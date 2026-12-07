@@ -17,7 +17,7 @@ local SLOT_NAMES = {
 }
 
 local frame, left, right, planInset, detail, plan, goodsInset, goods
-local slotRows, cards, groups, goodsTitles, goodsRows = {}, {}, {}, {}, {}
+local slotRows, cards, groups, goodsTitles, goodsRows, setIcons = {}, {}, {}, {}, {}, {}
 local selected = "HEAD"
 local view = "gear"
 local expanded = {}
@@ -666,10 +666,58 @@ local function newGoodsTitle()
     return t
 end
 
+local SET_ICON, SET_GAP = 34, 8
+
+local function newSetIcon()
+    local b = CreateFrame("Button", nil, goods)
+    b:SetSize(SET_ICON, SET_ICON)
+    b.edge = b:CreateTexture(nil, "BACKGROUND")
+    b.edge:SetPoint("TOPLEFT", -2, 2)
+    b.edge:SetPoint("BOTTOMRIGHT", 2, -2)
+    b.edge:SetColorTexture(0.25, 1, 0.25, 1)
+    b.icon = b:CreateTexture(nil, "ARTWORK")
+    b.icon:SetAllPoints()
+    b.count = text(b, "NumberFontNormal")
+    b.count:SetPoint("BOTTOMRIGHT", -1, 2)
+    b:SetScript("OnEnter", itemEnter)
+    b:SetScript("OnLeave", hideTooltip)
+    b:SetScript("OnClick", itemClick)
+    return b
+end
+
+local function setState(b)
+    local active = HB:ConsumableActive(b.enchant)
+    local bags = HB:Count(b.enchant.item)
+    b.edge:SetShown(active)
+    b.icon:SetDesaturated(not active and bags == 0)
+    b.count:SetText(bags > 0 and bags or "")
+end
+
+local function placeSet(y)
+    if #HB.ConsumableSet == 0 then return y end
+    local title = goodsTitles.set or newGoodsTitle()
+    goodsTitles.set = title
+    title.label:SetText(L["Best set"])
+    title.hint:SetText(L["All of this adds up. Green is active, gray is missing in your bags."])
+    title:ClearAllPoints()
+    title:SetPoint("TOPLEFT", goods, "TOPLEFT", 0, -y)
+    y = y + 28
+    for i, id in ipairs(HB.ConsumableSet) do
+        local b = setIcons[i] or newSetIcon()
+        setIcons[i] = b
+        b.enchant = HB.consumableByItem[id]
+        b.icon:SetTexture(HB:EnchantIcon(b.enchant))
+        b:ClearAllPoints()
+        b:SetPoint("TOPLEFT", goods, "TOPLEFT", 6 + (i - 1) * (SET_ICON + SET_GAP), -y)
+        setState(b)
+    end
+    return y + SET_ICON + 14
+end
+
 local function refreshGoods()
     for _, t in ipairs(goodsTitles) do t:Hide() end
     for _, row in ipairs(goodsRows) do row:Hide() end
-    local y, n = 4, 0
+    local y, n = placeSet(4), 0
     for gi, group in ipairs(HB.CONSUMABLE_GROUPS) do
         local title
         for _, c in ipairs(HB.Consumables) do
@@ -713,6 +761,7 @@ local function refreshGoods()
 end
 
 Window.goodsRows = goodsRows
+Window.setIcons = setIcons
 
 local function watchBuffs()
     if frame:IsShown() and view == "consumables" then
@@ -736,6 +785,7 @@ local function buffsChanged()
         for _, row in ipairs(goodsRows) do
             if row:IsShown() then row.state:SetText(HB:ConsumableState(row.enchant)) end
         end
+        for _, b in ipairs(setIcons) do setState(b) end
     end)
 end
 

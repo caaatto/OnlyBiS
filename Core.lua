@@ -33,6 +33,7 @@ HB.SPEC = SPEC
 HB.Items = SPEC.items
 HB.Enchants = SPEC.enchants or {}
 HB.Consumables = SPEC.consumables or {}
+HB.ConsumableSet = SPEC.consumableSet or {}
 HB.SPEC_NAME = L[SPEC.title]
 HB.ICON = SPEC.icon
 HB.TAG = "|cff" .. SPEC.color .. HB.TITLE .. "|r"
@@ -147,12 +148,16 @@ HB.consumableByItem = {}
 for _, c in ipairs(HB.Consumables) do HB.consumableByItem[c.item] = c end
 HB.CONSUMABLE_GROUPS = {
     { key = "FLASK", label = "Flask", hint = "Only one flask at a time. It stays through death." },
-    { key = "ELIXIR", label = "Elixirs", hint = "Work together with a flask. Two elixirs for the same stat may not both count." },
-    { key = "BUFF", label = "More buffs" },
-    { key = "FOOD", label = "Food", hint = "Only one food buff at a time." },
-    { key = "POTION", label = "Potions and more", hint = "Potions share one cooldown." },
-    { key = "WEAPON", label = "On your weapon" },
+    { key = "ELIXIR", label = "Elixirs", hint = "Add up with flask and food. Each stat and the crit count only once, the highest wins." },
+    { key = "BUFF", label = "More buffs", hint = "Jujus and Firewater count like elixirs, Blasted Lands buffs add up with them." },
+    { key = "FOOD", label = "Food", hint = "Only one food buff at a time. Adds up with flask and elixirs." },
+    { key = "POTION", label = "Potions and more", hint = "Potions share one cooldown and add up with everything else." },
+    { key = "WEAPON", label = "On your weapon", hint = "One oil or stone per weapon. A poison or shaman imbue works on top." },
     { key = "BOMB", label = "Explosives", hint = "Explosives share one cooldown." },
+}
+HB.CLASH_STATS = {
+    agi = "Agility", str = "Strength", int = "Intellect", crit = "Crit", ap = "Attack Power", sp = "Spell damage",
+    heal = "Healing", mp5 = "Mana regeneration", maxhealth = "Maximum health", armor = "Armor",
 }
 HB.STAT_TEXTS = {
     agi = "+%s Agility", str = "+%s Strength", int = "+%s Intellect", sta = "+%s Stamina", ap = "+%s Attack Power",
@@ -847,8 +852,24 @@ function HB:ConsumableState(c)
     return ""
 end
 
+function HB:ClashLines(c)
+    local lines = {}
+    for _, clash in ipairs(c.clash or {}) do
+        local names = {}
+        for i, id in ipairs(clash[2]) do names[i] = self:EnchantName(self.consumableByItem[id]) end
+        local list = table.concat(names, ", ")
+        if clash[1] == "all" then
+            lines[#lines + 1] = L["Not together with: %s"]:format(list)
+        else
+            lines[#lines + 1] = L["%s counts only once, also given by: %s"]:format(L[self.CLASH_STATS[clash[1]]], list)
+        end
+    end
+    return lines
+end
+
 function HB:ConsumableLines(c)
     local lines = {}
+    for i, line in ipairs(self:ClashLines(c)) do lines[i] = "|cffff9040" .. line .. "|r" end
     if c.note then lines[#lines + 1] = "|cffffd200" .. L[c.note] .. "|r" end
     if c.text then lines[#lines + 1] = L[c.text] end
     if c.profession then lines[#lines + 1] = L["Crafted"] .. ": " .. L[c.profession] end

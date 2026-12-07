@@ -26,7 +26,7 @@ Die Liste richtet sich automatisch nach deiner Klasse. Weitere Klassen und Spezi
 - **Jetzt kaufbar**: ein Slot leuchtet, wenn du genug Münzen oder Ehre für sein bestes fehlendes Item hast.
 - **Tier 0.5**: die Questreihe, die Tier-0-Teile für jeden Schritt, welche Kiste du wählen sollst und was du sonst mitbringen musst.
 - **Verzauberungen** je Slot, getrennt nach selbst machbar und von anderen Spielern. Das Addon erkennt, welche Verzauberung auf deiner Ausrüstung ist, und markiert fehlende oder andere im Fenster, im Charakterfenster und im Tooltip.
-- **Verbrauchsgüter**: Fläschchen, Elixiere, Essen, Tränke und Waffenbuffs für deinen Spec, was zusammen wirkt, was du in den Taschen hast und was gerade aktiv ist.
+- **Verbrauchsgüter**: Fläschchen, Elixiere, Essen, Tränke und Waffenbuffs für deinen Spec, mit einem besten Set, das zusammen zählt, einem Hinweis bei allem, was sich überschneidet, was du in den Taschen hast und was gerade aktiv ist.
 - **Filter** für PvP-, Ruf-, Handwerks-, Münz- und Quest-Items und zum Ausblenden schlechterer Items.
 
 ## Befehle

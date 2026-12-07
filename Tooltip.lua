@@ -29,6 +29,7 @@ local function itemLines(tooltip, data)
     if goods then
         tooltip:AddLine(" ")
         tooltip:AddDoubleLine(HB.TAG .. " |cffffffff" .. L["Consumables"] .. "|r", HB:RankText(goods.rank))
+        for _, line in ipairs(HB:ClashLines(goods)) do tooltip:AddLine(line, 1, 0.56, 0.25, true) end
         if goods.note then tooltip:AddLine(L[goods.note], 1, 0.82, 0, true) end
         return
     end
@@ -47,9 +48,11 @@ local function itemLines(tooltip, data)
     tooltip:AddLine(" ")
     tooltip:AddDoubleLine(HB.TAG .. " |cffffffff" .. HB:SlotLabel(e.slot) .. "|r", HB:RankLabel(e))
     if e.twin then tooltip:AddDoubleLine(HB.TAG .. " |cffffffff" .. HB:SlotLabel(e.twin.slot) .. "|r", HB:RankLabel(e.twin)) end
-    tooltip:AddLine(HB:SourceText(e), 0.9, 0.9, 0.9, true)
-    for _, line in ipairs(HB:CostLines(e)) do tooltip:AddLine(line, 0.8, 0.8, 0.8, true) end
     local state = HB:State(e)
+    if not state then
+        tooltip:AddLine(HB:SourceText(e), 0.9, 0.9, 0.9, true)
+        for _, line in ipairs(HB:CostLines(e)) do tooltip:AddLine(line, 0.8, 0.8, 0.8, true) end
+    end
     if state == "equipped" or state == "hand" then
         tooltip:AddLine(L["Equipped"], 0.25, 1, 0.25)
     elseif not HB:Shown(e) then

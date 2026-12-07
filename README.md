@@ -26,7 +26,7 @@ The list follows your class automatically. More classes and specs will follow. C
 - **Buyable now**: a slot glows when you have enough coins or honor for its best missing item.
 - **Tier 0.5**: the quest chain, the Tier 0 pieces each step needs, which box to pick and what else to bring.
 - **Enchants** per slot, split into the ones you can do yourself and the ones you need another player for. The addon sees which enchant is on your gear and marks missing or different ones in the window, on the character frame and in the tooltip.
-- **Consumables**: flask, elixirs, food, potions and weapon buffs for your spec, what works together, what you have in your bags and what is active.
+- **Consumables**: flask, elixirs, food, potions and weapon buffs for your spec, with a best set that adds up, a note on every item that overlaps with another one, what you have in your bags and what is active.
 - **Filters** for PvP, reputation, crafted, coin and quest items, and to hide worse items.
 
 ## Commands
