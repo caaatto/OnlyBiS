@@ -14,9 +14,7 @@ local function itemID(tooltip, data)
     return nil
 end
 
-local function onItem(tooltip, data)
-    if not (HB.db and HB.db.tooltip) then return end
-    if tooltip ~= GameTooltip and tooltip ~= ItemRefTooltip then return end
+local function itemLines(tooltip, data)
     local id = itemID(tooltip, data)
     local enchants = id and HB.enchantByItem[id]
     if enchants then
@@ -55,6 +53,14 @@ local function onItem(tooltip, data)
         if state == "owned" then tooltip:AddLine(L["In your bags"], 1, 0.82, 0) end
         if state == "bank" then tooltip:AddLine(L["In your bank"], 1, 0.82, 0) end
     end
+end
+
+local function onItem(tooltip, data)
+    if not (HB.db and HB.db.tooltip) then return end
+    if tooltip ~= GameTooltip and tooltip ~= ItemRefTooltip then return end
+    itemLines(tooltip, data)
+    local state = tooltip == GameTooltip and HB:DollEnchant(tooltip:GetOwner())
+    if state then tooltip:AddLine(HB.TAG .. " " .. state, 1, 1, 1, true) end
 end
 
 function HB:InitTooltip()

@@ -157,6 +157,7 @@ local IsEquipped = C_Item and C_Item.IsEquippedItem or IsEquippedItem
 local GetItemInfo = C_Item and C_Item.GetItemInfo or GetItemInfo
 local GetIcon = C_Item and C_Item.GetItemIconByID or GetItemIcon
 local GetQuality = C_Item and C_Item.GetItemQualityByID
+local GetInstant = C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant
 
 function HB:Count(id)
     if not id then return 0, 0 end
@@ -711,6 +712,99 @@ function HB:EnchantSource(en)
     return ""
 end
 
+local function wornEnchant(inv)
+    local link = HB.Plain(GetInventoryItemLink("player", inv))
+    if type(link) ~= "string" then return nil end
+    local id, enchant = link:match("item:(%d+):?(%d*)")
+    return tonumber(id), tonumber(enchant) or 0
+end
+
+local function fits(en, id)
+    if not (en.weapon or en.held) then return true end
+    if not GetInstant then return false end
+    local _, _, _, equipLoc, _, class, sub = GetInstant(id)
+    if en.held then return equipLoc == "INVTYPE_HOLDABLE" end
+    return class == 2 and sub ~= nil and math.floor(en.weapon / 2 ^ sub) % 2 == 1
+end
+
+function HB:EnchantState(key)
+    local list = enchantsBySlot[key]
+    local slot = list and slotByKey[key]
+    if not slot then return nil end
+    local id, worn = wornEnchant(slot.inv[1])
+    if not id then return nil end
+    local possible = false
+    for _, en in ipairs(list) do
+        if en.enchant == worn then return "done", en end
+        if not possible and self:EnchantShown(en) and fits(en, id) then possible = true end
+    end
+    if not possible then return nil end
+    return worn > 0 and "other" or "missing"
+end
+
+function HB:EnchantFits(en)
+    local id = wornEnchant(slotByKey[en.slot].inv[1])
+    return not id or fits(en, id)
+end
+
+local function enchantLine(inv)
+    local kind = Enum and Enum.TooltipDataLineType and Enum.TooltipDataLineType.ItemEnchantmentPermanent
+    if not (kind and C_TooltipInfo and C_TooltipInfo.GetInventoryItem) then return nil end
+    local data = C_TooltipInfo.GetInventoryItem("player", inv)
+    for _, line in ipairs(data and data.lines or {}) do
+        if HB.Plain(line.type) == kind then
+            local text = HB.Plain(line.leftText)
+            return text and text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") or nil
+        end
+    end
+    return nil
+end
+
+function HB:EnchantStateText(key)
+    local state = self:EnchantState(key)
+    if state == "done" then return "|cff40ff40" .. L["Enchanted"] .. "|r", state end
+    if state == "missing" then return "|cffff6060" .. L["Enchant missing"] .. "|r", state end
+    if state == "other" then
+        local line = enchantLine(slotByKey[key].inv[1])
+        return "|cffffd200" .. L["Not the recommended enchant"] .. (line and (" (" .. line .. ")") or "") .. "|r", state
+    end
+    return nil
+end
+
+function HB:EnchantProgress()
+    local done, total = 0, 0
+    for _, slot in ipairs(self.SLOTS) do
+        local state = self:EnchantState(slot.key)
+        if state then
+            total = total + 1
+            if state == "done" then done = done + 1 end
+        end
+    end
+    return done, total
+end
+
+function HB:ProgressText()
+    local text = L["BiS slots: %d/%d"]:format(self:Progress())
+    local done, total = self:EnchantProgress()
+    if total == 0 then return text end
+    return text .. "   " .. L["Enchants: %d/%d"]:format(done, total)
+end
+
+local lastEnchants
+local function enchantsChanged()
+    local now = {}
+    for _, slot in ipairs(HB.SLOTS) do
+        if enchantsBySlot[slot.key] then
+            local _, worn = wornEnchant(slot.inv[1])
+            now[#now + 1] = worn or "-"
+        end
+    end
+    now = table.concat(now, ",")
+    if now == lastEnchants then return false end
+    lastEnchants = now
+    return true
+end
+
 local PROFESSION_LINES = { Enchanting = 333, Leatherworking = 165, Tailoring = 197, Blacksmithing = 164 }
 
 function HB:HasProfession(name)
@@ -1077,6 +1171,7 @@ events:SetScript("OnEvent", function(_, event, ...)
             end
         end
         events:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
+        events:RegisterUnitEvent("UNIT_INVENTORY_CHANGED", "player")
         events:RegisterEvent("BAG_UPDATE_DELAYED")
         events:RegisterEvent("QUEST_TURNED_IN")
         events:RegisterEvent("QUEST_ACCEPTED")
@@ -1107,6 +1202,8 @@ events:SetScript("OnEvent", function(_, event, ...)
     elseif event == "PLAYERBANKSLOTS_CHANGED" or event == "PLAYERBANKBAGSLOTS_CHANGED" or event == "BAG_UPDATE_DELAYED" then
         if bankOpen then HB:ScanBank() end
         HB:Changed()
+    elseif event == "UNIT_INVENTORY_CHANGED" then
+        if enchantsChanged() then HB:Changed() end
     elseif event == "MERCHANT_SHOW" then
         HB:ScanMerchant()
     elseif event == "GET_ITEM_INFO_RECEIVED" then

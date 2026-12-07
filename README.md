@@ -25,7 +25,7 @@ The list follows your class automatically. More classes and specs will follow. C
 - **Dungeon Journal highlights** (with the DungeonJournal addon installed): bosses, loot rows and the in-dungeon tracker glow when they drop something you still need, including recipes for crafted gear.
 - **Buyable now**: a slot glows when you have enough coins or honor for its best missing item.
 - **Tier 0.5**: the quest chain, the Tier 0 pieces each step needs, which box to pick and what else to bring.
-- **Enchants** per slot, split into the ones you can do yourself and the ones you need another player for.
+- **Enchants** per slot, split into the ones you can do yourself and the ones you need another player for. The addon sees which enchant is on your gear and marks missing or different ones in the window, on the character frame and in the tooltip.
 - **Filters** for PvP, reputation, crafted, coin and quest items, and to hide worse items.
 
 ## Commands

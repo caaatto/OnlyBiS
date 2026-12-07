@@ -10,7 +10,7 @@ local BUTTONS = {
     [17] = "CharacterSecondaryHandSlot", [18] = "CharacterRangedSlot",
 }
 
-local badges = {}
+local badges, enchantBadges = {}, {}
 local hooked = false
 
 local function badgeFor(inv, results)
@@ -30,6 +30,34 @@ local function badgeFor(inv, results)
         end
     end
     return HB.WAITING
+end
+
+function HB.MarkEnchant(texture, state)
+    if not state then
+        texture:Hide()
+        return
+    end
+    texture:SetTexture("Interface\\Icons\\Trade_Engraving")
+    texture:SetDesaturated(state ~= "done")
+    if state == "missing" then
+        texture:SetVertexColor(1, 0.3, 0.3)
+    elseif state == "other" then
+        texture:SetVertexColor(1, 0.82, 0)
+    else
+        texture:SetVertexColor(1, 1, 1)
+    end
+    texture:Show()
+end
+
+function HB:DollEnchant(button)
+    if not button then return nil end
+    for inv, name in pairs(BUTTONS) do
+        if _G[name] == button then
+            local slot = self.slotByInv[inv]
+            return slot and self:EnchantStateText(slot.key) or nil
+        end
+    end
+    return nil
 end
 
 function HB:UpdatePaperDoll()
@@ -55,6 +83,17 @@ function HB:UpdatePaperDoll()
                     badge:Hide()
                 end
             end
+            local slot = HB.slotByInv[inv]
+            local state = on and slot and HB:EnchantState(slot.key) or nil
+            if state == "done" then state = nil end
+            local mark = enchantBadges[inv]
+            if not mark and state then
+                mark = button:CreateTexture(nil, "OVERLAY", nil, 7)
+                mark:SetSize(13, 13)
+                mark:SetPoint("BOTTOMRIGHT", button, "BOTTOMRIGHT", 2, -2)
+                enchantBadges[inv] = mark
+            end
+            if mark then HB.MarkEnchant(mark, state) end
         end
     end
 end
@@ -77,8 +116,7 @@ local function opener()
     b:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(L["Open %s"]:format(HB.TITLE), 1, 1, 1)
-        local done, total = HB:Progress()
-        GameTooltip:AddLine(L["BiS slots: %d/%d"]:format(done, total), 1, 0.82, 0)
+        GameTooltip:AddLine(HB:ProgressText(), 1, 0.82, 0)
         GameTooltip:Show()
     end)
     b:SetScript("OnLeave", function() GameTooltip:Hide() end)

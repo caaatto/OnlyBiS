@@ -139,6 +139,19 @@ local function newSlotRow(index, slot)
     row.name = text(row, "GameFontNormal")
     row.name:SetPoint("TOPLEFT", row.icon, "TOPRIGHT", 6, 0)
     row.name:SetText(L[slot.label])
+    row.enchant = row:CreateTexture(nil, "OVERLAY")
+    row.enchant:SetSize(12, 12)
+    row.enchant:SetPoint("LEFT", row.name, "RIGHT", 5, 0)
+    row.enchant:Hide()
+    row:SetScript("OnEnter", function(self)
+        local state = HB:EnchantStateText(slot.key)
+        if not state then return end
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(L[slot.label], 1, 1, 1)
+        GameTooltip:AddLine(state)
+        GameTooltip:Show()
+    end)
+    row:SetScript("OnLeave", hideTooltip)
     row.sub = text(row, "GameFontHighlightSmall")
     row.sub:SetPoint("BOTTOMLEFT", row.icon, "BOTTOMRIGHT", 6, 0)
     row.sub:SetPoint("RIGHT", row, "RIGHT", -22, 0)
@@ -277,7 +290,14 @@ local function fillEnchant(c, en, y)
     c.border:SetVertexColor(0.1, 1, 0.1)
     c.name:SetText(HB:EnchantName(en))
     c.name:SetTextColor(0.1, 1, 0.1)
-    c.rank:SetText("|cff1aff1a" .. L["Enchant"] .. "|r")
+    local _, worn = HB:EnchantState(en.slot)
+    local state = ""
+    if worn and worn.enchant == en.enchant then
+        state = "  |cff40ff40" .. L["Equipped"] .. "|r"
+    elseif not HB:EnchantFits(en) then
+        state = "  |cff9d9d9d" .. L["Does not fit your item"] .. "|r"
+    end
+    c.rank:SetText("|cff1aff1a" .. L["Enchant"] .. "|r" .. state)
     c.stripe:SetColorTexture(0.1, 1, 0.1, 0.9)
     c.source:SetText(HB:EnchantSource(en))
     local lines = HB:EnchantLines(en)
@@ -375,6 +395,7 @@ local function refreshGear()
         row.icon:SetTexture(GetInventoryItemTexture("player", slot.inv[1]) or slotTexture(slot.inv[1]))
         row.sel:SetShown(selected == slot.key)
         row.mark:Show()
+        HB.MarkEnchant(row.enchant, HB:EnchantState(slot.key))
         local buy = not r.done and HB:Buyable(slot)
         row.buy:SetShown(buy and true or false)
         if buy and not row.pulse:IsPlaying() then row.pulse:Play() end
@@ -428,6 +449,8 @@ local function refreshGear()
     detail.selfTitle:Hide()
     detail.otherTitle:Hide()
     if #own + #others > 0 then
+        local state = HB:EnchantStateText(slot.key)
+        detail.enchantTitle:SetText(L["Enchant"] .. (state and ("   " .. state) or ""))
         detail.enchantTitle:ClearAllPoints()
         detail.enchantTitle:SetPoint("TOPLEFT", detail, "TOPLEFT", 4, -(y + 4))
         detail.enchantTitle:Show()
@@ -705,8 +728,7 @@ end
 
 function Window:Refresh()
     if not frame or not frame:IsShown() or not HB.db then return end
-    local done, total = HB:Progress()
-    frame.progress:SetText(L["BiS slots: %d/%d"]:format(done, total))
+    frame.progress:SetText(HB:ProgressText())
     if view == "gear" then refreshGear() else refreshPlan() end
 end
 
@@ -746,8 +768,7 @@ do
 
     local function fillTooltip(tt)
         tt:AddDoubleLine(HB.TITLE .. ": " .. HB.SPEC_NAME, L["Phase %d"]:format(HB.PHASE), 1, 1, 1, 0.7, 0.7, 0.7)
-        local done, total = HB:Progress()
-        tt:AddLine(L["BiS slots: %d/%d"]:format(done, total), 1, 0.82, 0)
+        tt:AddLine(HB:ProgressText(), 1, 0.82, 0)
         tt:AddLine(L["Left click: window. Right click: plan."], 0.8, 0.8, 0.8)
     end
 
