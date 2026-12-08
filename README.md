@@ -10,6 +10,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 - Protection Paladin
 - Retribution Paladin
 - Assassination Rogue
+- Elemental Shaman
 - Enhancement Shaman
 - Fury Warrior
 

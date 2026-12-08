@@ -162,6 +162,7 @@ HB.CLASH_STATS = {
 HB.STAT_TEXTS = {
     agi = "+%s Agility", str = "+%s Strength", int = "+%s Intellect", sta = "+%s Stamina", ap = "+%s Attack Power",
     crit = "+%s%% critical hit", spellcrit = "+%s%% spell critical hit", hit = "+%s%% hit", heal = "+%s Healing", sp = "+%s spell damage", holy = "+%s Holy damage",
+    naturesp = "+%s Nature spell damage", firesp = "+%s Fire spell damage", spi = "+%s Spirit",
     mp5 = "%s mana every 5 sec", maxmana = "+%s maximum mana", maxhealth = "+%s maximum health", mana = "Restores %s mana",
     health = "Restores %s health", energy = "Restores %s energy", rage = "+%s Rage", damage = "+%s weapon damage", physical = "+%s physical damage",
     armor = "+%s Armor", haste = "+%s%% haste", avoided = "%s%% less chance to be dodged or parried", fire = "%s Fire damage",
@@ -1153,21 +1154,22 @@ end
 function HB:ScanMerchant()
     local count = GetMerchantNumItems and GetMerchantNumItems() or 0
     for i = 1, count do
-        local id = GetMerchantItemID and GetMerchantItemID(i)
+        local id = GetMerchantItemID and HB.Plain(GetMerchantItemID(i))
         if id and byID[id] then
             local parts = {}
             local price
             if C_MerchantFrame and C_MerchantFrame.GetItemInfo then
                 local info = C_MerchantFrame.GetItemInfo(i)
-                price = info and info.price
+                price = info and HB.Plain(info.price)
             elseif GetMerchantItemInfo then
                 local _, _, p = GetMerchantItemInfo(i)
-                price = p
+                price = HB.Plain(p)
             end
             if price and price > 0 then parts[#parts + 1] = HB.Money(price) end
             local costs = GetMerchantItemCostInfo and GetMerchantItemCostItem and GetMerchantItemCostInfo(i) or 0
             for j = 1, costs do
                 local texture, value, link, name = GetMerchantItemCostItem(i, j)
+                texture, value, link, name = HB.Plain(texture), HB.Plain(value), HB.Plain(link), HB.Plain(name)
                 if value and value > 0 then
                     local label = name or (link and link:match("%[(.-)%]")) or ""
                     parts[#parts + 1] = value .. " " .. (texture and ("|T" .. texture .. ":0|t ") or "") .. label
@@ -1284,7 +1286,7 @@ local TALENT_EVENTS = { PLAYER_TALENT_UPDATE = true, ACTIVE_TALENT_GROUP_CHANGED
 local SLASH_KEY = addonName:upper()
 for i, cmd in ipairs(HB.SLASH) do _G["SLASH_" .. SLASH_KEY .. i] = cmd end
 SlashCmdList[SLASH_KEY] = function(msg)
-    msg = (msg or ""):lower():match("^%s*(.-)%s*$")
+    msg = (HB.Plain(msg) or ""):lower():match("^%s*(.-)%s*$")
     if msg == "plan" then
         HB.Window:Show("plan")
     elseif msg == "consumables" or msg == "cons" then
