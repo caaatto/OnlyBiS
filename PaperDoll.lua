@@ -98,20 +98,26 @@ function HB:UpdatePaperDoll()
     end
 end
 
+function HB:UpdateOpener()
+    local b = _G[addonName .. "CharacterButton"]
+    if not b then return end
+    b:SetNormalTexture(HB.ICON)
+    b:SetPushedTexture(HB.ICON)
+    local pushed = b:GetPushedTexture()
+    if pushed then pushed:SetVertexColor(0.7, 0.7, 0.7) end
+    b.border:SetVertexColor(HB.COLOR[1], HB.COLOR[2], HB.COLOR[3])
+end
+
 local function opener()
     if not CharacterFrame or _G[addonName .. "CharacterButton"] then return end
     local b = CreateFrame("Button", addonName .. "CharacterButton", CharacterFrame)
     b:SetSize(32, 32)
     b:SetPoint("BOTTOMLEFT", CharacterFrame, "BOTTOMRIGHT", 2, 40)
-    b:SetNormalTexture(HB.ICON)
-    b:SetPushedTexture(HB.ICON)
-    local pushed = b:GetPushedTexture()
-    if pushed then pushed:SetVertexColor(0.7, 0.7, 0.7) end
     b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
     b.border = b:CreateTexture(nil, "OVERLAY")
     b.border:SetTexture("Interface\\Common\\WhiteIconFrame")
     b.border:SetAllPoints()
-    b.border:SetVertexColor(HB.COLOR[1], HB.COLOR[2], HB.COLOR[3])
+    HB:UpdateOpener()
     b:SetScript("OnClick", function() HB.Window:Toggle() end)
     b:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")

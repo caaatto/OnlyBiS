@@ -7,11 +7,12 @@ Deutsche Fassung: [README.de.md](README.de.md)
 ## Supported specs
 
 - Holy Paladin
+- Retribution Paladin
 - Assassination Rogue
 - Enhancement Shaman
 - Fury Warrior
 
-The list follows your class automatically. More classes and specs will follow. Characters of other classes see nothing from the addon.
+The list follows your class automatically. If your class has more than one list, the talent tree with the most points decides, or you pick one with the Spec button in the window. Your choice is saved per character. More classes and specs will follow. Characters of other classes see nothing from the addon.
 
 ## Features
 

@@ -107,12 +107,22 @@ local function filterMenu(owner)
     end)
 end
 
-local function newSlotRow(index, slot)
+local function specMenu(owner)
+    if not (MenuUtil and MenuUtil.CreateContextMenu) then return end
+    MenuUtil.CreateContextMenu(owner, function(_, root)
+        root:CreateRadio(L["Follow your talents"], function() return HB.db.spec == nil end, function() HB:ChooseSpec(nil) end)
+        for _, spec in ipairs(HB.ClassSpecs) do
+            local title = spec.title
+            root:CreateRadio(L[title], function() return HB.db.spec == title end, function() HB:ChooseSpec(title) end)
+        end
+    end)
+end
+
+local function newSlotRow(index)
     local row = CreateFrame("Button", nil, left)
     row:SetHeight(28)
     row:SetPoint("TOPLEFT", left, "TOPLEFT", 4, -5 - (index - 1) * 29)
     row:SetPoint("RIGHT", left, "RIGHT", -4, 0)
-    row.slot = slot
     row.sel = row:CreateTexture(nil, "BACKGROUND")
     row.sel:SetAllPoints()
     row.sel:SetTexture("Interface\\QuestFrame\\UI-QuestLogTitleHighlight")
@@ -138,16 +148,15 @@ local function newSlotRow(index, slot)
     row.icon:SetPoint("LEFT", 2, 0)
     row.name = text(row, "GameFontNormal")
     row.name:SetPoint("TOPLEFT", row.icon, "TOPRIGHT", 6, 0)
-    row.name:SetText(L[slot.label])
     row.enchant = row:CreateTexture(nil, "OVERLAY")
     row.enchant:SetSize(12, 12)
     row.enchant:SetPoint("LEFT", row.name, "RIGHT", 5, 0)
     row.enchant:Hide()
     row:SetScript("OnEnter", function(self)
-        local state = HB:EnchantStateText(slot.key)
+        local state = HB:EnchantStateText(self.slot.key)
         if not state then return end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        GameTooltip:SetText(L[slot.label], 1, 1, 1)
+        GameTooltip:SetText(L[self.slot.label], 1, 1, 1)
         GameTooltip:AddLine(state)
         GameTooltip:Show()
     end)
@@ -159,8 +168,8 @@ local function newSlotRow(index, slot)
     row.mark = row:CreateTexture(nil, "OVERLAY")
     row.mark:SetSize(16, 16)
     row.mark:SetPoint("RIGHT", -4, 0)
-    row:SetScript("OnClick", function()
-        selected = slot.key
+    row:SetScript("OnClick", function(self)
+        selected = self.slot.key
         Window:Refresh()
     end)
     return row
@@ -389,8 +398,8 @@ end
 Window.rows = slotRows
 
 local function refreshGear()
-    for _, row in ipairs(slotRows) do
-        local slot = row.slot
+    for i, slot in ipairs(HB.SLOTS) do
+        local row = slotRows[i]
         local r = HB:Evaluate(slot)
         row.icon:SetTexture(GetInventoryItemTexture("player", slot.inv[1]) or slotTexture(slot.inv[1]))
         row.sel:SetShown(selected == slot.key)
@@ -694,6 +703,7 @@ local function setState(b)
 end
 
 local function placeSet(y)
+    for i = #HB.ConsumableSet + 1, #setIcons do setIcons[i]:Hide() end
     if #HB.ConsumableSet == 0 then return y end
     local title = goodsTitles.set or newGoodsTitle()
     goodsTitles.set = title
@@ -710,6 +720,7 @@ local function placeSet(y)
         b:ClearAllPoints()
         b:SetPoint("TOPLEFT", goods, "TOPLEFT", 6 + (i - 1) * (SET_ICON + SET_GAP), -y)
         setState(b)
+        b:Show()
     end
     return y + SET_ICON + 14
 end
@@ -785,7 +796,9 @@ local function buffsChanged()
         for _, row in ipairs(goodsRows) do
             if row:IsShown() then row.state:SetText(HB:ConsumableState(row.enchant)) end
         end
-        for _, b in ipairs(setIcons) do setState(b) end
+        for i = 1, #HB.ConsumableSet do
+            if setIcons[i] then setState(setIcons[i]) end
+        end
     end)
 end
 
@@ -811,6 +824,21 @@ local function scrollArea(parent, width)
     return content, scroll
 end
 
+function Window:SpecChanged()
+    if not frame then return end
+    frame:SetTitle(HB.TITLE .. ": " .. HB.SPEC_NAME .. "  |cffbbbbbb" .. L["Phase %d"]:format(HB.PHASE) .. "|r")
+    if frame.SetPortraitToAsset then frame:SetPortraitToAsset(HB.ICON) end
+    for i, slot in ipairs(HB.SLOTS) do
+        local row = slotRows[i] or newSlotRow(i)
+        slotRows[i] = row
+        row.slot = slot
+        row.name:SetText(L[slot.label])
+        row:Show()
+    end
+    for i = #HB.SLOTS + 1, #slotRows do slotRows[i]:Hide() end
+    if not HB.slotByKey[selected] then selected = "HEAD" end
+end
+
 local function build()
     frame = CreateFrame("Frame", addonName .. "Frame", UIParent, "ButtonFrameTemplate")
     frame:Hide()
@@ -824,8 +852,6 @@ local function build()
     frame:RegisterForDrag("LeftButton")
     frame:SetScript("OnDragStart", frame.StartMoving)
     frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
-    frame:SetTitle(HB.TITLE .. ": " .. HB.SPEC_NAME .. "  |cffbbbbbb" .. L["Phase %d"]:format(HB.PHASE) .. "|r")
-    if frame.SetPortraitToAsset then frame:SetPortraitToAsset(HB.ICON) end
     if ButtonFrameTemplate_HideButtonBar then ButtonFrameTemplate_HideButtonBar(frame) end
     if frame.Inset then frame.Inset:Hide() end
     tinsert(UISpecialFrames, addonName .. "Frame")
@@ -848,6 +874,10 @@ local function build()
 
     frame.filter = panelButton(frame, L["Filter"], filterMenu)
     frame.filter:SetPoint("LEFT", frame.goodsTab, "RIGHT", 12, 0)
+    if #HB.ClassSpecs > 1 then
+        frame.spec = panelButton(frame, L["Spec"], specMenu)
+        frame.spec:SetPoint("LEFT", frame.filter, "RIGHT", 4, 0)
+    end
 
     frame.progress = text(frame, "GameFontNormal")
     frame.progress:SetJustifyH("RIGHT")
@@ -871,7 +901,7 @@ local function build()
     goodsInset:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -6, 4)
     goods = scrollArea(goodsInset, PLAN_W)
 
-    for i, slot in ipairs(HB.SLOTS) do slotRows[i] = newSlotRow(i, slot) end
+    Window:SpecChanged()
 
     detail = scrollArea(right, DETAIL_W)
     detail.title = text(detail, "GameFontNormalLarge")
@@ -943,7 +973,7 @@ function Window:IsShown()
 end
 
 do
-    local button
+    local button, object
 
     local function click(_, mouse)
         if mouse == "RightButton" then
@@ -987,10 +1017,10 @@ do
         bg:SetSize(20, 20)
         bg:SetTexture("Interface\\Minimap\\UI-Minimap-Background")
         bg:SetPoint("TOPLEFT", 7, -5)
-        local icon = b:CreateTexture(nil, "ARTWORK")
-        icon:SetSize(17, 17)
-        icon:SetTexture(HB.ICON)
-        icon:SetPoint("TOPLEFT", 7, -6)
+        b.icon = b:CreateTexture(nil, "ARTWORK")
+        b.icon:SetSize(17, 17)
+        b.icon:SetTexture(HB.ICON)
+        b.icon:SetPoint("TOPLEFT", 7, -6)
         local border = b:CreateTexture(nil, "OVERLAY")
         border:SetSize(53, 53)
         border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
@@ -1015,7 +1045,7 @@ do
         local broker = stub and stub("LibDataBroker-1.1", true)
         local lib = stub and stub("LibDBIcon-1.0", true)
         if broker and lib then
-            local object = broker:NewDataObject(addonName, {
+            object = broker:NewDataObject(addonName, {
                 type = "launcher",
                 icon = HB.ICON,
                 label = HB.TITLE,
@@ -1028,6 +1058,11 @@ do
         end
         button = ownButton()
         button:SetShown(not db.minimap.hide)
+    end
+
+    function HB:UpdateMinimapIcon()
+        if object then object.icon = HB.ICON end
+        if button then button.icon:SetTexture(HB.ICON) end
     end
 
     function HB:ToggleMinimap()

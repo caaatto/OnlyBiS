@@ -7,19 +7,20 @@ HB.TITLE = "Only BiS"
 HB.SLASH = { "/bis", "/onlybis" }
 HB.LOGO = "Interface\\Icons\\INV_10_Specialization_ProfessionBook_Tailoring_Color2"
 
+local compartment = { text = HB.TITLE, notCheckable = true }
 local function addCompartment(icon, func)
     local frame = AddonCompartmentFrame
-    if frame and frame.RegisterAddon then
-        frame:RegisterAddon({ text = HB.TITLE, icon = icon, notCheckable = true, func = func })
-    end
+    compartment.icon, compartment.func = icon, func
+    if frame and frame.RegisterAddon then frame:RegisterAddon(compartment) end
 end
 
 local _, playerClass = UnitClass("player")
-local SPEC
+local specs = {}
+HB.ClassSpecs = specs
 for _, spec in ipairs(HB.SPECS or {}) do
-    if not SPEC and spec.class == playerClass then SPEC = spec end
+    if spec.class == playerClass then specs[#specs + 1] = spec end
 end
-if not SPEC then
+if #specs == 0 then
     HB.off = true
     HB.TAG = "|cffffd200" .. HB.TITLE .. "|r"
     local function sorry() print(HB.TAG .. ": " .. L["There is no list for your class yet."]) end
@@ -29,16 +30,6 @@ if not SPEC then
     addCompartment(HB.LOGO, sorry)
     return
 end
-HB.SPEC = SPEC
-HB.Items = SPEC.items
-HB.Enchants = SPEC.enchants or {}
-HB.Consumables = SPEC.consumables or {}
-HB.ConsumableSet = SPEC.consumableSet or {}
-HB.SPEC_NAME = L[SPEC.title]
-HB.ICON = SPEC.icon
-HB.TAG = "|cff" .. SPEC.color .. HB.TITLE .. "|r"
-HB.COLOR = { tonumber(SPEC.color:sub(1, 2), 16) / 255, tonumber(SPEC.color:sub(3, 4), 16) / 255, tonumber(SPEC.color:sub(5, 6), 16) / 255 }
-HB.PHASE = SPEC.phase or 1
 HB.RANK_NAMES = { "BiS", "Great", "Good", "Option" }
 HB.RANK_COLORS = {
     { 1, 0.5, 0 },
@@ -49,7 +40,7 @@ HB.RANK_COLORS = {
 HB.READY = "Interface\\RaidFrame\\ReadyCheck-Ready"
 HB.WAITING = "Interface\\RaidFrame\\ReadyCheck-Waiting"
 
-HB.SLOTS = {
+local ALL_SLOTS = {
     { key = "HEAD", label = "Head", inv = { 1 } },
     { key = "NECK", label = "Neck", inv = { 2 } },
     { key = "SHOULDER", label = "Shoulder", inv = { 3 } },
@@ -66,14 +57,6 @@ HB.SLOTS = {
     { key = "OFFHAND", label = "Off Hand", inv = { 17 } },
     { key = "RELIC", label = "Libram", inv = { 18 } },
 }
-for i = #HB.SLOTS, 1, -1 do
-    local slot = HB.SLOTS[i]
-    if SPEC.skip and SPEC.skip[slot.key] then
-        table.remove(HB.SLOTS, i)
-    elseif SPEC.labels and SPEC.labels[slot.key] then
-        slot.label = SPEC.labels[slot.key]
-    end
-end
 
 HB.PVP_KEYS = { [729] = "AV", [730] = "AV", [889] = "WSG", [890] = "WSG", [509] = "AB", [510] = "AB", [2798] = "DI", [2799] = "DI" }
 HB.CURRENCY_NAMES = { [3469] = "Tarnished Undermine Real" }
@@ -82,70 +65,87 @@ HB.HONOR_CURRENCY = 1792
 local byID, bySlot, slotByKey, slotByInv, byRecipe = {}, {}, {}, {}, {}
 HB.byID, HB.bySlot, HB.slotByKey, HB.slotByInv, HB.byRecipe = byID, bySlot, slotByKey, slotByInv, byRecipe
 
-for _, slot in ipairs(HB.SLOTS) do
-    slotByKey[slot.key] = slot
-    bySlot[slot.key] = {}
-    for _, inv in ipairs(slot.inv) do slotByInv[inv] = slot end
-end
-for _, e in ipairs(HB.Items) do
-    local list = bySlot[e.slot]
-    if list then
-        local first = byID[e.id]
-        if first then
-            first.twin = e
-        else
-            byID[e.id] = e
-            if e.horde then byID[e.horde] = e end
-        end
-        if e.recipe then byRecipe[e.recipe] = e end
-        list[#list + 1] = e
-    end
-end
+local combosBySlot, combosByEntry, enchantsBySlot, enchantByItem, consumableByItem = {}, {}, {}, {}, {}
+HB.enchantsBySlot, HB.enchantByItem, HB.consumableByItem = enchantsBySlot, enchantByItem, consumableByItem
+HB.SLOTS = {}
 
-local combosBySlot, combosByEntry = {}, {}
-for _, combo in ipairs(SPEC.combos or {}) do
-    local c = { bis = combo.bis, name = combo.name, need = combo.need or #combo.items, entries = {}, covers = {} }
-    local slots = {}
-    for _, id in ipairs(combo.items) do
-        local e = byID[id]
-        c.entries[#c.entries + 1] = e
-        slots[#slots + 1] = e.slot
-        combosByEntry[e] = combosByEntry[e] or {}
-        table.insert(combosByEntry[e], c)
-    end
-    for _, key in ipairs(combo.covers or {}) do
-        slots[#slots + 1] = key
-        c.covers[key] = true
-    end
-    if c.bis then
-        for _, key in ipairs(slots) do
-            combosBySlot[key] = combosBySlot[key] or {}
-            table.insert(combosBySlot[key], c)
-        end
-    end
-end
-
-local enchantsBySlot, enchantByItem = {}, {}
-HB.enchantsBySlot, HB.enchantByItem = enchantsBySlot, enchantByItem
-for _, en in ipairs(HB.Enchants or {}) do
-    local list = enchantsBySlot[en.slot]
+local function push(map, key, value)
+    local list = map[key]
     if not list then
         list = {}
-        enchantsBySlot[en.slot] = list
+        map[key] = list
     end
-    list[#list + 1] = en
-    if en.item then
-        local t = enchantByItem[en.item]
-        if not t then
-            t = {}
-            enchantByItem[en.item] = t
+    list[#list + 1] = value
+end
+
+local function useSlots(spec)
+    for _, base in ipairs(ALL_SLOTS) do
+        if not (spec.skip and spec.skip[base.key]) then
+            local slot = { key = base.key, label = spec.labels and spec.labels[base.key] or base.label, inv = base.inv }
+            HB.SLOTS[#HB.SLOTS + 1] = slot
+            slotByKey[slot.key] = slot
+            bySlot[slot.key] = {}
+            for _, inv in ipairs(slot.inv) do slotByInv[inv] = slot end
         end
-        t[#t + 1] = en
     end
 end
 
-HB.consumableByItem = {}
-for _, c in ipairs(HB.Consumables) do HB.consumableByItem[c.item] = c end
+local function useItems(spec)
+    for _, e in ipairs(spec.items) do
+        local list = bySlot[e.slot]
+        if list then
+            local first = byID[e.id]
+            if first then
+                first.twin = e
+            else
+                byID[e.id] = e
+                if e.horde then byID[e.horde] = e end
+            end
+            if e.recipe then byRecipe[e.recipe] = e end
+            list[#list + 1] = e
+        end
+    end
+end
+
+local function useCombos(spec)
+    for _, combo in ipairs(spec.combos or {}) do
+        local c = { bis = combo.bis, name = combo.name, need = combo.need or #combo.items, entries = {}, covers = {} }
+        for _, id in ipairs(combo.items) do
+            local e = byID[id]
+            c.entries[#c.entries + 1] = e
+            push(combosByEntry, e, c)
+            if c.bis then push(combosBySlot, e.slot, c) end
+        end
+        for _, key in ipairs(combo.covers or {}) do
+            c.covers[key] = true
+            if c.bis then push(combosBySlot, key, c) end
+        end
+    end
+end
+
+local function useSpec(spec)
+    HB.SPEC = spec
+    HB.Items = spec.items
+    HB.Enchants = spec.enchants or {}
+    HB.Consumables = spec.consumables or {}
+    HB.ConsumableSet = spec.consumableSet or {}
+    HB.SPEC_NAME = L[spec.title]
+    HB.ICON = spec.icon
+    HB.TAG = "|cff" .. spec.color .. HB.TITLE .. "|r"
+    HB.COLOR = { tonumber(spec.color:sub(1, 2), 16) / 255, tonumber(spec.color:sub(3, 4), 16) / 255, tonumber(spec.color:sub(5, 6), 16) / 255 }
+    HB.PHASE = spec.phase or 1
+    for _, map in ipairs({ HB.SLOTS, byID, bySlot, slotByKey, slotByInv, byRecipe, combosBySlot, combosByEntry, enchantsBySlot, enchantByItem, consumableByItem }) do wipe(map) end
+    useSlots(spec)
+    useItems(spec)
+    useCombos(spec)
+    for _, en in ipairs(HB.Enchants) do
+        push(enchantsBySlot, en.slot, en)
+        if en.item then push(enchantByItem, en.item, en) end
+    end
+    for _, c in ipairs(HB.Consumables) do consumableByItem[c.item] = c end
+end
+useSpec(specs[1])
+
 HB.CONSUMABLE_GROUPS = {
     { key = "FLASK", label = "Flask", hint = "Only one flask at a time. It stays through death." },
     { key = "ELIXIR", label = "Elixirs", hint = "Add up with flask and food. Each stat and the crit count only once, the highest wins." },
@@ -161,7 +161,7 @@ HB.CLASH_STATS = {
 }
 HB.STAT_TEXTS = {
     agi = "+%s Agility", str = "+%s Strength", int = "+%s Intellect", sta = "+%s Stamina", ap = "+%s Attack Power",
-    crit = "+%s%% critical hit", spellcrit = "+%s%% spell critical hit", hit = "+%s%% hit", heal = "+%s Healing", sp = "+%s spell damage",
+    crit = "+%s%% critical hit", spellcrit = "+%s%% spell critical hit", hit = "+%s%% hit", heal = "+%s Healing", sp = "+%s spell damage", holy = "+%s Holy damage",
     mp5 = "%s mana every 5 sec", maxmana = "+%s maximum mana", maxhealth = "+%s maximum health", mana = "Restores %s mana",
     health = "Restores %s health", energy = "Restores %s energy", rage = "+%s Rage", damage = "+%s weapon damage", physical = "+%s physical damage",
     armor = "+%s Armor", haste = "+%s%% haste", avoided = "%s%% less chance to be dodged or parried", fire = "%s Fire damage",
@@ -935,8 +935,10 @@ function HB:ScanRecipes()
     local ok, ids = pcall(T.GetAllRecipeIDs)
     if not ok or type(ids) ~= "table" then return end
     local wanted = {}
-    for _, en in ipairs(self.Enchants or {}) do
-        if en.spell then wanted[en.spell] = true end
+    for _, spec in ipairs(specs) do
+        for _, en in ipairs(spec.enchants or {}) do
+            if en.spell then wanted[en.spell] = true end
+        end
     end
     self.db.recipes = self.db.recipes or {}
     local changed = false
@@ -1195,6 +1197,87 @@ end
 
 HB.SetFlag = setFlag
 
+local function requestItems()
+    local load = C_Item and C_Item.RequestLoadItemDataByID
+    if not load then return end
+    for _, e in ipairs(HB.Items) do
+        if HB:Owns(e) then load(HB:ItemID(e)) end
+        if e.marks then load(e.marks[1]) end
+        if e.recipe then load(e.recipe) end
+        if e.trade then load(e.trade) end
+        if type(e.upgrade) == "table" then
+            for _, id in ipairs(e.upgrade) do load(id) end
+        elseif e.upgrade then
+            load(e.upgrade)
+        end
+        for _, r in ipairs(e.reagents or {}) do load(r[1]) end
+        for _, r in ipairs(e.bring or {}) do load(r[1]) end
+    end
+    for _, en in ipairs(HB.Enchants) do
+        if en.item then load(en.item) end
+        for _, r in ipairs(en.reagents or {}) do load(r[1]) end
+    end
+    for _, c in ipairs(HB.Consumables) do
+        load(c.item)
+        for _, r in ipairs(c.reagents or {}) do load(r[1]) end
+    end
+end
+
+local function treePoints()
+    local S, T = C_SpecializationInfo, C_Traits
+    if not (S and S.GetActiveSpecGroup and S.GetCombatConfigIDForSpecGroup and T and T.GetConfigInfo and T.GetGroupDisplayInfoByTreeID and T.GetGroupCurrencyInfo) then return nil end
+    local group = S.GetActiveSpecGroup()
+    local config = group and S.GetCombatConfigIDForSpecGroup(group)
+    local info = config and T.GetConfigInfo(config)
+    local tree = info and info.treeIDs and info.treeIDs[1]
+    local trees = tree and T.GetGroupDisplayInfoByTreeID(tree)
+    if not trees or #trees == 0 then return nil end
+    table.sort(trees, function(a, b) return a.orderIndex < b.orderIndex end)
+    local ids, spent, points = {}, {}, {}
+    for i, t in ipairs(trees) do ids[i] = t.groupID end
+    for _, g in ipairs(T.GetGroupCurrencyInfo(config, ids) or {}) do
+        local currency = g.currencyInfos and g.currencyInfos[1]
+        spent[g.traitNodeGroupID] = currency and currency.spent
+    end
+    for i, id in ipairs(ids) do points[i] = spent[id] or 0 end
+    return points
+end
+
+local function wantedSpec()
+    for _, spec in ipairs(specs) do
+        if spec.title == HB.db.spec then return spec end
+    end
+    local ok, points = pcall(treePoints)
+    if not (ok and points) then return HB.SPEC end
+    local best, most = HB.SPEC, points[HB.SPEC.tree] or 0
+    for _, spec in ipairs(specs) do
+        local n = points[spec.tree] or 0
+        if n > most then best, most = spec, n end
+    end
+    return best
+end
+
+function HB:UpdateSpec()
+    if #specs < 2 then return false end
+    local spec = wantedSpec()
+    if spec == self.SPEC then return false end
+    useSpec(spec)
+    compartment.icon = self.ICON
+    requestItems()
+    self.Window:SpecChanged()
+    self:UpdateOpener()
+    self:UpdateMinimapIcon()
+    self:Changed()
+    return true
+end
+
+function HB:ChooseSpec(title)
+    self.db.spec = title
+    self:UpdateSpec()
+end
+
+local TALENT_EVENTS = { PLAYER_TALENT_UPDATE = true, ACTIVE_TALENT_GROUP_CHANGED = true, TRAIT_CONFIG_UPDATED = true, TRAIT_CONFIG_LIST_UPDATED = true }
+
 local SLASH_KEY = addonName:upper()
 for i, cmd in ipairs(HB.SLASH) do _G["SLASH_" .. SLASH_KEY .. i] = cmd end
 SlashCmdList[SLASH_KEY] = function(msg)
@@ -1248,29 +1331,9 @@ events:SetScript("OnEvent", function(_, event, ...)
         HB.db = db
         local faction = HB.Plain(UnitFactionGroup("player"))
         if faction == "Alliance" or faction == "Horde" then HB.faction = faction end
-        if C_Item and C_Item.RequestLoadItemDataByID then
-            local load = C_Item.RequestLoadItemDataByID
-            for _, e in ipairs(HB.Items) do
-                if HB:Owns(e) then load(HB:ItemID(e)) end
-                if e.marks then load(e.marks[1]) end
-                if e.recipe then load(e.recipe) end
-                if e.trade then load(e.trade) end
-                if type(e.upgrade) == "table" then
-                    for _, id in ipairs(e.upgrade) do load(id) end
-                elseif e.upgrade then
-                    load(e.upgrade)
-                end
-                for _, r in ipairs(e.reagents or {}) do load(r[1]) end
-                for _, r in ipairs(e.bring or {}) do load(r[1]) end
-            end
-            for _, en in ipairs(HB.Enchants or {}) do
-                if en.item then load(en.item) end
-                for _, r in ipairs(en.reagents or {}) do load(r[1]) end
-            end
-            for _, c in ipairs(HB.Consumables) do
-                load(c.item)
-                for _, r in ipairs(c.reagents or {}) do load(r[1]) end
-            end
+        if not HB:UpdateSpec() then requestItems() end
+        if #specs > 1 then
+            for name in pairs(TALENT_EVENTS) do pcall(events.RegisterEvent, events, name) end
         end
         events:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
         events:RegisterUnitEvent("UNIT_INVENTORY_CHANGED", "player")
@@ -1292,6 +1355,8 @@ events:SetScript("OnEvent", function(_, event, ...)
         if HB.InitPaperDoll then HB:InitPaperDoll() end
         if HB.InitDungeonGlow then HB:InitDungeonGlow() end
         if HB.InitMinimap then HB:InitMinimap() end
+    elseif TALENT_EVENTS[event] then
+        HB:UpdateSpec()
     elseif event == "TRADE_SKILL_SHOW" or event == "TRADE_SKILL_LIST_UPDATE" or event == "NEW_RECIPE_LEARNED" then
         HB:ScanRecipes()
         if event == "NEW_RECIPE_LEARNED" then HB:Changed() end
