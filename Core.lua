@@ -166,7 +166,8 @@ HB.STAT_TEXTS = {
     health = "Restores %s health", energy = "Restores %s energy", rage = "+%s Rage", damage = "+%s weapon damage", physical = "+%s physical damage",
     armor = "+%s Armor", haste = "+%s%% haste", avoided = "%s%% less chance to be dodged or parried", fire = "%s Fire damage",
     beasts = "+%s Attack Power against Beasts", demons = "+%s Attack Power against Demons",
-    nature = "Absorbs %s Nature damage", shadow = "Absorbs %s Shadow damage",
+    nature = "Absorbs %s Nature damage", shadow = "Absorbs %s Shadow damage", firewall = "Absorbs %s Fire damage", frost = "Absorbs %s Frost damage",
+    arcane = "Absorbs %s Arcane damage", holywall = "Absorbs %s Holy damage", allres = "+%s to all resistances", shadowres = "+%s Shadow resistance",
 }
 
 HB.faction = "Horde"
@@ -756,10 +757,11 @@ local function wornEnchant(inv)
 end
 
 local function fits(en, id)
-    if not (en.weapon or en.held) then return true end
+    if not (en.weapon or en.held or en.shield) then return true end
     if not GetInstant then return false end
     local _, _, _, equipLoc, _, class, sub = GetInstant(id)
     if en.held then return equipLoc == "INVTYPE_HOLDABLE" end
+    if en.shield then return equipLoc == "INVTYPE_SHIELD" end
     return class == 2 and sub ~= nil and math.floor(en.weapon / 2 ^ sub) % 2 == 1
 end
 
@@ -957,6 +959,7 @@ end
 
 function HB:EnchantLines(en)
     local lines = {}
+    if en.note then lines[#lines + 1] = "|cffffd200" .. L[en.note] .. "|r" end
     if en.copper then lines[#lines + 1] = L["Price: %s"]:format(HB.Money(en.copper)) end
     if en.rep then lines[#lines + 1] = self:RepLine(en.rep) end
     local quest = self:Field(en, "quest")

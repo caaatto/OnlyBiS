@@ -7,6 +7,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 ## Supported specs
 
 - Holy Paladin
+- Protection Paladin
 - Retribution Paladin
 - Assassination Rogue
 - Enhancement Shaman

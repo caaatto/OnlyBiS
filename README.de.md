@@ -7,6 +7,7 @@ English version: [README.md](README.md)
 ## Unterstützte Spezialisierungen
 
 - Heilig-Paladin
+- Schutz-Paladin
 - Vergelter-Paladin
 - Meucheln-Schurke
 - Verstärker-Schamane
