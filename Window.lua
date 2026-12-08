@@ -86,6 +86,8 @@ local FILTERS = {
     { "hideWorse", "Hide worse items", "Only list items up to the best one you already own." },
     { "tooltip", "Tooltips", "Add the BiS rank and source to item tooltips." },
     { "journalGlow", "Dungeon Journal glow", "Bosses and loot that still drop BiS or Great items for you glow in the Dungeon Journal." },
+    { "foilTip", "Glass effect on tooltips", "The tooltip of a worn item shines like a holo card if it has a recommended enchant. Without one it looks like frosted glass." },
+    { "foilIcon", "Glass effect on icons", "The icon of a worn item shines like a holo card when you hover it, if it has a recommended enchant. Without one it looks like frosted glass." },
 }
 
 local function filterMenu(owner)
@@ -193,6 +195,7 @@ local function newCard()
     c.iconButton:SetScript("OnClick", itemClick)
     c.icon = c.iconButton:CreateTexture(nil, "ARTWORK")
     c.icon:SetAllPoints()
+    c.iconButton.icon = c.icon
     c.border = c.iconButton:CreateTexture(nil, "OVERLAY")
     c.border:SetTexture("Interface\\Common\\WhiteIconFrame")
     c.border:SetAllPoints()

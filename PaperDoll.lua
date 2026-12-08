@@ -49,15 +49,17 @@ function HB.MarkEnchant(texture, state)
     texture:Show()
 end
 
-function HB:DollEnchant(button)
+function HB:DollSlot(button)
     if not button then return nil end
     for inv, name in pairs(BUTTONS) do
-        if _G[name] == button then
-            local slot = self.slotByInv[inv]
-            return slot and self:EnchantStateText(slot.key) or nil
-        end
+        if _G[name] == button then return self.slotByInv[inv] end
     end
     return nil
+end
+
+function HB:DollEnchant(button)
+    local slot = self:DollSlot(button)
+    return slot and self:EnchantStateText(slot.key) or nil
 end
 
 function HB:UpdatePaperDoll()

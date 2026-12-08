@@ -174,7 +174,7 @@ HB.faction = "Horde"
 HB.version = 0
 HB.GLOW_MAX_RANK = 2
 
-local defaults = { pvp = true, rep = true, craft = true, coins = true, quests = true, hideWorse = true, tooltip = true, paperdoll = true, journalGlow = true }
+local defaults = { pvp = true, rep = true, craft = true, coins = true, quests = true, hideWorse = true, tooltip = true, paperdoll = true, journalGlow = true, foilTip = true, foilIcon = true }
 
 local function journal()
     return _G.ForeverDungeonJournal_NS
@@ -1307,8 +1307,16 @@ SlashCmdList[SLASH_KEY] = function(msg)
         setFlag("journalGlow", "Dungeon Journal glow: %s")
     elseif msg == "doll" then
         setFlag("paperdoll", "Character frame marks: %s")
+    elseif msg == "foil" then
+        local on = not (HB.db.foilTip or HB.db.foilIcon)
+        setFlag("foilTip", "Glass effect on tooltips: %s", on)
+        setFlag("foilIcon", "Glass effect on icons: %s", on)
+    elseif msg == "foil tooltip" then
+        setFlag("foilTip", "Glass effect on tooltips: %s")
+    elseif msg == "foil icon" then
+        setFlag("foilIcon", "Glass effect on icons: %s")
     elseif msg == "help" then
-        HB.Print(L["Commands: /bis, /bis plan, /bis consumables, /bis pvp, /bis rep, /bis craft, /bis coins, /bis quests, /bis worse, /bis glow, /bis doll, /bis minimap"])
+        HB.Print(L["Commands: /bis, /bis plan, /bis consumables, /bis pvp, /bis rep, /bis craft, /bis coins, /bis quests, /bis worse, /bis glow, /bis doll, /bis foil, /bis foil tooltip, /bis foil icon, /bis minimap"])
     else
         HB.Window:Toggle()
     end
@@ -1356,6 +1364,7 @@ events:SetScript("OnEvent", function(_, event, ...)
         end
         if HB.InitTooltip then HB:InitTooltip() end
         if HB.InitPaperDoll then HB:InitPaperDoll() end
+        if HB.InitFoil then HB:InitFoil() end
         if HB.InitDungeonGlow then HB:InitDungeonGlow() end
         if HB.InitMinimap then HB:InitMinimap() end
     elseif TALENT_EVENTS[event] then

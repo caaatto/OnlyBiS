@@ -19,3 +19,4 @@ Core.lua
 Tooltip.lua
 Window.lua
 PaperDoll.lua
+Foil.lua

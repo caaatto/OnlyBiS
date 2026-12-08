@@ -29,12 +29,13 @@ The list follows your class automatically. If your class has more than one list,
 - **Buyable now**: a slot glows when you have enough coins or honor for its best missing item.
 - **Tier 0.5**: the quest chain, the Tier 0 pieces each step needs, which box to pick and what else to bring.
 - **Enchants** per slot, split into the ones you can do yourself and the ones you need another player for. The addon sees which enchant is on your gear and marks missing or different ones in the window, on the character frame and in the tooltip.
+- **Glass effect**: hover a worn item on the character frame or in the window. With a recommended enchant, icon and tooltip shine like a holo card that moves with your mouse, without one they look like frosted glass. Tooltip and icon have their own switch in the filter menu (`/bis foil tooltip`, `/bis foil icon`), `/bis foil` switches both.
 - **Consumables**: flask, elixirs, food, potions and weapon buffs for your spec, with a best set that adds up, a note on every item that overlaps with another one, what you have in your bags and what is active.
 - **Filters** for PvP, reputation, crafted, coin and quest items, and to hide worse items.
 
 ## Commands
 
-`/bis` opens the window. `/bis plan`, `/bis consumables`, `/bis pvp`, `/bis rep`, `/bis craft`, `/bis coins`, `/bis quests`, `/bis worse`, `/bis glow`, `/bis doll`, `/bis minimap`, `/bis help`.
+`/bis` opens the window. `/bis plan`, `/bis consumables`, `/bis pvp`, `/bis rep`, `/bis craft`, `/bis coins`, `/bis quests`, `/bis worse`, `/bis glow`, `/bis doll`, `/bis foil`, `/bis foil tooltip`, `/bis foil icon`, `/bis minimap`, `/bis help`.
 
 ## Sources and credits
 
