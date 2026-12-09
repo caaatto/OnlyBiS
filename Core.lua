@@ -157,7 +157,7 @@ HB.CONSUMABLE_GROUPS = {
 }
 HB.CLASH_STATS = {
     agi = "Agility", str = "Strength", int = "Intellect", crit = "Crit", ap = "Attack Power", sp = "Spell damage",
-    heal = "Healing", mp5 = "Mana regeneration", maxhealth = "Maximum health", armor = "Armor",
+    heal = "Healing", mp5 = "Mana regeneration", maxhealth = "Maximum health", armor = "Armor", spi = "Spirit",
 }
 HB.STAT_TEXTS = {
     agi = "+%s Agility", str = "+%s Strength", int = "+%s Intellect", sta = "+%s Stamina", ap = "+%s Attack Power",
