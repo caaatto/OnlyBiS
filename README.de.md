@@ -10,6 +10,7 @@ English version: [README.md](README.md)
 - Schutz-Paladin
 - Vergelter-Paladin
 - Meucheln-Schurke
+- Täuschungs-Schurke
 - Elementar-Schamane
 - Verstärker-Schamane
 - Wiederherstellungs-Schamane

@@ -417,3 +417,6 @@ L["Summon Kirtonos in Scholomance with the Blood of Innocents and kill him. Pick
 L["The pattern drops from the Ancient Core Hounds in Molten Core."] = "Das Muster droppt bei den Ancient Core Hounds im Geschmolzenen Kern."
 L["Two-hander, takes both hands. Wowhead's best two-hander, its gear planner uses a one-hander with an off-hand."] = "Zweihänder, belegt beide Hände. Wowheads bester Zweihänder, der Gear Planner nimmt eine Einhandwaffe mit Nebenhand."
 L["With Divine Spirit from a priest only the crit counts."] = "Mit Göttlichem Willen vom Priester zählt nur der Krit."
+L["Subtlety Rogue"] = "Täuschungs-Schurke"
+L["Best next to a dagger in the main hand, such as Felstriker."] = "Am besten neben einem Dolch in der Waffenhand, etwa Felstriker."
+L["Best next to a slow main hand weapon, such as Persuader or Ironfoe."] = "Am besten neben einer langsamen Waffe in der Waffenhand, etwa Persuader oder Ironfoe."
