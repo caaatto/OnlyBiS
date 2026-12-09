@@ -420,3 +420,5 @@ L["With Divine Spirit from a priest only the crit counts."] = "Mit Göttlichem W
 L["Subtlety Rogue"] = "Täuschungs-Schurke"
 L["Best next to a dagger in the main hand, such as Felstriker."] = "Am besten neben einem Dolch in der Waffenhand, etwa Felstriker."
 L["Best next to a slow main hand weapon, such as Persuader or Ironfoe."] = "Am besten neben einer langsamen Waffe in der Waffenhand, etwa Persuader oder Ironfoe."
+L["Combat Rogue"] = "Kampf-Schurke"
+L["Only for a dagger build."] = "Nur für einen Dolch-Build."

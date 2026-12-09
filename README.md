@@ -10,6 +10,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 - Protection Paladin
 - Retribution Paladin
 - Assassination Rogue
+- Combat Rogue
 - Subtlety Rogue
 - Elemental Shaman
 - Enhancement Shaman
