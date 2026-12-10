@@ -505,3 +505,8 @@ L["Upgrade of the rare Premier leggings. The price is for the rare piece, the se
 L["Upgrade of the rare Premier robe. The price is for the rare piece, the seal costs another 2650 Honor and needs PvP rank 13."] = "Aufwertung der seltenen Premier-Robe. Der Preis gilt für das seltene Teil, das Siegel kostet weitere 2650 Ehre und braucht PvP-Rang 13."
 L["Upgrade of the rare Premier shoulders. The price is for the rare piece, the seal costs another 2250 Honor and needs PvP rank 12."] = "Aufwertung der seltenen Premier-Schultern. Der Preis gilt für das seltene Teil, das Siegel kostet weitere 2250 Ehre und braucht PvP-Rang 12."
 L["Only for tailors with skill 290. The needed Timbermaw Hold standing is not known yet."] = "Nur für Schneider mit Fertigkeit 290. Der nötige Ruf bei der Holzschlundfeste ist noch nicht bekannt."
+L["Elite quest. Pick the Illegible Dogtags."] = "Elitequest. Wähle die Illegible Dogtags."
+L["Pick Felflick's Fire Flicker."] = "Wähle Felflick's Fire Flicker."
+L["Removes stuns and slows and makes you immune to them for 5 sec."] = "Entfernt Betäubungen und Verlangsamungen und macht 5 Sek. immun dagegen."
+L["Tailor quest from Nilith Lokrav in the Searing Gorge. The pattern can be traded."] = "Schneiderquest von Nilith Lokrav in der Sengenden Schlucht. Das Muster ist handelbar."
+L["The cheaper choice."] = "Die günstigere Wahl."
