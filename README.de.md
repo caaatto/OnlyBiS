@@ -6,6 +6,7 @@ English version: [README.md](README.md)
 
 ## Unterstützte Spezialisierungen
 
+- Wildheits-Druide (Katze)
 - Tierherrschafts-Jäger
 - Heilig-Paladin
 - Schutz-Paladin
