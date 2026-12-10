@@ -8,6 +8,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 
 - Feral Druid (cat)
 - Beast Mastery Hunter
+- Frost Mage
 - Holy Paladin
 - Protection Paladin
 - Retribution Paladin

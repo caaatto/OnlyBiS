@@ -8,6 +8,7 @@ English version: [README.md](README.md)
 
 - Wildheits-Druide (Katze)
 - Tierherrschafts-Jäger
+- Frost-Magier
 - Heilig-Paladin
 - Schutz-Paladin
 - Vergelter-Paladin
