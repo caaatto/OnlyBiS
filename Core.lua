@@ -16,9 +16,18 @@ end
 
 local _, playerClass = UnitClass("player")
 local specs = {}
+local stageLists = {}
 HB.ClassSpecs = specs
+HB.StageLists = stageLists
+HB.STAGES = { "preraid", "raid" }
+HB.STAGE_NAMES = { preraid = "Pre-Raid", raid = "Raid" }
 for _, spec in ipairs(HB.SPECS or {}) do
-    if spec.class == playerClass then specs[#specs + 1] = spec end
+    if spec.class == playerClass then
+        local stage = spec.stage or "preraid"
+        stageLists[spec.title] = stageLists[spec.title] or {}
+        stageLists[spec.title][stage] = spec
+        if stage == "preraid" then specs[#specs + 1] = spec end
+    end
 end
 if #specs == 0 then
     HB.off = true
@@ -134,6 +143,7 @@ local function useSpec(spec)
     HB.TAG = "|cff" .. spec.color .. HB.TITLE .. "|r"
     HB.COLOR = { tonumber(spec.color:sub(1, 2), 16) / 255, tonumber(spec.color:sub(3, 4), 16) / 255, tonumber(spec.color:sub(5, 6), 16) / 255 }
     HB.PHASE = spec.phase or 1
+    HB.STAGE = spec.stage or "preraid"
     for _, map in ipairs({ HB.SLOTS, byID, bySlot, slotByKey, slotByInv, byRecipe, combosBySlot, combosByEntry, enchantsBySlot, enchantByItem, consumableByItem }) do wipe(map) end
     useSlots(spec)
     useItems(spec)
@@ -1262,9 +1272,26 @@ local function wantedSpec()
     return best
 end
 
+local function staged(spec)
+    local lists = stageLists[spec.title]
+    return lists and (lists[HB.db.stage or "preraid"] or lists.preraid) or spec
+end
+
+function HB:Stages()
+    local list, lists = {}, stageLists[self.SPEC.title] or {}
+    for _, key in ipairs(self.STAGES) do
+        if lists[key] then list[#list + 1] = key end
+    end
+    return list
+end
+
+function HB:ChooseStage(key)
+    self.db.stage = key ~= "preraid" and key or nil
+    self:UpdateSpec()
+end
+
 function HB:UpdateSpec()
-    if #specs < 2 then return false end
-    local spec = wantedSpec()
+    local spec = staged(#specs < 2 and specs[1] or wantedSpec())
     if spec == self.SPEC then return false end
     useSpec(spec)
     compartment.icon = self.ICON

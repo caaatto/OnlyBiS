@@ -120,6 +120,24 @@ local function specMenu(owner)
     end)
 end
 
+local function stageMenu(_, root)
+    for _, key in ipairs(HB:Stages()) do
+        root:CreateRadio(L[HB.STAGE_NAMES[key]], function() return HB.STAGE == key end, function() HB:ChooseStage(key) end)
+    end
+end
+
+local function stageDropdown(parent)
+    local ok, dd = pcall(CreateFrame, "DropdownButton", nil, parent, "WowStyle1DropdownTemplate")
+    if ok and dd and dd.SetupMenu then
+        dd:SetWidth(110)
+        dd:SetupMenu(stageMenu)
+        return dd
+    end
+    return panelButton(parent, L[HB.STAGE_NAMES[HB.STAGE]], function(owner)
+        if MenuUtil and MenuUtil.CreateContextMenu then MenuUtil.CreateContextMenu(owner, stageMenu) end
+    end)
+end
+
 local function newSlotRow(index)
     local row = CreateFrame("Button", nil, left)
     row:SetHeight(28)
@@ -831,6 +849,11 @@ function Window:SpecChanged()
     if not frame then return end
     frame:SetTitle(HB.TITLE .. ": " .. HB.SPEC_NAME .. "  |cffbbbbbb" .. L["Phase %d"]:format(HB.PHASE) .. "|r")
     if frame.SetPortraitToAsset then frame:SetPortraitToAsset(HB.ICON) end
+    if frame.stage.GenerateMenu then
+        frame.stage:GenerateMenu()
+    else
+        frame.stage:SetText(L[HB.STAGE_NAMES[HB.STAGE]])
+    end
     for i, slot in ipairs(HB.SLOTS) do
         local row = slotRows[i] or newSlotRow(i)
         slotRows[i] = row
@@ -863,7 +886,9 @@ local function build()
         setView("gear")
         Window:Refresh()
     end)
-    frame.gearTab:SetPoint("TOPLEFT", frame, "TOPLEFT", 66, -30)
+    frame.stage = stageDropdown(frame)
+    frame.stage:SetPoint("TOPLEFT", frame, "TOPLEFT", 66, -29)
+    frame.gearTab:SetPoint("LEFT", frame.stage, "RIGHT", 12, 0)
     frame.planTab = panelButton(frame, L["Plan"], function()
         setView("plan")
         Window:Refresh()
