@@ -19,6 +19,7 @@ English version: [README.md](README.md)
 - Vergelter-Paladin
 - Schatten-Priester
 - Heilig-Priester
+- Disziplin-Priester
 - Meucheln-Schurke
 - Kampf-Schurke
 - Täuschungs-Schurke

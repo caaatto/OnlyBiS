@@ -3,7 +3,7 @@
 ## Notes: Phase 1 best in slot lists for WoW Forever with sources, waypoints, quest chains and Dungeon Journal highlights.
 ## Notes-deDE: Best-in-Slot-Listen für Phase 1 auf WoW Forever, mit Quellen, Wegpunkten, Questreihen und Hinweisen im Dungeonjournal.
 ## Author: Catto
-## Version: 5.9.0
+## Version: 6.7.0
 ## IconTexture: Interface\Icons\INV_10_Specialization_ProfessionBook_Tailoring_Color2
 ## SavedVariablesPerCharacter: OnlyBiSCharDB
 ## OptionalDeps: ForeverDungeonJournal, TomTom
@@ -22,6 +22,7 @@ Data\PaladinRetribution.lua
 Data\PaladinProtection.lua
 Data\Priest.lua
 Data\PriestHoly.lua
+Data\PriestDiscipline.lua
 Data\Rogue.lua
 Data\RogueCombat.lua
 Data\RogueSubtlety.lua
