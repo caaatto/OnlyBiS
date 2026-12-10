@@ -69,7 +69,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "SHAMAN", title = "Enhancement Shaman", colo
         { slot = "BACK", enchant = 7667, spell = 1219587, name = "Enchant Cloak - Agility", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 16203, 3 }, { 16204, 9 }, { 7078, 1 } } },
         { slot = "CHEST", enchant = 1891, spell = 20025, name = "Enchant Chest - Greater Stats", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 4 }, { 16204, 15 }, { 16203, 10 } } },
         { slot = "WRIST", enchant = 1885, spell = 20010, name = "Enchant Bracer - Superior Strength", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 16204, 6 }, { 16203, 6 } } },
-        { slot = "HANDS", enchant = 2563, spell = 1248640, name = "Enchant Gloves - Superior Strength", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 20725, 4 }, { 16203, 8 }, { 7076, 2 } } },
+        { slot = "HANDS", enchant = 2563, spell = 1248640, name = "Enchant Gloves - Superior Strength", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 20725, 4 }, { 16203, 8 }, { 7076, 4 } } },
         { slot = "LEGS", enchant = 2543, item = 18329, kind = "quest", npc = "Lorekeeper Lydros", dungeon = "Dire Maul: North", quest = { 7483, "Libram of Rapidity" }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
         { slot = "FEET", enchant = 1887, spell = 20023, name = "Enchant Boots - Greater Agility", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 16203, 8 } } },
         { slot = "MAINHAND", enchant = 1900, weapon = 189939, spell = 20034, name = "Enchant Weapon - Crusader", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 4 }, { 12811, 2 } } },
