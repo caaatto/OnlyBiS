@@ -173,7 +173,7 @@ HB.CLASH_STATS = {
 HB.STAT_TEXTS = {
     agi = "+%s Agility", str = "+%s Strength", int = "+%s Intellect", sta = "+%s Stamina", ap = "+%s Attack Power",
     crit = "+%s%% critical hit", spellcrit = "+%s%% spell critical hit", hit = "+%s%% hit", heal = "+%s Healing", sp = "+%s spell damage", holy = "+%s Holy damage",
-    naturesp = "+%s Nature spell damage", firesp = "+%s Fire spell damage", spi = "+%s Spirit",
+    naturesp = "+%s Nature spell damage", firesp = "+%s Fire spell damage", shadowsp = "+%s Shadow spell damage", spi = "+%s Spirit",
     mp5 = "%s mana every 5 sec", maxmana = "+%s maximum mana", maxhealth = "+%s maximum health", mana = "Restores %s mana",
     health = "Restores %s health", energy = "Restores %s energy", rage = "+%s Rage", damage = "+%s weapon damage", physical = "+%s physical damage",
     armor = "+%s Armor", haste = "+%s%% haste", avoided = "%s%% less chance to be dodged or parried", fire = "%s Fire damage", dps = "+%s damage per second",

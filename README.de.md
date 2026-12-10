@@ -16,6 +16,7 @@ English version: [README.md](README.md)
 - Elementar-Schamane
 - Verstärker-Schamane
 - Wiederherstellungs-Schamane
+- Gebrechen-Hexenmeister
 - Furor-Krieger
 - Schutz-Krieger
 
