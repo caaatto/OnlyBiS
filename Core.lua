@@ -1285,10 +1285,15 @@ local function treePoints()
     return points
 end
 
-local function wantedSpec()
-    for _, spec in ipairs(specs) do
-        if spec.title == HB.db.spec then return spec end
+local function twins(spec)
+    local list = {}
+    for _, other in ipairs(specs) do
+        if other.tree == spec.tree then list[#list + 1] = other end
     end
+    return list
+end
+
+local function talentSpec()
     local ok, points = pcall(treePoints)
     if not (ok and points) then return HB.SPEC end
     local best, most = HB.SPEC, points[HB.SPEC.tree] or 0
@@ -1296,6 +1301,21 @@ local function wantedSpec()
         local n = points[spec.tree] or 0
         if n > most then best, most = spec, n end
     end
+    return best
+end
+
+local function wantedSpec()
+    HB.formChoice = nil
+    for _, spec in ipairs(specs) do
+        if spec.title == HB.db.spec then return spec end
+    end
+    local best = talentSpec()
+    local list = twins(best)
+    if #list < 2 then return best end
+    for _, spec in ipairs(list) do
+        if spec.title == HB.db.form then return spec end
+    end
+    HB.formChoice = list
     return best
 end
 
@@ -1332,6 +1352,14 @@ end
 
 function HB:ChooseSpec(title)
     self.db.spec = title
+    for _, spec in ipairs(specs) do
+        if spec.title == title and #twins(spec) > 1 then self.db.form = title end
+    end
+    self:UpdateSpec()
+end
+
+function HB:ChooseForm(title)
+    self.db.form = title
     self:UpdateSpec()
 end
 

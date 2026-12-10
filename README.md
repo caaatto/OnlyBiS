@@ -7,6 +7,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 ## Supported specs
 
 - Feral Druid (cat)
+- Feral Druid (bear)
 - Beast Mastery Hunter
 - Frost Mage
 - Holy Paladin

@@ -7,6 +7,7 @@ English version: [README.md](README.md)
 ## Unterstützte Spezialisierungen
 
 - Wildheits-Druide (Katze)
+- Wildheits-Druide (Bär)
 - Tierherrschafts-Jäger
 - Frost-Magier
 - Heilig-Paladin

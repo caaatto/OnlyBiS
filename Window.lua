@@ -120,6 +120,17 @@ local function specMenu(owner)
     end)
 end
 
+local function formMenu(owner)
+    if not (HB.formChoice and MenuUtil and MenuUtil.CreateContextMenu) then return end
+    MenuUtil.CreateContextMenu(owner, function(_, root)
+        root:CreateTitle(L["Which list do you want?"])
+        for _, spec in ipairs(HB.formChoice or {}) do
+            local title = spec.title
+            root:CreateRadio(L[title], function() return false end, function() HB:ChooseForm(title) end)
+        end
+    end)
+end
+
 local function stageMenu(_, root)
     for _, key in ipairs(HB:Stages()) do
         root:CreateRadio(L[HB.STAGE_NAMES[key]], function() return HB.STAGE == key end, function() HB:ChooseStage(key) end)
@@ -984,6 +995,7 @@ function Window:Show(v)
     if v then setView(v) end
     frame:Show()
     self:Refresh()
+    formMenu(frame.spec or frame)
 end
 
 function Window:Toggle()
