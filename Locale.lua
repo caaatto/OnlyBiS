@@ -385,6 +385,7 @@ L["Two-hander, takes both hands. One weapon in each hand is slightly ahead."] = 
 L["Warrior class quest. The feathers drop from the trolls in the Sunken Temple. Pick the Fury Visor."] = "Klassenquest für Krieger. Die Federn droppen bei den Trollen im Versunkenen Tempel. Wähle das Fury Visor."
 L["Warrior class quest. The feathers drop from the trolls in the Sunken Temple. Pick the Razorsteel Shoulders."] = "Klassenquest für Krieger. Die Federn droppen bei den Trollen im Versunkenen Tempel. Wähle die Razorsteel Shoulders."
 L["Pick Omokk's Girth Restrainer."] = "Wähle Omokk's Girth Restrainer."
+L["Pick Wyrmthalak's Shackles."] = "Wähle Wyrmthalak's Shackles."
 L["Pick Voone's Vice Grips."] = "Wähle Voone's Vice Grips."
 L["Upgrade of the rare Premier girdle. The price is for the rare girdle, the seal costs another 1500 Honor and needs PvP rank 8."] = "Aufwertung des seltenen Premier-Gürtels. Der Preis gilt für den seltenen Gürtel, das Siegel kostet weitere 1500 Ehre und braucht PvP-Rang 8."
 L["The quest leads into Stratholme. Pick the Seal of the Dawn."] = "Die Quest führt nach Stratholme. Wähle das Seal of the Dawn."
