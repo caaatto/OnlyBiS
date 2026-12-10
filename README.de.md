@@ -11,6 +11,7 @@ English version: [README.md](README.md)
 - Heilig-Paladin
 - Schutz-Paladin
 - Vergelter-Paladin
+- Schatten-Priester
 - Meucheln-Schurke
 - Kampf-Schurke
 - Täuschungs-Schurke

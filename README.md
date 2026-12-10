@@ -11,6 +11,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 - Holy Paladin
 - Protection Paladin
 - Retribution Paladin
+- Shadow Priest
 - Assassination Rogue
 - Combat Rogue
 - Subtlety Rogue
