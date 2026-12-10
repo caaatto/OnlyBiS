@@ -9,6 +9,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 - Feral Druid (cat)
 - Feral Druid (bear)
 - Beast Mastery Hunter
+- Marksmanship Hunter
 - Frost Mage
 - Holy Paladin
 - Protection Paladin

@@ -9,6 +9,7 @@ English version: [README.md](README.md)
 - Wildheits-Druide (Katze)
 - Wildheits-Druide (Bär)
 - Tierherrschafts-Jäger
+- Treffsicherheits-Jäger
 - Frost-Magier
 - Heilig-Paladin
 - Schutz-Paladin
