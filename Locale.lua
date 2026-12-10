@@ -635,3 +635,5 @@ L["Pick the Astral Boots, Legs, and Shoulders Set."] = "Wähle das Astral Boots,
 L["Pick the Astral Gloves and Belt Set."] = "Wähle das Astral Gloves and Belt Set."
 L["Pick the Feralheart Wraps."] = "Wähle die Feralheart Wraps."
 L["Druid class quest. The Putrid Vine drops from the guardian at the bottom of the Sunken Temple. Pick the Forest's Embrace."] = "Klassenquest für Druiden. Die Putrid Vine droppt vom Wächter ganz unten im Versunkenen Tempel. Wähle die Forest's Embrace."
+L["The pattern drops from Tortured Druids."] = "Das Muster droppt bei Tortured Druids."
+L["The pattern drops from Vilebranch Soothsayers."] = "Das Muster droppt bei Vilebranch Soothsayers."
