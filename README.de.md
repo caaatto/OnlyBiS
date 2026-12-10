@@ -6,6 +6,7 @@ English version: [README.md](README.md)
 
 ## Unterstützte Spezialisierungen
 
+- Tierherrschafts-Jäger
 - Heilig-Paladin
 - Schutz-Paladin
 - Vergelter-Paladin

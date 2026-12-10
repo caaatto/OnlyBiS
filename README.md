@@ -6,6 +6,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 
 ## Supported specs
 
+- Beast Mastery Hunter
 - Holy Paladin
 - Protection Paladin
 - Retribution Paladin
