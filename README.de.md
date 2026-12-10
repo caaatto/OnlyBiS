@@ -14,6 +14,7 @@ English version: [README.md](README.md)
 - Überlebens-Jäger
 - Frost-Magier
 - Arkan-Magier
+- Feuer-Magier
 - Heilig-Paladin
 - Schutz-Paladin
 - Vergelter-Paladin

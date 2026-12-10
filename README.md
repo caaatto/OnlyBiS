@@ -14,6 +14,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 - Survival Hunter
 - Frost Mage
 - Arcane Mage
+- Fire Mage
 - Holy Paladin
 - Protection Paladin
 - Retribution Paladin
