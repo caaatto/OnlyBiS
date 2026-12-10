@@ -10,6 +10,7 @@ English version: [README.md](README.md)
 - Wildheits-Druide (Bär)
 - Tierherrschafts-Jäger
 - Treffsicherheits-Jäger
+- Überlebens-Jäger
 - Frost-Magier
 - Arkan-Magier
 - Heilig-Paladin

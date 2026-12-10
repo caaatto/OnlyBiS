@@ -10,6 +10,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 - Feral Druid (bear)
 - Beast Mastery Hunter
 - Marksmanship Hunter
+- Survival Hunter
 - Frost Mage
 - Arcane Mage
 - Holy Paladin
