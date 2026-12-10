@@ -35,7 +35,7 @@ English version: [README.md](README.md)
 - Furor-Krieger
 - Schutz-Krieger
 
-Die Liste richtet sich automatisch nach deiner Klasse. Gibt es für deine Klasse mehrere Listen, entscheidet der Talentbaum mit den meisten Punkten, oder du wählst im Fenster über den Knopf Spec selbst. Die Auswahl gilt pro Charakter. Weitere Klassen und Spezialisierungen folgen. Charaktere anderer Klassen sehen vom Addon nichts.
+Die Liste richtet sich automatisch nach deiner Klasse. Gibt es für deine Klasse mehrere Listen, entscheidet der Talentbaum mit den meisten Punkten, oder du wählst im Fenster über den Knopf Spec selbst. Die Auswahl gilt pro Charakter. Alle 27 Spezialisierungen der neun Klassen sind abgedeckt. Charaktere anderer Klassen sehen vom Addon nichts.
 
 ## Funktionen
 
@@ -60,6 +60,8 @@ Die Liste richtet sich automatisch nach deiner Klasse. Gibt es für deine Klasse
 `/bis` öffnet das Fenster. `/bis plan`, `/bis consumables`, `/bis pvp`, `/bis rep`, `/bis craft`, `/bis coins`, `/bis quests`, `/bis worse`, `/bis glow`, `/bis doll`, `/bis foil`, `/bis foil tooltip`, `/bis foil icon`, `/bis minimap`, `/bis help`.
 
 ## Quellen und Dank
+
+Jede Spezialisierung hat eine Pre-Raid-Liste. Die meisten haben zusätzlich eine Raidliste für Phase 1, die du im Fenster auswählst: die Pre-Raid-Liste mit den besten Teilen aus den Barrow Deeps, vom Hyjalgipfel und aus Onyxias Hort darüber. Raidteile folgen den Raid-Guides von Wowhead, wo es sie gibt, sonst den Simulationen von MythicSim.
 
 Die Itemlisten und Ränge folgen den BiS-Guides von Wowhead für WoW Forever, Phase 1, dazu kommen weitere Alternativen aus den Pre-Raid-Listen von Method und anderen Guides für WoW Forever. Quellen, Wegpunkte und Questreihen beruhen auf Daten aus [GearQuest Forever](https://www.curseforge.com/projects/1698950) von Henrik8210 und DungeonJournal von Exehn. Danke an beide. Wenn dir eine falsche Quelle oder ein fehlendes Item auffällt, mach bitte ein Issue auf.
 

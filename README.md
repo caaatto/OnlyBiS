@@ -35,7 +35,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 - Fury Warrior
 - Protection Warrior
 
-The list follows your class automatically. If your class has more than one list, the talent tree with the most points decides, or you pick one with the Spec button in the window. Your choice is saved per character. More classes and specs will follow. Characters of other classes see nothing from the addon.
+The list follows your class automatically. If your class has more than one list, the talent tree with the most points decides, or you pick one with the Spec button in the window. Your choice is saved per character. All 27 specs of all nine classes are covered. Characters of other classes see nothing from the addon.
 
 ## Features
 
@@ -60,6 +60,8 @@ The list follows your class automatically. If your class has more than one list,
 `/bis` opens the window. `/bis plan`, `/bis consumables`, `/bis pvp`, `/bis rep`, `/bis craft`, `/bis coins`, `/bis quests`, `/bis worse`, `/bis glow`, `/bis doll`, `/bis foil`, `/bis foil tooltip`, `/bis foil icon`, `/bis minimap`, `/bis help`.
 
 ## Sources and credits
+
+Every spec has a Pre-Raid list. Most specs also have a Phase 1 raid list that you pick in the window: the Pre-Raid list with the best items from Barrow Deeps, Hyjal Summit and Onyxia's Lair on top. Raid items follow the Wowhead raid guides where they exist and the MythicSim simulations otherwise.
 
 The item lists and ranks follow the Wowhead WoW Forever BiS guides for Phase 1, with extra alternatives from the pre-raid lists on Method and other WoW Forever guides. Sources, waypoints and quest chains build on data from [GearQuest Forever](https://www.curseforge.com/projects/1698950) by Henrik8210 and DungeonJournal by Exehn. Thanks to both. If you see a wrong source or a missing item, please open an issue.
 

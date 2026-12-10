@@ -3,40 +3,62 @@
 ## Notes: Phase 1 best in slot lists for WoW Forever with sources, waypoints, quest chains and Dungeon Journal highlights.
 ## Notes-deDE: Best-in-Slot-Listen für Phase 1 auf WoW Forever, mit Quellen, Wegpunkten, Questreihen und Hinweisen im Dungeonjournal.
 ## Author: Catto
-## Version: 9.0.8
+## Version: 14.7.0
 ## IconTexture: Interface\Icons\INV_10_Specialization_ProfessionBook_Tailoring_Color2
 ## SavedVariablesPerCharacter: OnlyBiSCharDB
 ## OptionalDeps: ForeverDungeonJournal, TomTom
 
 Locale.lua
 Data\Druid.lua
+Data\DruidRaid.lua
 Data\DruidBear.lua
 Data\DruidRestoration.lua
+Data\DruidRestorationRaid.lua
 Data\DruidBalance.lua
 Data\Hunter.lua
+Data\HunterRaid.lua
 Data\HunterMarksmanship.lua
+Data\HunterMarksmanshipRaid.lua
 Data\HunterSurvival.lua
+Data\HunterSurvivalRaid.lua
 Data\Mage.lua
+Data\MageRaid.lua
 Data\MageArcane.lua
+Data\MageArcaneRaid.lua
 Data\MageFire.lua
+Data\MageFireRaid.lua
 Data\Paladin.lua
 Data\PaladinRetribution.lua
+Data\PaladinRetributionRaid.lua
 Data\PaladinProtection.lua
+Data\PaladinProtectionRaid.lua
 Data\Priest.lua
+Data\PriestRaid.lua
 Data\PriestHoly.lua
 Data\PriestDiscipline.lua
 Data\Rogue.lua
+Data\RogueRaid.lua
 Data\RogueCombat.lua
+Data\RogueCombatRaid.lua
 Data\RogueSubtlety.lua
+Data\RogueSubtletyRaid.lua
 Data\Shaman.lua
+Data\ShamanRaid.lua
 Data\ShamanElemental.lua
+Data\ShamanElementalRaid.lua
 Data\ShamanRestoration.lua
 Data\Warlock.lua
+Data\WarlockRaid.lua
 Data\WarlockDemonology.lua
+Data\WarlockDemonologyRaid.lua
 Data\WarlockDestruction.lua
+Data\WarlockDestructionRaid.lua
 Data\Warrior.lua
+Data\WarriorRaid.lua
 Data\WarriorArms.lua
+Data\WarriorArmsRaid.lua
 Data\WarriorProtection.lua
+Data\WarriorProtectionRaid.lua
 Core.lua
 Tooltip.lua
 Window.lua
