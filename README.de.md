@@ -24,6 +24,7 @@ English version: [README.md](README.md)
 - Verstärker-Schamane
 - Wiederherstellungs-Schamane
 - Gebrechen-Hexenmeister
+- Dämonologie-Hexenmeister
 - Waffen-Krieger
 - Furor-Krieger
 - Schutz-Krieger
