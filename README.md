@@ -9,6 +9,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 - Feral Druid (cat)
 - Feral Druid (bear)
 - Restoration Druid
+- Balance Druid
 - Beast Mastery Hunter
 - Marksmanship Hunter
 - Survival Hunter

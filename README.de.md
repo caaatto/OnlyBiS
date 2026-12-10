@@ -9,6 +9,7 @@ English version: [README.md](README.md)
 - Wildheits-Druide (Katze)
 - Wildheits-Druide (Bär)
 - Wiederherstellungs-Druide
+- Gleichgewichts-Druide
 - Tierherrschafts-Jäger
 - Treffsicherheits-Jäger
 - Überlebens-Jäger

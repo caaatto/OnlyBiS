@@ -624,3 +624,5 @@ L["Mage class quest. Morphaz is in the Sunken Temple. Pick the Fire Ruby."] = "K
 L["Only with the suffix of Fiery Wrath."] = "Nur mit dem Namenszusatz of Fiery Wrath."
 L["Destruction Warlock"] = "Zerstörungs-Hexenmeister"
 L["The best item of the slot, whatever it takes. Costs 1200 Darkmoon Faire Prize Tickets. Only while the Darkmoon Faire is in town."] = "Das beste Teil des Slots, egal wie aufwendig. Kostet 1200 Darkmoon Faire Prize Tickets. Nur solange der Dunkelmond-Jahrmarkt in der Stadt ist."
+L["Balance Druid"] = "Gleichgewichts-Druide"
+L["Pick the caster version at the turn-in."] = "Wähle bei der Abgabe die Zauber-Fassung."
