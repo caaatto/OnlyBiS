@@ -49,6 +49,11 @@ HB.RANK_COLORS = {
 HB.READY = "Interface\\RaidFrame\\ReadyCheck-Ready"
 HB.WAITING = "Interface\\RaidFrame\\ReadyCheck-Waiting"
 
+local BAG_SLOTS = {}
+for bag = 1, 4 do
+    BAG_SLOTS[bag] = C_Container and C_Container.ContainerIDToInventoryID and C_Container.ContainerIDToInventoryID(bag) or 30 + bag
+end
+
 local ALL_SLOTS = {
     { key = "HEAD", label = "Head", inv = { 1 } },
     { key = "NECK", label = "Neck", inv = { 2 } },
@@ -65,6 +70,7 @@ local ALL_SLOTS = {
     { key = "MAINHAND", label = "Main Hand", inv = { 16 } },
     { key = "OFFHAND", label = "Off Hand", inv = { 17 } },
     { key = "RELIC", label = "Libram", inv = { 18 } },
+    { key = "QUIVER", label = "Quiver", inv = BAG_SLOTS, need = 1, optional = true },
 }
 
 HB.PVP_KEYS = { [729] = "AV", [730] = "AV", [889] = "WSG", [890] = "WSG", [509] = "AB", [510] = "AB", [2798] = "DI", [2799] = "DI" }
@@ -89,8 +95,8 @@ end
 
 local function useSlots(spec)
     for _, base in ipairs(ALL_SLOTS) do
-        if not (spec.skip and spec.skip[base.key]) then
-            local slot = { key = base.key, label = spec.labels and spec.labels[base.key] or base.label, inv = base.inv }
+        if not (spec.skip and spec.skip[base.key]) and (not base.optional or spec.extra and spec.extra[base.key]) then
+            local slot = { key = base.key, label = spec.labels and spec.labels[base.key] or base.label, inv = base.inv, need = base.need }
             HB.SLOTS[#HB.SLOTS + 1] = slot
             slotByKey[slot.key] = slot
             bySlot[slot.key] = {}
@@ -278,6 +284,12 @@ end
 function HB:State(e)
     local id = self:ItemID(e)
     local hand = HANDS[e.slot]
+    local slot = slotByKey[e.slot]
+    if slot and slot.need then
+        for _, inv in ipairs(slot.inv) do
+            if GetInventoryItemID("player", inv) == id then return "equipped" end
+        end
+    end
     local worn = IsEquipped and IsEquipped(id)
     if worn and (not hand or GetInventoryItemID("player", hand) == id) then return "equipped" end
     local bags, bank = self:Count(id)
@@ -332,8 +344,22 @@ local function pickTop(shown, states, need)
     return top
 end
 
+function HB:SlotInv(slot)
+    if not slot.need then return slot.inv[1] end
+    local found
+    for _, inv in ipairs(slot.inv) do
+        local id = GetInventoryItemID("player", inv)
+        if id then
+            local e = entryFor(id, slot.key)
+            if e and self:ItemID(e) == id then return inv end
+            if not found and GetInstant and select(6, GetInstant(id)) == 11 then found = inv end
+        end
+    end
+    return found
+end
+
 function HB:Evaluate(slot)
-    local need = #slot.inv
+    local need = slot.need or #slot.inv
     local result = { shown = {}, goals = {}, visible = {}, best = nil }
     local states, have = {}, 0
     for _, e in ipairs(bySlot[slot.key]) do
@@ -374,7 +400,7 @@ function HB:Floor(slot)
             if e.rank > worst then worst = e.rank end
         end
     end
-    if count < #slot.inv then return 5 end
+    if count < (slot.need or #slot.inv) then return 5 end
     return worst
 end
 

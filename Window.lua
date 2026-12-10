@@ -408,8 +408,9 @@ end
 
 local function equippedLine(slot)
     local parts = {}
+    local only = slot.need and (HB:SlotInv(slot) or 0)
     for _, inv in ipairs(slot.inv) do
-        local link = HB.Plain(GetInventoryItemLink("player", inv))
+        local link = (not only or only == inv) and HB.Plain(GetInventoryItemLink("player", inv))
         if link then parts[#parts + 1] = link end
     end
     if #parts == 0 then return L["Nothing equipped"] end
@@ -422,7 +423,8 @@ local function refreshGear()
     for i, slot in ipairs(HB.SLOTS) do
         local row = slotRows[i]
         local r = HB:Evaluate(slot)
-        row.icon:SetTexture(GetInventoryItemTexture("player", slot.inv[1]) or slotTexture(slot.inv[1]))
+        local worn = HB:SlotInv(slot)
+        row.icon:SetTexture(worn and GetInventoryItemTexture("player", worn) or slotTexture(slot.inv[1]) or 133633)
         row.sel:SetShown(selected == slot.key)
         row.mark:Show()
         HB.MarkEnchant(row.enchant, HB:EnchantState(slot.key))
@@ -442,7 +444,7 @@ local function refreshGear()
         elseif r.best then
             row.sub:SetText(HB:RankText(r.best) .. "|cffbbbbbb, " .. L["Upgrade available"] .. "|r")
             row.mark:SetTexture(HB.WAITING)
-        elseif GetInventoryItemID("player", slot.inv[1]) then
+        elseif worn and GetInventoryItemID("player", worn) then
             row.sub:SetText("|cffbbbbbb" .. L["Not on the list"] .. "|r")
             row.mark:SetTexture(HB.WAITING)
         else

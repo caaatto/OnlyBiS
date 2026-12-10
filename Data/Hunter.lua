@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", color = "abd473", icon = "Interface\\Icons\\Ability_Hunter_BeastTaming", phase = 1, tree = 1, skip = { OFFHAND = true }, labels = { MAINHAND = "Two-Hand", RELIC = "Ranged" }, combos = { { items = { 15063, 15062 } } },
+HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", color = "abd473", icon = "Interface\\Icons\\Ability_Hunter_BeastTaming", phase = 1, tree = 1, skip = { OFFHAND = true }, extra = { QUIVER = true }, labels = { MAINHAND = "Two-Hand", RELIC = "Ranged" }, combos = { { items = { 15063, 15062 } } },
     items = {
         { id = 252605, slot = "HEAD", rank = 1, kind = "craft", dungeon = "Upper Blackrock Spire", boss = "Blackhand Assassin", trash = true, text = "Leatherworking 300, pattern from Blackhand Assassin in Upper Blackrock Spire", chance = "Pattern 9.7%", profession = { "Leatherworking", 300 }, spell = 1254968, recipe = 252939, reagents = { { 8170, 20 }, { 15416, 40 }, { 12810, 12 }, { 15407, 4 }, { 249429, 10 }, { 14341, 2 }, { 248825, 20 } }, spot = { map = 1427, x = 34.8, y = 84, label = "Upper Blackrock Spire" } },
         { id = 18421, slot = "HEAD", rank = 2, kind = "quest", zone = "Dire Maul", text = "Quest: The Treasure of the Shen'dralar", note = "Kill Immol'thar and Prince Tortheldrin in Dire Maul: West, then open the chest under the stairs in the Athenaeum. Pick the Backwood Helm.", spot = { map = 1444, x = 59.2, y = 45.1, label = "Dire Maul" }, chain = { { 7461, "The Madness Within" }, { 7462, "The Treasure of the Shen'dralar" } } },
@@ -110,6 +110,10 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", co
         { id = 2099, slot = "RELIC", rank = 3, kind = "drop", boss = "World drop" },
         { id = 12653, slot = "RELIC", rank = 4, kind = "drop", dungeon = "Lower Blackrock Spire", boss = "Shadow Hunter Vosh'gajin", note = "The choice against a single target.", spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
         { id = 18680, slot = "RELIC", rank = 4, kind = "drop", dungeon = "Scholomance", boss = "Several bosses", spot = { map = 1422, x = 69.7, y = 73.2, label = "Scholomance" } },
+        { id = 19319, slot = "QUIVER", rank = 1, kind = "vendor", pvp = true, rep = { faction = 729, name = "Frostwolf Clan", standing = 7 }, repAlliance = { faction = 730, name = "Stormpike Guard", standing = 7 }, npc = "Jekyll Flandring", npcAlliance = "Thanthaldis Snowgleam", note = "For bows and crossbows.", spot = { map = 1416, x = 62.8, y = 59.3, label = "Jekyll Flandring" }, spotAlliance = { map = 1416, x = 39.5, y = 81.6, label = "Thanthaldis Snowgleam" } },
+        { id = 19320, slot = "QUIVER", rank = 1, kind = "vendor", pvp = true, rep = { faction = 729, name = "Frostwolf Clan", standing = 7 }, repAlliance = { faction = 730, name = "Stormpike Guard", standing = 7 }, npc = "Jekyll Flandring", npcAlliance = "Thanthaldis Snowgleam", note = "For guns.", spot = { map = 1416, x = 62.8, y = 59.3, label = "Jekyll Flandring" }, spotAlliance = { map = 1416, x = 39.5, y = 81.6, label = "Thanthaldis Snowgleam" } },
+        { id = 2662, slot = "QUIVER", rank = 3, kind = "drop", dungeon = "Blackrock Depths", boss = "Ribbly Screwspigot", note = "For bows and crossbows.", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
+        { id = 2663, slot = "QUIVER", rank = 3, kind = "drop", dungeon = "Blackrock Depths", boss = "Ribbly Screwspigot", note = "For guns.", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
     },
     enchants = {
         { slot = "HEAD", enchant = 2543, item = 18329, kind = "quest", npc = "Lorekeeper Lydros", dungeon = "Dire Maul: North", quest = { 7483, "Libram of Rapidity" }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
@@ -121,6 +125,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", co
         { slot = "LEGS", enchant = 2543, item = 18329, kind = "quest", npc = "Lorekeeper Lydros", dungeon = "Dire Maul: North", quest = { 7483, "Libram of Rapidity" }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
         { slot = "FEET", enchant = 1887, spell = 20023, name = "Enchant Boots - Greater Agility", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 16203, 8 } } },
         { slot = "MAINHAND", enchant = 2646, weapon = 1378, spell = 27837, name = "Enchant 2H Weapon - Agility", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 10 }, { 16203, 6 }, { 16204, 14 }, { 7082, 4 } } },
+        { slot = "RELIC", enchant = 664, weapon = 262156, item = 10548, spell = 12620, kind = "craft", profession = { "Engineering", 240 }, reagents = { { 10559, 1 }, { 7910, 1 }, { 6037, 2 } }, note = "An engineer makes the scope, anyone can attach it. The schematic is a world drop." },
     },
     consumableSet = { 13511, 13452, 250341, 250335, 12460, 8412, 250072, 12217, 20747, 274387, 274388 },
     consumables = {
