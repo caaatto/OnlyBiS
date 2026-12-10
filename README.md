@@ -17,6 +17,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 - Enhancement Shaman
 - Restoration Shaman
 - Affliction Warlock
+- Arms Warrior
 - Fury Warrior
 - Protection Warrior
 
