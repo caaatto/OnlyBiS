@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Fury Warrior", color = "c69b6d", icon = "Interface\\Icons\\Ability_Warrior_InnerRage", phase = 1, labels = { RELIC = "Ranged" }, combos = { { items = { 15063, 15062 } }, { items = { 12940, 12939 } } },
+HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Fury Warrior", color = "c69b6d", icon = "Interface\\Icons\\Ability_Warrior_InnerRage", phase = 1, tree = 2, labels = { RELIC = "Ranged" }, combos = { { items = { 15063, 15062 } }, { items = { 12940, 12939 } } },
     items = {
         { id = 12640, slot = "HEAD", rank = 1, kind = "craft", text = "Blacksmithing 300 (Armorsmith), plans are a world drop", profession = { "Blacksmithing", 300 }, spell = 16729, recipe = 12717, reagents = { { 12359, 80 }, { 12360, 12 }, { 8146, 40 }, { 12361, 10 }, { 12800, 4 } } },
         { id = 12587, slot = "HEAD", rank = 2, kind = "drop", dungeon = "Upper Blackrock Spire", boss = "Warchief Rend Blackhand", spot = { map = 1427, x = 34.8, y = 84, label = "Upper Blackrock Spire" } },

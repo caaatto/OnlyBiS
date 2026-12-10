@@ -16,6 +16,7 @@ English version: [README.md](README.md)
 - Verstärker-Schamane
 - Wiederherstellungs-Schamane
 - Furor-Krieger
+- Schutz-Krieger
 
 Die Liste richtet sich automatisch nach deiner Klasse. Gibt es für deine Klasse mehrere Listen, entscheidet der Talentbaum mit den meisten Punkten, oder du wählst im Fenster über den Knopf Spec selbst. Die Auswahl gilt pro Charakter. Weitere Klassen und Spezialisierungen folgen. Charaktere anderer Klassen sehen vom Addon nichts.
 
