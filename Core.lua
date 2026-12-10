@@ -164,6 +164,7 @@ HB.CONSUMABLE_GROUPS = {
     { key = "POTION", label = "Potions and more", hint = "Potions share one cooldown and add up with everything else." },
     { key = "WEAPON", label = "On your weapon", hint = "One oil or stone per weapon. A poison or shaman imbue works on top." },
     { key = "BOMB", label = "Explosives", hint = "Explosives share one cooldown." },
+    { key = "AMMO", label = "Ammunition", hint = "Arrows for bows and crossbows, bullets for guns." },
 }
 HB.CLASH_STATS = {
     agi = "Agility", str = "Strength", int = "Intellect", crit = "Crit", ap = "Attack Power", sp = "Spell damage",
@@ -175,7 +176,7 @@ HB.STAT_TEXTS = {
     naturesp = "+%s Nature spell damage", firesp = "+%s Fire spell damage", spi = "+%s Spirit",
     mp5 = "%s mana every 5 sec", maxmana = "+%s maximum mana", maxhealth = "+%s maximum health", mana = "Restores %s mana",
     health = "Restores %s health", energy = "Restores %s energy", rage = "+%s Rage", damage = "+%s weapon damage", physical = "+%s physical damage",
-    armor = "+%s Armor", haste = "+%s%% haste", avoided = "%s%% less chance to be dodged or parried", fire = "%s Fire damage",
+    armor = "+%s Armor", haste = "+%s%% haste", avoided = "%s%% less chance to be dodged or parried", fire = "%s Fire damage", dps = "+%s damage per second",
     beasts = "+%s Attack Power against Beasts", demons = "+%s Attack Power against Demons",
     nature = "Absorbs %s Nature damage", shadow = "Absorbs %s Shadow damage", firewall = "Absorbs %s Fire damage", frost = "Absorbs %s Frost damage",
     arcane = "Absorbs %s Arcane damage", holywall = "Absorbs %s Holy damage", allres = "+%s to all resistances", shadowres = "+%s Shadow resistance",

@@ -122,7 +122,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", co
         { slot = "FEET", enchant = 1887, spell = 20023, name = "Enchant Boots - Greater Agility", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 16203, 8 } } },
         { slot = "MAINHAND", enchant = 2646, weapon = 1378, spell = 27837, name = "Enchant 2H Weapon - Agility", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 10 }, { 16203, 6 }, { 16204, 14 }, { 7082, 4 } } },
     },
-    consumableSet = { 13511, 13452, 250341, 250335, 12460, 8412, 250072, 12217, 20747 },
+    consumableSet = { 13511, 13452, 250341, 250335, 12460, 8412, 250072, 12217, 20747, 274387, 274388 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 274274, stats = { { "sta", 30 }, { "crit", 2 } }, note = "The second bonus only counts in Mount Hyjal, Hyjal Summit and the Barrow Deeps. The source of the recipe is not known yet.", minutes = 120, buff = 1293741, profession = "Alchemy", reagents = { { 248822, 1 }, { 248821, 18 }, { 13465, 6 }, { 18256, 1 } } },
         { cat = "FLASK", rank = 1, item = 13511, stats = { { "maxmana", 2000 } }, note = "For everywhere else.", minutes = 120, buff = 17627, profession = "Alchemy", reagents = { { 13463, 30 }, { 13467, 10 }, { 13468, 1 }, { 8925, 1 } } },
@@ -145,5 +145,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", co
         { cat = "WEAPON", rank = 1, item = 20747, stats = { { "heal", 20 }, { "mp5", 10 } }, note = "On the melee weapon.", minutes = 30, temp = 2625, profession = "Enchanting", reagents = { { 11176, 1 }, { 8831, 1 }, { 8925, 1 } } },
         { cat = "BOMB", rank = 1, item = 18588, stats = { { "fire", "213-287" } }, note = "Works without Engineering.", profession = "Engineering", reagents = { { 10505, 1 }, { 4306, 1 }, { 260801, 1 } } },
         { cat = "BOMB", rank = 1, item = 10646, stats = { { "fire", "450-750" } }, note = "Only for engineers. Also deals 375 to 625 damage to you.", profession = "Engineering", reagents = { { 4338, 1 }, { 10505, 3 }, { 10560, 1 } } },
+        { cat = "AMMO", rank = 1, item = 274387, stats = { { "dps", "24.5" } }, note = "For bows and crossbows.", text = "Engineering 300, the source of the schematic is not known yet", profession = "Engineering", reagents = { { 251291, 8 }, { 17056, 5 }, { 7069, 1 } } },
+        { cat = "AMMO", rank = 1, item = 274388, stats = { { "dps", "24.5" } }, note = "For guns.", text = "Engineering 300, the source of the schematic is not known yet", profession = "Engineering", reagents = { { 251291, 8 }, { 12365, 8 }, { 7067, 1 } } },
     },
 }
