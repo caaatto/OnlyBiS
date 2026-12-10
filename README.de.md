@@ -11,6 +11,7 @@ English version: [README.md](README.md)
 - Tierherrschafts-Jäger
 - Treffsicherheits-Jäger
 - Frost-Magier
+- Arkan-Magier
 - Heilig-Paladin
 - Schutz-Paladin
 - Vergelter-Paladin

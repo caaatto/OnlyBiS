@@ -11,6 +11,7 @@ Deutsche Fassung: [README.de.md](README.de.md)
 - Beast Mastery Hunter
 - Marksmanship Hunter
 - Frost Mage
+- Arcane Mage
 - Holy Paladin
 - Protection Paladin
 - Retribution Paladin
