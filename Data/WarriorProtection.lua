@@ -97,6 +97,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Protection Warrior", col
         { id = 1169, slot = "OFFHAND", rank = 1, kind = "drop", boss = "World drop", note = "The choice for more threat." },
         { id = 18696, slot = "OFFHAND", rank = 2, kind = "drop", dungeon = "Scholomance", boss = "Ras Frostwhisper", spot = { map = 1422, x = 69.7, y = 73.2, label = "Scholomance" } },
         { id = 280063, slot = "OFFHAND", rank = 2, kind = "drop", dungeon = "Blackmaw Hold", boss = "Withermaw", spot = { map = 1447, x = 38.6, y = 33.2, label = "Blackmaw Hold" } },
+        { id = 18673, slot = "OFFHAND", rank = 2, kind = "drop", boss = "Avalanchion", zone = "Azshara", note = "A rare elemental in Azshara.", spot = { map = 1447, x = 79.7, y = 25.3, label = "Avalanchion" } },
         { id = 18499, slot = "OFFHAND", rank = 3, kind = "drop", dungeon = "Dire Maul: North", boss = "Gordok Tribute Chest", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
         { id = 12602, slot = "OFFHAND", rank = 4, kind = "drop", dungeon = "Upper Blackrock Spire", boss = "General Drakkisath", spot = { map = 1427, x = 34.8, y = 84, label = "Upper Blackrock Spire" } },
         { id = 18323, slot = "RELIC", rank = 1, kind = "drop", dungeon = "Dire Maul: East", boss = "Zevrim Thornhoof", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: East" } },
