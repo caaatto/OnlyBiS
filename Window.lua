@@ -28,12 +28,12 @@ local function text(parent, font)
     return fs
 end
 
-local function panelButton(parent, label, onClick)
+local function panelButton(parent, label, onClick, minWidth)
     local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
     b:SetText(label)
     b:SetHeight(22)
     local fs = b:GetFontString()
-    b:SetWidth(math.max(70, (fs and fs:GetStringWidth() or 50) + 24))
+    b:SetWidth(math.max(minWidth or 70, (fs and fs:GetStringWidth() or 50) + 24))
     b:SetScript("OnClick", onClick)
     return b
 end
@@ -898,31 +898,32 @@ local function build()
     frame.gearTab = panelButton(frame, L["Gear"], function()
         setView("gear")
         Window:Refresh()
-    end)
+    end, 54)
     frame.stage = stageDropdown(frame)
     frame.stage:SetPoint("TOPLEFT", frame, "TOPLEFT", 66, -29)
-    frame.gearTab:SetPoint("LEFT", frame.stage, "RIGHT", 12, 0)
+    frame.gearTab:SetPoint("LEFT", frame.stage, "RIGHT", 8, 0)
     frame.planTab = panelButton(frame, L["Plan"], function()
         setView("plan")
         Window:Refresh()
-    end)
+    end, 54)
     frame.planTab:SetPoint("LEFT", frame.gearTab, "RIGHT", 4, 0)
     frame.goodsTab = panelButton(frame, L["Consumables"], function()
         setView("consumables")
         Window:Refresh()
-    end)
+    end, 54)
     frame.goodsTab:SetPoint("LEFT", frame.planTab, "RIGHT", 4, 0)
 
-    frame.filter = panelButton(frame, L["Filter"], filterMenu)
-    frame.filter:SetPoint("LEFT", frame.goodsTab, "RIGHT", 12, 0)
+    frame.filter = panelButton(frame, L["Filter"], filterMenu, 54)
+    frame.filter:SetPoint("LEFT", frame.goodsTab, "RIGHT", 8, 0)
     if #HB.ClassSpecs > 1 then
-        frame.spec = panelButton(frame, L["Spec"], specMenu)
+        frame.spec = panelButton(frame, L["Spec"], specMenu, 54)
         frame.spec:SetPoint("LEFT", frame.filter, "RIGHT", 4, 0)
     end
 
-    frame.progress = text(frame, "GameFontNormal")
+    frame.progress = text(frame, "GameFontNormalSmall")
     frame.progress:SetJustifyH("RIGHT")
-    frame.progress:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -14, -35)
+    frame.progress:SetSpacing(2)
+    frame.progress:SetPoint("RIGHT", frame, "TOPRIGHT", -14, -40)
 
     left = CreateFrame("Frame", nil, frame, "InsetFrameTemplate")
     left:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -TOP)
@@ -980,7 +981,7 @@ end
 
 function Window:Refresh()
     if not frame or not frame:IsShown() or not HB.db then return end
-    frame.progress:SetText(HB:ProgressText())
+    frame.progress:SetText((HB:ProgressText():gsub("   ", "\n")))
     if view == "gear" then
         refreshGear()
     elseif view == "plan" then
