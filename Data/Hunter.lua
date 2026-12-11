@@ -150,8 +150,8 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", co
         { cat = "WEAPON", rank = 1, item = 20747, stats = { { "heal", 20 }, { "mp5", 10 } }, note = "On the melee weapon.", minutes = 30, temp = 2625, profession = "Enchanting", reagents = { { 11176, 1 }, { 8831, 1 }, { 8925, 1 } } },
         { cat = "BOMB", rank = 1, item = 18588, stats = { { "fire", "213-287" } }, note = "Works without Engineering.", profession = "Engineering", reagents = { { 10505, 1 }, { 4306, 1 }, { 260801, 1 } } },
         { cat = "BOMB", rank = 1, item = 10646, stats = { { "fire", "450-750" } }, note = "Only for engineers. Also deals 375 to 625 damage to you.", profession = "Engineering", reagents = { { 4338, 1 }, { 10505, 3 }, { 10560, 1 } } },
-        { cat = "AMMO", rank = 1, item = 274387, stats = { { "dps", "24.5" } }, note = "For bows and crossbows.", text = "Engineering 300, the source of the schematic is not known yet", profession = "Engineering", reagents = { { 251291, 8 }, { 17056, 5 }, { 7069, 1 } } },
-        { cat = "AMMO", rank = 1, item = 274388, stats = { { "dps", "24.5" } }, note = "For guns.", text = "Engineering 300, the source of the schematic is not known yet", profession = "Engineering", reagents = { { 251291, 8 }, { 12365, 8 }, { 7067, 1 } } },
+        { cat = "AMMO", rank = 1, item = 274387, stats = { { "dps", "24.5" } }, note = "For bows and crossbows.", text = "Engineering 300, the schematic comes from the quest Choice Ammunition in Mount Hyjal", profession = "Engineering", reagents = { { 251291, 8 }, { 17056, 5 }, { 7069, 1 } } },
+        { cat = "AMMO", rank = 1, item = 274388, stats = { { "dps", "24.5" } }, note = "For guns.", text = "Engineering 300, the schematic comes from the quest Choice Ammunition in Mount Hyjal", profession = "Engineering", reagents = { { 251291, 8 }, { 12365, 8 }, { 7067, 1 } } },
         { cat = "AMMO", rank = 2, item = 12654, stats = { { "dps", "20" } }, note = "For bows and crossbows.", text = "Drops from Shadow Hunter Vosh'gajin in Lower Blackrock Spire" },
     },
 }
