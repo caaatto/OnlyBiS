@@ -639,6 +639,7 @@ L["The pattern drops from Tortured Druids."] = "Das Muster droppt bei Tortured D
 L["The pattern drops from Vilebranch Soothsayers."] = "Das Muster droppt bei Vilebranch Soothsayers."
 L["Only against humanoids. The quest starts inside Alcaz Prison."] = "Nur gegen Humanoide. Die Quest beginnt im Alcaz-Gefängnis."
 L["Needs Malleable Essence of Nature from disenchanted raid items."] = "Braucht Malleable Essence of Nature aus entzauberten Raidteilen."
+L["Needs Malleable Essence of Nature from disenchanted raid items. The recipe drops from trash in the raids."] = "Braucht Malleable Essence of Nature aus entzauberten Raidteilen. Das Rezept droppt bei Trash in den Schlachtzügen."
 L["New raid item from Hyjal Summit. Which boss drops it is not known yet."] = "Neues Raidteil vom Hyjalgipfel. Welcher Boss es fallen lässt, ist noch nicht bekannt."
 L["New raid item. Its source is not known yet."] = "Neues Raidteil. Die Quelle ist noch nicht bekannt."
 L["Reward for turning in the Head of Onyxia."] = "Belohnung für die Abgabe von Onyxias Kopf."
