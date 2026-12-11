@@ -1324,6 +1324,19 @@ local function staged(spec)
     return lists and (lists[HB.db.stage or "preraid"] or lists.preraid) or spec
 end
 
+function HB:WithList(title, fn)
+    local current, target = self.SPEC, nil
+    for _, spec in ipairs(specs) do
+        if spec.title == title then target = staged(spec) end
+    end
+    if not target or target == current then return fn() end
+    useSpec(target)
+    local ok, result = pcall(fn)
+    useSpec(current)
+    if not ok then error(result, 0) end
+    return result
+end
+
 function HB:Stages()
     local list, lists = {}, stageLists[self.SPEC.title] or {}
     for _, key in ipairs(self.STAGES) do
