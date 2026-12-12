@@ -103,6 +103,9 @@ HB.SPECS[#HB.SPECS + 1] = { title = "Holy Paladin", color = "f58cba", icon = "In
         { id = 279248, slot = "RELIC", rank = 2, kind = "craft", text = "Enchanting 300, formula drops from trash in the raids", profession = { "Enchanting", 300 }, spell = 1306522, recipe = 279297, reagents = { { 274030, 1 }, { 20725, 1 }, { 16203, 2 }, { 16204, 12 } }, note = "Malleable Essence of Nature comes from disenchanting items from Hyjal Summit or Barrow Deeps. The formula drops from trash in the raids." },
         { id = 228175, slot = "RELIC", rank = 3, kind = "vendor", npc = "Pix Xizzix", zone = "Stranglethorn Vale", currency = { 3469, 15 }, spot = { map = 1434, x = 28.4, y = 75.8, label = "Pix Xizzix" } },
         { id = 23201, slot = "RELIC", rank = 3, kind = "drop", dungeon = "Scholomance", boss = "Several bosses", spot = { map = 1422, x = 69.7, y = 73.2, label = "Scholomance" } },
+        { id = 18371, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Dire Maul: West", boss = "Magister Kalendris", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: West" } },
+        { id = 10829, slot = "NECK", rank = 4, kind = "drop", dungeon = "Sunken Temple", boss = "Shade of Eranikus", spot = { map = 1435, x = 69.5, y = 53.5, label = "Sunken Temple" } },
+        { id = 284079, slot = "FINGER", rank = 4, kind = "drop", boss = "Scarlet High Clerist", zone = "Western Plaguelands", chance = "33%", spot = { map = 1422, x = 54.2, y = 25.2, label = "Western Plaguelands" } },
     },
     enchants = {
         { slot = "HEAD", enchant = 2544, item = 18330, kind = "quest", npc = "Lorekeeper Lydros", dungeon = "Dire Maul: North", quest = { 7484, "Libram of Focus" }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },

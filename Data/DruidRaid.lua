@@ -102,6 +102,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Feral Druid (Cat)", color 
         { id = 18404, slot = "NECK", rank = 3, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Reward for turning in the Head of Onyxia." },
         { id = 278271, slot = "NECK", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Ancient of Decay" },
         { id = 278933, slot = "NECK", rank = 3, kind = "drop", dungeon = "Barrow Deeps", boss = "Well of Sorrow" },
+        { id = 11933, slot = "NECK", rank = 4, kind = "drop", dungeon = "Blackrock Depths", boss = "Emperor Dagran Thaurissan", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
         { id = 278475, slot = "NECK", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Nythus the Dreambound" },
         { id = 278426, slot = "FINGER", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker" },
         { id = 19325, slot = "FINGER", rank = 1, kind = "vendor", pvp = true, rep = { faction = 729, name = "Frostwolf Clan", standing = 8 }, repAlliance = { faction = 730, name = "Stormpike Guard", standing = 8 }, npc = "Jekyll Flandring", npcAlliance = "Thanthaldis Snowgleam", zone = "Alterac Valley", copper = 717778, copperAlliance = 715789, spot = { map = 1416, x = 62.8, y = 59.3, label = "Jekyll Flandring" }, spotAlliance = { map = 1416, x = 39.5, y = 81.6, label = "Thanthaldis Snowgleam" } },
