@@ -151,6 +151,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Fury Warrior", color = "
         { id = 13505, slot = "MAINHAND", rank = 3, kind = "drop", dungeon = "Stratholme: Undead", boss = "Baron Rivendare", chance = "0.06%", note = "Two-hander, takes both hands. One weapon in each hand is slightly ahead.", spot = { map = 1423, x = 41.6, y = 17.1, label = "Stratholme: Undead" } },
         { id = 2244, slot = "MAINHAND", rank = 3, kind = "drop", boss = "World drop", spot = { map = 1422, x = 37.8, y = 70.4, label = "" } },
         { id = 18520, slot = "MAINHAND", rank = 4, kind = "drop", dungeon = "Dire Maul: North", boss = "King Gordok", note = "Two-hander, takes both hands. One weapon in each hand is slightly ahead.", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
+        { id = 1728, slot = "MAINHAND", rank = 4, kind = "drop", boss = "World drop", spot = { map = 1451, x = 19.2, y = 56.2, label = "" } },
         { id = 278555, slot = "MAINHAND", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Chillhowl" },
         { id = 278227, slot = "MAINHAND", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker" },
         { id = 22384, slot = "OFFHAND", rank = 1, kind = "craft", unique = true, text = "Blacksmithing 300 (Hammersmith), plans are a world drop", profession = { "Blacksmithing", 300 }, spell = 27830, recipe = 22390, reagents = { { 12360, 15 }, { 11371, 10 }, { 12808, 20 }, { 20520, 20 }, { 15417, 10 }, { 12753, 2 } } },
