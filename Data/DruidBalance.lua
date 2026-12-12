@@ -111,7 +111,6 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "f
         { id = 280064, slot = "HANDS", rank = 4, kind = "drop", dungeon = "Blackmaw Hold", boss = "Withermaw", spot = { map = 1447, x = 38.6, y = 33.2, label = "Blackmaw Hold" } },
         { id = 22256, slot = "HANDS", rank = 4, kind = "drop", dungeon = "Blackrock Depths", boss = "Secret Safe", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
         { id = 17045, slot = "FINGER", rank = 4, kind = "quest", dungeon = "Stratholme: Undead", boss = "Aurius", text = "Quest: Aurius' Reckoning", note = "Bring Aurius the Medallion of Faith from Malor the Zealous, then kill Baron Rivendare. Pick the Blood of the Martyr.", spot = { map = 1423, x = 41.6, y = 17.1, label = "Stratholme: Undead" }, chain = { { 5122, "The Medallion of Faith" }, { 5125, "Aurius' Reckoning" } } },
-        { id = 11623, slot = "BACK", rank = 4, kind = "drop", dungeon = "Blackrock Depths", boss = "Houndmaster Grebmar", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
     },
     enchants = {
         { slot = "HEAD", enchant = 2544, item = 18330, kind = "quest", npc = "Lorekeeper Lydros", dungeon = "Dire Maul: North", quest = { 7484, "Libram of Focus" }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
