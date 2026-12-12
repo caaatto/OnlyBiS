@@ -141,6 +141,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "ROGUE", title = "Subtlety Rogue", color = "
         { id = 18680, slot = "RELIC", rank = 2, kind = "drop", dungeon = "Scholomance", boss = "Several bosses", spot = { map = 1422, x = 69.7, y = 73.2, label = "Scholomance" } },
         { id = 287026, slot = "RELIC", rank = 2, kind = "drop", dungeon = "Alcaz Prison", boss = "Alcaz Chaplain", trash = true, spot = { map = 1445, x = 75.3, y = 14.1, label = "Alcaz Prison" } },
         { id = 19107, slot = "RELIC", rank = 3, kind = "quest", pvp = true, npc = "Voggah Deathgrip", npcAlliance = "Prospector Stonehewer", text = "Quest: Hero of the Frostwolf", textAlliance = "Quest: Hero of the Stormpike", spot = { map = 1416, x = 63.8, y = 60.5, label = "Voggah Deathgrip" }, spotAlliance = { map = 1416, x = 40.6, y = 79.6, label = "Prospector Stonehewer" }, chain = { { 8272, "Hero of the Frostwolf" } }, chainAlliance = { { 8271, "Hero of the Stormpike" } } },
+        { id = 13139, slot = "RELIC", rank = 3, kind = "drop", boss = "World drop" },
         { id = 278260, slot = "RELIC", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Time-Lost Battalion" },
         { id = 228165, slot = "RELIC", rank = 3, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia" },
     },

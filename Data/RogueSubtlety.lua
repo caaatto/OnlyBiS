@@ -110,6 +110,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "ROGUE", title = "Subtlety Rogue", color = "
         { id = 18680, slot = "RELIC", rank = 2, kind = "drop", dungeon = "Scholomance", boss = "Several bosses", spot = { map = 1422, x = 69.7, y = 73.2, label = "Scholomance" } },
         { id = 287026, slot = "RELIC", rank = 2, kind = "drop", dungeon = "Alcaz Prison", boss = "Alcaz Chaplain", trash = true, spot = { map = 1445, x = 75.3, y = 14.1, label = "Alcaz Prison" } },
         { id = 19107, slot = "RELIC", rank = 3, kind = "quest", pvp = true, npc = "Voggah Deathgrip", npcAlliance = "Prospector Stonehewer", text = "Quest: Hero of the Frostwolf", textAlliance = "Quest: Hero of the Stormpike", spot = { map = 1416, x = 63.8, y = 60.5, label = "Voggah Deathgrip" }, spotAlliance = { map = 1416, x = 40.6, y = 79.6, label = "Prospector Stonehewer" }, chain = { { 8272, "Hero of the Frostwolf" } }, chainAlliance = { { 8271, "Hero of the Stormpike" } } },
+        { id = 13139, slot = "RELIC", rank = 3, kind = "drop", boss = "World drop" },
     },
     enchants = {
         { slot = "HEAD", enchant = 1508, item = 11647, kind = "quest", reagents = { { 11737, 1 }, { 11754, 1 }, { 11951, 4 }, { 11563, 4 } }, copper = 300000, npc = "Mathredis Firestar", quest = { 4484, "Libram of Voracity" }, spot = { map = 1428, x = 65.1, y = 23.6, label = "Mathredis Firestar" } },

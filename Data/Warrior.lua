@@ -132,6 +132,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Fury Warrior", color = "
         { id = 287070, slot = "RELIC", rank = 2, kind = "drop", boss = "World drop" },
         { id = 10624, slot = "RELIC", rank = 2, kind = "drop", dungeon = "Sunken Temple", boss = "Trash", trash = true, spot = { map = 1435, x = 69.5, y = 53.5, label = "Sunken Temple" } },
         { id = 12653, slot = "RELIC", rank = 2, kind = "drop", dungeon = "Lower Blackrock Spire", boss = "Shadow Hunter Vosh'gajin", spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
+        { id = 13039, slot = "RELIC", rank = 2, kind = "drop", boss = "World drop" },
     },
     enchants = {
         { slot = "HEAD", enchant = 2543, item = 18329, kind = "quest", npc = "Lorekeeper Lydros", dungeon = "Dire Maul: North", quest = { 7483, "Libram of Rapidity" }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
