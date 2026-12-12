@@ -90,63 +90,158 @@ local FILTERS = {
     { "foilIcon", "Glass effect on icons", "The icon of a worn item shines like a holo card when you hover it, if it has a recommended enchant. Without one it looks like frosted glass." },
 }
 
-local function filterMenu(owner)
-    if not (MenuUtil and MenuUtil.CreateContextMenu) then return end
-    MenuUtil.CreateContextMenu(owner, function(_, root)
-        for _, f in ipairs(FILTERS) do
-            local key, label, tip = f[1], L[f[2]], L[f[3]]
-            local item = root:CreateCheckbox(label, function() return HB.db[key] and true or false end, function()
-                HB.db[key] = not HB.db[key]
-                HB:Changed()
-            end)
-            if item and item.SetTooltip then
-                item:SetTooltip(function(tooltip)
-                    GameTooltip_SetTitle(tooltip, label)
-                    GameTooltip_AddNormalLine(tooltip, tip)
-                end)
-            end
-        end
-    end)
+local popup
+local popupItems = {}
+local popupRoot = {}
+
+function popupRoot:CreateTitle(text)
+    popupItems[#popupItems + 1] = { text = text, title = true }
 end
 
-local function specMenu(owner)
-    if not (MenuUtil and MenuUtil.CreateContextMenu) then return end
-    MenuUtil.CreateContextMenu(owner, function(_, root)
-        root:CreateRadio(L["Follow your talents"], function() return HB.db.spec == nil end, function() HB:ChooseSpec(nil) end)
-        for _, spec in ipairs(HB.ClassSpecs) do
-            local title = spec.title
-            root:CreateRadio(L[title], function() return HB.db.spec == title end, function() HB:ChooseSpec(title) end)
-        end
-    end)
+function popupRoot:CreateRadio(text, isSelected, onSelect)
+    popupItems[#popupItems + 1] = { text = text, isSelected = isSelected, onSelect = onSelect }
 end
 
-local function formMenu(owner)
-    if not (HB.formChoice and MenuUtil and MenuUtil.CreateContextMenu) then return end
-    MenuUtil.CreateContextMenu(owner, function(_, root)
-        root:CreateTitle(L["Which list do you want?"])
-        for _, spec in ipairs(HB.formChoice or {}) do
-            local title = spec.title
-            root:CreateRadio(L[title], function() return false end, function() HB:ChooseForm(title) end)
-        end
-    end)
+function popupRoot:CreateCheckbox(text, isSelected, onSelect, tip)
+    popupItems[#popupItems + 1] = { text = text, isSelected = isSelected, onSelect = onSelect, tip = tip, keep = true }
 end
 
-local function stageMenu(_, root)
+local function popupMarks()
+    for i, item in ipairs(popupItems) do
+        local row = popup.rows[i]
+        row.mark:SetShown(not item.title and item.isSelected() and true or false)
+    end
+end
+
+local function popupClick(self)
+    local item = self.item
+    if not item or item.title then return end
+    if PlaySound and SOUNDKIT then PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON) end
+    if not item.keep then popup:Hide() end
+    item.onSelect()
+    if item.keep and popup:IsShown() then popupMarks() end
+end
+
+local function popupEnter(self)
+    local item = self.item
+    if not (item and item.tip) then return end
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:SetText(item.text)
+    GameTooltip:AddLine(item.tip, 1, 0.82, 0, true)
+    GameTooltip:Show()
+end
+
+local function popupRow(i)
+    local row = popup.rows[i]
+    if row then return row end
+    row = CreateFrame("Button", nil, popup)
+    row:SetHeight(20)
+    row:SetPoint("TOPLEFT", popup, "TOPLEFT", 8, -8 - (i - 1) * 20)
+    row:SetPoint("RIGHT", popup, "RIGHT", -8, 0)
+    row.mark = row:CreateTexture(nil, "ARTWORK")
+    row.mark:SetSize(16, 16)
+    row.mark:SetPoint("LEFT", row, "LEFT", 0, 0)
+    row.mark:SetTexture("Interface\\Buttons\\UI-CheckBox-Check")
+    row.label = row:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+    row.label:SetPoint("LEFT", row, "LEFT", 20, 0)
+    row.label:SetJustifyH("LEFT")
+    row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+    row:SetScript("OnClick", popupClick)
+    row:SetScript("OnEnter", popupEnter)
+    row:SetScript("OnLeave", hideTooltip)
+    popup.rows[i] = row
+    return row
+end
+
+local function popupOutside(self)
+    if self:IsMouseOver() or (self.owner and self.owner:IsMouseOver()) then return end
+    self:Hide()
+end
+
+local function popupHidden(self)
+    self:UnregisterEvent("GLOBAL_MOUSE_DOWN")
+    self.owner = nil
+    GameTooltip:Hide()
+end
+
+local function openMenu(owner, build)
+    if popup and popup:IsShown() and popup.owner == owner then
+        popup:Hide()
+        return
+    end
+    if not popup then
+        local ok, made = pcall(CreateFrame, "Frame", nil, UIParent, "TooltipBackdropTemplate")
+        popup = ok and made or CreateFrame("Frame", nil, UIParent)
+        popup.rows = {}
+        popup:SetFrameStrata("FULLSCREEN_DIALOG")
+        popup:SetClampedToScreen(true)
+        popup:EnableMouse(true)
+        popup:SetScript("OnEvent", popupOutside)
+        popup:SetScript("OnHide", popupHidden)
+        popup:Hide()
+    end
+    wipe(popupItems)
+    build(popupRoot)
+    if #popupItems == 0 then return end
+    local width = 0
+    for i, item in ipairs(popupItems) do
+        local row = popupRow(i)
+        row.item = item
+        row.label:SetFontObject(item.title and "GameFontNormal" or "GameFontHighlight")
+        row.label:SetText(item.text)
+        row:SetEnabled(not item.title)
+        row:Show()
+        width = math.max(width, row.label:GetStringWidth() or 0)
+    end
+    for i = #popupItems + 1, #popup.rows do popup.rows[i]:Hide() end
+    popup:SetParent(frame or UIParent)
+    popup:SetFrameStrata("FULLSCREEN_DIALOG")
+    popup:SetSize(width + 44, #popupItems * 20 + 16)
+    popup:ClearAllPoints()
+    popup:SetPoint("TOPLEFT", owner, "BOTTOMLEFT", 0, -2)
+    popup.owner = owner
+    popupMarks()
+    popup:Show()
+    pcall(popup.RegisterEvent, popup, "GLOBAL_MOUSE_DOWN")
+end
+
+local function filterMenu(root)
+    for _, f in ipairs(FILTERS) do
+        local key = f[1]
+        root:CreateCheckbox(L[f[2]], function() return HB.db[key] and true or false end, function()
+            HB.db[key] = not HB.db[key]
+            HB:Changed()
+        end, L[f[3]])
+    end
+end
+
+local function specMenu(root)
+    root:CreateRadio(L["Follow your talents"], function() return HB.db.spec == nil end, function() HB:ChooseSpec(nil) end)
+    for _, spec in ipairs(HB.ClassSpecs) do
+        local title = spec.title
+        root:CreateRadio(L[title], function() return HB.db.spec == title end, function() HB:ChooseSpec(title) end)
+    end
+end
+
+local function formMenu(root)
+    if not HB.formChoice then return end
+    root:CreateTitle(L["Which list do you want?"])
+    for _, spec in ipairs(HB.formChoice) do
+        local title = spec.title
+        root:CreateRadio(L[title], function() return false end, function() HB:ChooseForm(title) end)
+    end
+end
+
+local function stageMenu(root)
     for _, key in ipairs(HB:Stages()) do
         root:CreateRadio(L[HB.STAGE_NAMES[key]], function() return HB.STAGE == key end, function() HB:ChooseStage(key) end)
     end
 end
 
-local function stageDropdown(parent)
-    local ok, dd = pcall(CreateFrame, "DropdownButton", nil, parent, "WowStyle1DropdownTemplate")
-    if ok and dd and dd.SetupMenu then
-        dd:SetWidth(110)
-        dd:SetupMenu(stageMenu)
-        return dd
-    end
-    return panelButton(parent, L[HB.STAGE_NAMES[HB.STAGE]], function(owner)
-        if MenuUtil and MenuUtil.CreateContextMenu then MenuUtil.CreateContextMenu(owner, stageMenu) end
-    end)
+local function menuButton(parent, label, build, width)
+    local b = panelButton(parent, label, function(self) openMenu(self, build) end, width)
+    b.menu = build
+    return b
 end
 
 local function newSlotRow(index)
@@ -862,11 +957,7 @@ function Window:SpecChanged()
     if not frame then return end
     frame:SetTitle(HB.TITLE .. ": " .. HB.SPEC_NAME .. "  |cffbbbbbb" .. L["Phase %d"]:format(HB.PHASE) .. "|r")
     if frame.SetPortraitToAsset then frame:SetPortraitToAsset(HB.ICON) end
-    if frame.stage.GenerateMenu then
-        frame.stage:GenerateMenu()
-    else
-        frame.stage:SetText(L[HB.STAGE_NAMES[HB.STAGE]])
-    end
+    frame.stage:SetText(L[HB.STAGE_NAMES[HB.STAGE]])
     for i, slot in ipairs(HB.SLOTS) do
         local row = slotRows[i] or newSlotRow(i)
         slotRows[i] = row
@@ -899,7 +990,8 @@ local function build()
         setView("gear")
         Window:Refresh()
     end, 54)
-    frame.stage = stageDropdown(frame)
+    frame.stage = menuButton(frame, L[HB.STAGE_NAMES[HB.STAGE]], stageMenu, 110)
+    frame.stage:SetWidth(110)
     frame.stage:SetPoint("TOPLEFT", frame, "TOPLEFT", 66, -29)
     frame.gearTab:SetPoint("LEFT", frame.stage, "RIGHT", 8, 0)
     frame.planTab = panelButton(frame, L["Plan"], function()
@@ -913,10 +1005,10 @@ local function build()
     end, 54)
     frame.goodsTab:SetPoint("LEFT", frame.planTab, "RIGHT", 4, 0)
 
-    frame.filter = panelButton(frame, L["Filter"], filterMenu, 54)
+    frame.filter = menuButton(frame, L["Filter"], filterMenu, 54)
     frame.filter:SetPoint("LEFT", frame.goodsTab, "RIGHT", 8, 0)
     if #HB.ClassSpecs > 1 then
-        frame.spec = panelButton(frame, L["Spec"], specMenu, 54)
+        frame.spec = menuButton(frame, L["Spec"], specMenu, 54)
         frame.spec:SetPoint("LEFT", frame.filter, "RIGHT", 4, 0)
     end
 
@@ -996,7 +1088,10 @@ function Window:Show(v)
     if v then setView(v) end
     frame:Show()
     self:Refresh()
-    formMenu(frame.spec or frame)
+    if HB.formChoice then
+        if popup then popup:Hide() end
+        openMenu(frame.spec or frame.filter, formMenu)
+    end
 end
 
 function Window:Toggle()
