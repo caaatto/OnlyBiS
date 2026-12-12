@@ -1381,6 +1381,25 @@ function HB:ChooseForm(title)
     self:UpdateSpec()
 end
 
+function HB:SpecReport()
+    local lines = { "list " .. tostring(self.SPEC and self.SPEC.title) .. ", chosen " .. tostring(self.db.spec) .. ", form " .. tostring(self.db.form) .. ", stage " .. tostring(self.db.stage) }
+    for _, spec in ipairs(specs) do lines[#lines + 1] = "has " .. spec.title .. " tree " .. tostring(spec.tree) end
+    local ok, points = pcall(treePoints)
+    lines[#lines + 1] = "points " .. (ok and points and table.concat(points, " ") or "none (" .. tostring(points) .. ")")
+    pcall(function()
+        local S, T = C_SpecializationInfo, C_Traits
+        local group = S.GetActiveSpecGroup()
+        local config = S.GetCombatConfigIDForSpecGroup(group)
+        local info = config and T.GetConfigInfo(config)
+        local tree = info and info.treeIDs and info.treeIDs[1]
+        lines[#lines + 1] = "group " .. tostring(group) .. " config " .. tostring(config) .. " tree " .. tostring(tree)
+        for i, t in ipairs(tree and T.GetGroupDisplayInfoByTreeID(tree) or {}) do
+            lines[#lines + 1] = i .. ": group " .. tostring(t.groupID) .. " order " .. tostring(t.orderIndex) .. " " .. tostring(t.displayName)
+        end
+    end)
+    return lines
+end
+
 local TALENT_EVENTS = { PLAYER_TALENT_UPDATE = true, ACTIVE_TALENT_GROUP_CHANGED = true, TRAIT_CONFIG_UPDATED = true, TRAIT_CONFIG_LIST_UPDATED = true }
 
 local SLASH_KEY = addonName:upper()
@@ -1417,6 +1436,8 @@ SlashCmdList[SLASH_KEY] = function(msg)
         setFlag("foilTip", "Glass effect on tooltips: %s")
     elseif msg == "foil icon" then
         setFlag("foilIcon", "Glass effect on icons: %s")
+    elseif msg == "spec" then
+        for _, line in ipairs(HB:SpecReport()) do HB.Print(line) end
     elseif msg == "help" then
         HB.Print(L["Commands: /bis, /bis plan, /bis consumables, /bis pvp, /bis rep, /bis craft, /bis coins, /bis quests, /bis worse, /bis glow, /bis doll, /bis foil, /bis foil tooltip, /bis foil icon, /bis minimap"])
     else
