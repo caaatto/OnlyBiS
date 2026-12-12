@@ -251,14 +251,19 @@ function HB:Field(e, key)
     return e[key]
 end
 
+function HB:Filtered(e)
+    local db = self.db or defaults
+    if e.pvp and not db.pvp then return true end
+    if e.rep and not db.rep then return true end
+    if e.kind == "craft" and not db.craft then return true end
+    if e.currency and not db.coins then return true end
+    if e.kind == "quest" and not db.quests then return true end
+    return false
+end
+
 function HB:Shown(e)
     if e.faction and e.faction ~= self.faction then return false end
-    local db = self.db or defaults
-    if e.pvp and not db.pvp then return false end
-    if e.rep and not db.rep then return false end
-    if e.kind == "craft" and not db.craft then return false end
-    if e.currency and not db.coins then return false end
-    if e.kind == "quest" and not db.quests then return false end
+    if self:Filtered(e) then return self:State(e) ~= nil end
     return true
 end
 
