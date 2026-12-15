@@ -95,6 +95,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Restoration Druid", color 
         { id = 18717, slot = "MAINHAND", rank = 2, kind = "drop", dungeon = "Stratholme: Living", boss = "Balnazzar", note = "Two-hander, takes both hands.", spot = { map = 1423, x = 27.7, y = 10.4, label = "Stratholme: Living" } },
         { id = 276404, slot = "MAINHAND", rank = 3, kind = "drop", dungeon = "Stratholme: Living", boss = "Crimson Hammersmith", chance = "34%", spot = { map = 1423, x = 27.7, y = 10.4, label = "Stratholme: Living" } },
         { id = 22394, slot = "MAINHAND", rank = 3, kind = "drop", dungeon = "Scholomance", boss = "Jandice Barov", note = "Two-hander, takes both hands.", spot = { map = 1422, x = 69.7, y = 73.2, label = "Scholomance" } },
+        { id = 22315, slot = "MAINHAND", rank = 4, kind = "drop", dungeon = "Dire Maul: East", boss = "Isalien", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: East" } },
         { id = 280077, slot = "MAINHAND", rank = 4, kind = "drop", dungeon = "Blackmaw Hold", boss = "Gortek the Apprentice", spot = { map = 1447, x = 38.6, y = 33.2, label = "Blackmaw Hold" } },
         { id = 17710, slot = "MAINHAND", rank = 4, kind = "drop", dungeon = "Maraudon", boss = "Princess Theradras", spot = { map = 1443, x = 29.1, y = 62.5, label = "Maraudon" } },
         { id = 11923, slot = "MAINHAND", rank = 4, kind = "drop", dungeon = "Blackrock Depths", boss = "Chest of The Seven", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
