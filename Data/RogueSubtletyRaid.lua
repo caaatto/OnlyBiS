@@ -28,6 +28,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "ROGUE", title = "Subtlety Rogue", color = "
         { id = 20073, slot = "BACK", rank = 2, faction = "Alliance", kind = "vendor", pvp = true, rep = { faction = 509, name = "League of Arathor", standing = 8 }, npc = "Samuel Hawke", zone = "Refuge Pointe", copper = 121395, spot = { map = 1417, x = 46, y = 45.2, label = "Samuel Hawke" } },
         { id = 11626, slot = "BACK", rank = 3, kind = "drop", dungeon = "Blackrock Depths", boss = "High Interrogator Gerstahn", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
         { id = 278962, slot = "BACK", rank = 3, kind = "drop", dungeon = "Barrow Deeps", boss = "Elder Tangleclaw" },
+        { id = 278215, slot = "BACK", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Bandalar" },
         { id = 10267, slot = "BACK", rank = 4, kind = "drop", boss = "World drop", note = "Only with the suffix of the Tiger, from level 50 up." },
         { id = 280879, slot = "CHEST", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
         { id = 278935, slot = "CHEST", rank = 2, kind = "drop", dungeon = "Barrow Deeps", boss = "Khalith the Dreadspinner" },

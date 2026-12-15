@@ -4,6 +4,7 @@ HB.SPECS = HB.SPECS or {}
 HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Fury Warrior", color = "c69b6d", icon = "Interface\\Icons\\Ability_Warrior_InnerRage", phase = 1, tree = 2, labels = { RELIC = "Ranged" }, combos = { { items = { 12940, 12939 } } }, stage = "raid",
     items = {
         { id = 12640, slot = "HEAD", rank = 1, kind = "craft", text = "Blacksmithing 300 (Armorsmith), plans are a world drop", profession = { "Blacksmithing", 300 }, spell = 16729, recipe = 12717, reagents = { { 12359, 80 }, { 12360, 12 }, { 8146, 40 }, { 12361, 10 }, { 12800, 4 } } },
+        { id = 278488, slot = "HEAD", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 12587, slot = "HEAD", rank = 2, kind = "drop", dungeon = "Upper Blackrock Spire", boss = "Warchief Rend Blackhand", spot = { map = 1427, x = 34.8, y = 84, label = "Upper Blackrock Spire" } },
         { id = 20521, slot = "HEAD", rank = 3, kind = "quest", npc = "Fallen Hero of the Horde", zone = "Swamp of Sorrows", text = "Quest: Voodoo Feathers", bring = { { 20606, 2 }, { 20607, 2 }, { 20608, 2 } }, note = "Warrior class quest. The feathers drop from the trolls in the Sunken Temple. Pick the Fury Visor.", spot = { map = 1435, x = 34.2, y = 66, label = "Fallen Hero of the Horde" }, chain = { { 8417, "A Troubled Spirit" }, { 8423, "Warrior Kinship" }, { 8424, "War on the Shadowsworn" }, { 8425, "Voodoo Feathers" } } },
         { id = 11735, slot = "HEAD", rank = 3, kind = "drop", dungeon = "Blackrock Depths", boss = "Hurley Blackbreath", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
@@ -48,6 +49,8 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Fury Warrior", color = "
         { id = 19578, slot = "WRIST", rank = 1, kind = "vendor", pvp = true, rep = { faction = 889, name = "Warsong Outriders", standing = 8 }, repAlliance = { faction = 890, name = "Silverwing Sentinels", standing = 8 }, npc = "Kelm Hargunth", npcAlliance = "Illiyana Moonblaze", copper = 93154, copperAlliance = 79648, spot = { map = 1413, x = 46.7, y = 8.4, label = "Kelm Hargunth" }, spotAlliance = { map = 1440, x = 61.5, y = 83.9, label = "Illiyana Moonblaze" } },
         { id = 13400, slot = "WRIST", rank = 3, kind = "drop", dungeon = "Stratholme: Living", boss = "Timmy the Cruel", spot = { map = 1423, x = 27.7, y = 10.4, label = "Stratholme: Living" } },
         { id = 22204, slot = "WRIST", rank = 3, kind = "drop", dungeon = "Blackrock Depths", boss = "Emperor Dagran Thaurissan", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
+        { id = 278322, slot = "WRIST", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Elder Minderel" },
+        { id = 278502, slot = "WRIST", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Tracker Stillwind" },
         { id = 18375, slot = "WRIST", rank = 4, kind = "drop", dungeon = "Dire Maul: West", boss = "Prince Tortheldrin", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: West" } },
         { id = 18533, slot = "WRIST", rank = 4, kind = "drop", dungeon = "Dire Maul: North", boss = "Gordok Tribute Chest", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
         { id = 13120, slot = "WRIST", rank = 4, kind = "drop", boss = "World drop", spot = { map = 1422, x = 37.8, y = 70.4, label = "" } },

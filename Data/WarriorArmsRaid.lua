@@ -25,6 +25,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Arms Warrior", color = "
         { id = 278297, slot = "SHOULDER", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
         { id = 278394, slot = "SHOULDER", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Nythus the Dreambound" },
         { id = 278660, slot = "SHOULDER", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Khalith the Dreadspinner" },
+        { id = 278421, slot = "SHOULDER", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker" },
         { id = 278412, slot = "BACK", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Tracker Stillwind" },
         { id = 272414, slot = "BACK", rank = 2, kind = "vendor", npc = "Pix Xizzix", zone = "Stranglethorn Vale", currency = { 3469, 75 }, spot = { map = 1434, x = 28.4, y = 75.8, label = "Pix Xizzix" } },
         { id = 13340, slot = "BACK", rank = 2, kind = "drop", dungeon = "Stratholme: Undead", boss = "Baron Rivendare", spot = { map = 1423, x = 41.6, y = 17.1, label = "Stratholme: Undead" } },
