@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Feral Druid (Bear)", color = "ff7c0a", icon = "Interface\\Icons\\Ability_Racial_BearForm", phase = 1, tree = 2, skip = { OFFHAND = true }, labels = { MAINHAND = "Two-Hand", RELIC = "Idol" }, stage = "raid",
+HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Feral Druid (Bear)", color = "ff7c0a", icon = "Interface\\Icons\\Ability_Racial_BearForm", phase = 1, tree = 2, skip = { OFFHAND = true }, labels = { MAINHAND = "Two-Hand", RELIC = "Idol" }, stage = "raid", preliminary = "planner",
     items = {
         { id = 278228, slot = "MAINHAND", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Gharalis the Abyssal" },
         { id = 9449, slot = "MAINHAND", rank = 2, kind = "drop", dungeon = "Gnomeregan", boss = "Crowd Pummeler 9-60", spot = { map = 1426, x = 24.3, y = 39.8, label = "Gnomeregan" } },

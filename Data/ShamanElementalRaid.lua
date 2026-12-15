@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "SHAMAN", title = "Elemental Shaman", color = "0070de", icon = "Interface\\Icons\\Spell_Nature_Lightning", phase = 1, tree = 1, labels = { RELIC = "Totem" }, combos = { { items = { 15067, 15066 } } }, stage = "raid",
+HB.SPECS[#HB.SPECS + 1] = { class = "SHAMAN", title = "Elemental Shaman", color = "0070de", icon = "Interface\\Icons\\Spell_Nature_Lightning", phase = 1, tree = 1, labels = { RELIC = "Totem" }, combos = { { items = { 15067, 15066 } } }, stage = "raid", preliminary = "unknown",
     items = {
         { id = 278457, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Council of Thorns" },
         { id = 280963, slot = "HEAD", rank = 2, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },

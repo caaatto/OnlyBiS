@@ -955,7 +955,7 @@ end
 
 function Window:SpecChanged()
     if not frame then return end
-    frame:SetTitle(HB.TITLE .. ": " .. HB.SPEC_NAME .. "  |cffbbbbbb" .. L["Phase %d"]:format(HB.PHASE) .. "|r")
+    frame:SetTitle(HB.TITLE .. ": " .. HB.SPEC_NAME .. "  |cffbbbbbb" .. L["Phase %d"]:format(HB.PHASE) .. "|r" .. (HB.PRELIMINARY and ("  |cffffd100" .. L["Preliminary"] .. "|r") or ""))
     if frame.SetPortraitToAsset then frame:SetPortraitToAsset(HB.ICON) end
     frame.stage:SetText(L[HB.STAGE_NAMES[HB.STAGE]])
     for i, slot in ipairs(HB.SLOTS) do
@@ -992,6 +992,15 @@ local function build()
     end, 54)
     frame.stage = menuButton(frame, L[HB.STAGE_NAMES[HB.STAGE]], stageMenu, 110)
     frame.stage:SetWidth(110)
+    frame.stage:SetScript("OnEnter", function(self)
+        local note = HB.PRELIMINARY_NOTES[HB.PRELIMINARY]
+        if not note then return end
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(L["Preliminary"], 1, 0.82, 0)
+        GameTooltip:AddLine(L[note], 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    frame.stage:SetScript("OnLeave", hideTooltip)
     frame.stage:SetPoint("TOPLEFT", frame, "TOPLEFT", 66, -29)
     frame.gearTab:SetPoint("LEFT", frame.stage, "RIGHT", 8, 0)
     frame.planTab = panelButton(frame, L["Plan"], function()

@@ -21,6 +21,11 @@ HB.ClassSpecs = specs
 HB.StageLists = stageLists
 HB.STAGES = { "preraid", "raid" }
 HB.STAGE_NAMES = { preraid = "Pre-Raid", raid = "Raid" }
+HB.PRELIMINARY_NOTES = {
+    source = "The guide behind this raid list calls it experimental.",
+    planner = "This raid list comes from a gear planner set, not from a ranked table.",
+    unknown = "Some best in slot pieces on this raid list have no known source yet.",
+}
 for _, spec in ipairs(HB.SPECS or {}) do
     if spec.class == playerClass then
         local stage = spec.stage or "preraid"
@@ -150,6 +155,7 @@ local function useSpec(spec)
     HB.COLOR = { tonumber(spec.color:sub(1, 2), 16) / 255, tonumber(spec.color:sub(3, 4), 16) / 255, tonumber(spec.color:sub(5, 6), 16) / 255 }
     HB.PHASE = spec.phase or 1
     HB.STAGE = spec.stage or "preraid"
+    HB.PRELIMINARY = spec.preliminary
     for _, map in ipairs({ HB.SLOTS, byID, bySlot, slotByKey, slotByInv, byRecipe, combosBySlot, combosByEntry, enchantsBySlot, enchantByItem, consumableByItem }) do wipe(map) end
     useSlots(spec)
     useItems(spec)

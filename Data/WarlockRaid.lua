@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "WARLOCK", title = "Affliction Warlock", color = "9482c9", icon = "Interface\\Icons\\Spell_Shadow_DeathCoil", phase = 1, tree = 1, labels = { RELIC = "Wand" }, combos = { { items = { 278229 }, bis = true, covers = { "OFFHAND" } } }, stage = "raid",
+HB.SPECS[#HB.SPECS + 1] = { class = "WARLOCK", title = "Affliction Warlock", color = "9482c9", icon = "Interface\\Icons\\Spell_Shadow_DeathCoil", phase = 1, tree = 1, labels = { RELIC = "Wand" }, combos = { { items = { 278229 }, bis = true, covers = { "OFFHAND" } } }, stage = "raid", preliminary = "unknown",
     items = {
         { id = 278280, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
         { id = 279484, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Ancient of Decay" },

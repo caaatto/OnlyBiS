@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "ff7c0a", icon = "Interface\\Icons\\Spell_Nature_StarFall", phase = 1, tree = 1, labels = { RELIC = "Idol" }, combos = { { items = { 15067, 15066 } }, { items = { 278229 }, bis = true, covers = { "OFFHAND" } } }, stage = "raid",
+HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "ff7c0a", icon = "Interface\\Icons\\Spell_Nature_StarFall", phase = 1, tree = 1, labels = { RELIC = "Idol" }, combos = { { items = { 15067, 15066 } }, { items = { 278229 }, bis = true, covers = { "OFFHAND" } } }, stage = "raid", preliminary = "unknown",
     items = {
         { id = 278457, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Council of Thorns" },
         { id = 278615, slot = "HEAD", rank = 2, kind = "drop", dungeon = "Barrow Deeps", boss = "Chillhowl" },

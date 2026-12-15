@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Restoration Druid", color = "ff7c0a", icon = "Interface\\Icons\\Spell_Nature_HealingTouch", phase = 1, tree = 3, labels = { RELIC = "Idol" }, combos = {  }, stage = "raid",
+HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Restoration Druid", color = "ff7c0a", icon = "Interface\\Icons\\Spell_Nature_HealingTouch", phase = 1, tree = 3, labels = { RELIC = "Idol" }, combos = {  }, stage = "raid", preliminary = "unknown",
     items = {
         { id = 280977, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
         { id = 252561, slot = "HEAD", rank = 2, kind = "craft", dungeon = "Dire Maul: East", boss = "Warpwood Treant", trash = true, text = "Leatherworking 300, pattern from Warpwood Treant", profession = { "Leatherworking", 300 }, spell = 1255016, recipe = 252891, reagents = { { 8170, 20 }, { 12803, 20 }, { 7080, 20 }, { 249429, 10 }, { 15407, 4 }, { 14341, 10 }, { 248825, 20 } }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: East" } },

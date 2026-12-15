@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "PRIEST", title = "Shadow Priest", color = "ffffff", icon = "Interface\\Icons\\Spell_Shadow_ShadowWordPain", phase = 1, tree = 3, labels = { RELIC = "Wand" }, combos = { { items = { 20069 }, bis = true, covers = { "OFFHAND" } }, { items = { 20220 }, bis = true, covers = { "OFFHAND" } } }, stage = "raid",
+HB.SPECS[#HB.SPECS + 1] = { class = "PRIEST", title = "Shadow Priest", color = "ffffff", icon = "Interface\\Icons\\Spell_Shadow_ShadowWordPain", phase = 1, tree = 3, labels = { RELIC = "Wand" }, combos = { { items = { 20069 }, bis = true, covers = { "OFFHAND" } }, { items = { 20220 }, bis = true, covers = { "OFFHAND" } } }, stage = "raid", preliminary = "unknown",
     items = {
         { id = 279484, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Ancient of Decay" },
         { id = 280924, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },

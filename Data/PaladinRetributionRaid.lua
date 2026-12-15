@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "PALADIN", title = "Retribution Paladin", color = "f58cba", icon = "Interface\\Icons\\Spell_Holy_AuraOfLight", phase = 1, tree = 3, skip = { OFFHAND = true }, labels = { MAINHAND = "Two-Hand" }, combos = { { items = { 15063, 15062 } } }, stage = "raid",
+HB.SPECS[#HB.SPECS + 1] = { class = "PALADIN", title = "Retribution Paladin", color = "f58cba", icon = "Interface\\Icons\\Spell_Holy_AuraOfLight", phase = 1, tree = 3, skip = { OFFHAND = true }, labels = { MAINHAND = "Two-Hand" }, combos = { { items = { 15063, 15062 } } }, stage = "raid", preliminary = "unknown",
     items = {
         { id = 280930, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
         { id = 12640, slot = "HEAD", rank = 2, kind = "craft", text = "Blacksmithing 300 (Armorsmith), plans are a world drop", profession = { "Blacksmithing", 300 }, spell = 16729, recipe = 12717, reagents = { { 12359, 80 }, { 12360, 12 }, { 8146, 40 }, { 12361, 10 }, { 12800, 4 } } },

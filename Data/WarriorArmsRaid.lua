@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Arms Warrior", color = "c69b6d", icon = "Interface\\Icons\\Ability_Warrior_SavageBlow", phase = 1, tree = 1, skip = { OFFHAND = true }, labels = { MAINHAND = "Two-Hand", RELIC = "Ranged" }, combos = { { items = { 272741, 272716 } } }, stage = "raid",
+HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Arms Warrior", color = "c69b6d", icon = "Interface\\Icons\\Ability_Warrior_SavageBlow", phase = 1, tree = 1, skip = { OFFHAND = true }, labels = { MAINHAND = "Two-Hand", RELIC = "Ranged" }, combos = { { items = { 272741, 272716 } } }, stage = "raid", preliminary = "unknown",
     items = {
         { id = 12640, slot = "HEAD", rank = 1, kind = "craft", text = "Blacksmithing 300 (Armorsmith), plans are a world drop", profession = { "Blacksmithing", 300 }, spell = 16729, recipe = 12717, reagents = { { 12359, 80 }, { 12360, 12 }, { 8146, 40 }, { 12361, 10 }, { 12800, 4 } } },
         { id = 20521, slot = "HEAD", rank = 2, kind = "quest", npc = "Fallen Hero of the Horde", zone = "Swamp of Sorrows", text = "Quest: Voodoo Feathers", bring = { { 20606, 2 }, { 20607, 2 }, { 20608, 2 } }, note = "Warrior class quest. The feathers drop from the trolls in the Sunken Temple. Pick the Fury Visor.", spot = { map = 1435, x = 34.2, y = 66, label = "Fallen Hero of the Horde" }, chain = { { 8417, "A Troubled Spirit" }, { 8423, "Warrior Kinship" }, { 8424, "War on the Shadowsworn" }, { 8425, "Voodoo Feathers" } } },
