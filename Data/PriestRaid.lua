@@ -149,6 +149,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "PRIEST", title = "Shadow Priest", color = "
         { id = 11819, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Blackrock Depths", boss = "Golem Lord Argelmach", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
         { id = 278304, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Anara Chillwind" },
         { id = 291869, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
+        { id = 278975, slot = "TRINKET", rank = 4, kind = "drop", boss = "Raid", note = "New raid item. Its source is not known yet." },
         { id = 279513, slot = "MAINHAND", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Trash" },
         { id = 278454, slot = "MAINHAND", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Council of Thorns" },
         { id = 20220, slot = "MAINHAND", rank = 1, faction = "Horde", kind = "vendor", pvp = true, rep = { faction = 510, name = "The Defilers", standing = 8 }, npc = "Rutherford Twing", copper = 504598, note = "Two-hander, takes both hands.", spot = { map = 1417, x = 73.4, y = 29.7, label = "Rutherford Twing" } },

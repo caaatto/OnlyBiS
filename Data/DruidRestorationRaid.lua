@@ -29,7 +29,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Restoration Druid", color 
         { id = 22405, slot = "SHOULDER", rank = 4, kind = "drop", dungeon = "Stratholme: Living", boss = "Cannon Master Willey", spot = { map = 1423, x = 27.7, y = 10.4, label = "Stratholme: Living" } },
         { id = 16718, slot = "SHOULDER", rank = 4, kind = "drop", dungeon = "Lower Blackrock Spire", boss = "Gizrul the Slavener", spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
         { id = 278317, slot = "BACK", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Elder Minderel" },
-        { id = 280205, slot = "BACK", rank = 2, kind = "drop", boss = "Raid", note = "New raid item. Its source is not known yet." },
+        { id = 280205, slot = "BACK", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 18510, slot = "BACK", rank = 2, kind = "craft", dungeon = "Dire Maul: North", boss = "Knot Thimblejack's Cache", text = "Leatherworking 300 (Tribal), pattern from Knot Thimblejack's Cache in Dire Maul: North", profession = { "Leatherworking", 300 }, spell = 22927, recipe = 18518, reagents = { { 8170, 30 }, { 12803, 12 }, { 7080, 10 }, { 18512, 8 }, { 15407, 3 }, { 14341, 8 } }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
         { id = 13386, slot = "BACK", rank = 2, kind = "drop", dungeon = "Stratholme: Living", boss = "Archivist Galford", note = "Only with the suffix of Healing.", spot = { map = 1423, x = 27.7, y = 10.4, label = "Stratholme: Living" } },
         { id = 276072, slot = "BACK", rank = 3, kind = "drop", dungeon = "Scholomance", boss = "Vectus", spot = { map = 1422, x = 69.7, y = 73.2, label = "Scholomance" } },
