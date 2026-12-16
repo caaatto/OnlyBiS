@@ -99,7 +99,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARLOCK", title = "Demonology Warlock", col
         { id = 278659, slot = "WAIST", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Khalith the Dreadspinner" },
         { id = 278272, slot = "WAIST", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
         { id = 278428, slot = "WAIST", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Gharalis the Abyssal" },
-        { id = 280886, slot = "LEGS", rank = 1, kind = "drop", boss = "Raid", note = "Tier 1 set piece. Which boss drops its token is not known yet." },
+        { id = 280886, slot = "LEGS", rank = 1, kind = "drop", dungeon = "Barrow Deeps", boss = "Sonya Darkhallow", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
         { id = 279495, slot = "LEGS", rank = 2, kind = "drop", dungeon = "Barrow Deeps", boss = "Well of Sorrow" },
         { id = 22752, slot = "LEGS", rank = 2, faction = "Alliance", kind = "vendor", pvp = true, rep = { faction = 890, name = "Silverwing Sentinels", standing = 8 }, npc = "Illiyana Moonblaze", copper = 170748, note = "The best item of the slot, whatever it takes.", spot = { map = 1440, x = 61.5, y = 83.9, label = "Illiyana Moonblaze" } },
         { id = 22747, slot = "LEGS", rank = 2, faction = "Horde", kind = "vendor", pvp = true, rep = { faction = 889, name = "Warsong Outriders", standing = 8 }, npc = "Kelm Hargunth", copper = 167633, note = "The best item of the slot, whatever it takes.", spot = { map = 1413, x = 46.7, y = 8.4, label = "Kelm Hargunth" } },

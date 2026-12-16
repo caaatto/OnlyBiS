@@ -104,6 +104,7 @@ HB.SPECS[#HB.SPECS + 1] = { title = "Holy Paladin", color = "f58cba", icon = "In
         { id = 228175, slot = "RELIC", rank = 3, kind = "vendor", npc = "Pix Xizzix", zone = "Stranglethorn Vale", currency = { 3469, 15 }, spot = { map = 1434, x = 28.4, y = 75.8, label = "Pix Xizzix" } },
         { id = 23201, slot = "RELIC", rank = 3, kind = "drop", dungeon = "Scholomance", boss = "Several bosses", spot = { map = 1422, x = 69.7, y = 73.2, label = "Scholomance" } },
         { id = 18371, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Dire Maul: West", boss = "Magister Kalendris", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: West" } },
+        { id = 19288, slot = "TRINKET", rank = 4, kind = "quest", text = "Quest: Darkmoon Beast Deck", bring = { { 19228, 1 } }, note = "The choice for mana regeneration. The Beasts Deck starts the quest and can be traded. Only while the Darkmoon Faire is in town.", chain = { { 7907, "Darkmoon Beast Deck" } } },
         { id = 10829, slot = "NECK", rank = 4, kind = "drop", dungeon = "Sunken Temple", boss = "Shade of Eranikus", spot = { map = 1435, x = 69.5, y = 53.5, label = "Sunken Temple" } },
         { id = 284079, slot = "FINGER", rank = 4, kind = "drop", boss = "Scarlet High Clerist", zone = "Western Plaguelands", chance = "33%", spot = { map = 1422, x = 54.2, y = 25.2, label = "Western Plaguelands" } },
     },
