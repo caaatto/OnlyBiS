@@ -169,6 +169,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "f
         { id = 278419, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker", note = "Situational, for elemental bosses." },
         { id = 275977, slot = "FINGER", rank = 4, kind = "vendor", rep = { faction = 2819, name = "The Watchers", standing = 7 }, npc = "Nelanna Keeneye", zone = "Winterspring", note = "Reputation with The Watchers comes from the Barrow Deeps raid. The price is not known yet. Only one Watchers ring can be worn.", spot = { map = 1452, x = 52.8, y = 40.4, label = "Nelanna Keeneye" } },
         { id = 278498, slot = "FINGER", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Time-Lost Battalion" },
+        { id = 278981, slot = "FINGER", rank = 4, kind = "drop", boss = "Raid", note = "New raid item. Its source is not known yet." },
     },
     enchants = {
         { slot = "HEAD", enchant = 2544, item = 18330, kind = "quest", npc = "Lorekeeper Lydros", dungeon = "Dire Maul: North", quest = { 7484, "Libram of Focus" }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },

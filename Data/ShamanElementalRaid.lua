@@ -158,6 +158,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "SHAMAN", title = "Elemental Shaman", color 
         { id = 18403, slot = "FINGER", rank = 4, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Reward for turning in the Head of Onyxia." },
         { id = 279512, slot = "FINGER", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Trash" },
         { id = 278311, slot = "FINGER", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Anara Chillwind" },
+        { id = 278981, slot = "FINGER", rank = 4, kind = "drop", boss = "Raid", note = "New raid item. Its source is not known yet." },
         { id = 278304, slot = "TRINKET", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Anara Chillwind" },
         { id = 272438, slot = "TRINKET", rank = 1, kind = "vendor", npc = "Pix Xizzix", zone = "Stranglethorn Vale", currency = { 3469, 125 }, spot = { map = 1434, x = 28.4, y = 75.8, label = "Pix Xizzix" } },
         { id = 18471, slot = "TRINKET", rank = 2, kind = "quest", dungeon = "Dire Maul: North", text = "Quest: Frost Shock and You", bring = { { 18363, 1 } }, note = "The book starts the quest. It drops in Dire Maul and can be traded.", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" }, chain = { { 7505, "Frost Shock and You" } } },
