@@ -38,6 +38,7 @@ Data\PaladinProtectionRaid.lua
 Data\Priest.lua
 Data\PriestRaid.lua
 Data\PriestHoly.lua
+Data\PriestHolyRaid.lua
 Data\PriestDiscipline.lua
 Data\Rogue.lua
 Data\RogueRaid.lua
