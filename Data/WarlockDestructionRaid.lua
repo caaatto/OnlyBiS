@@ -145,6 +145,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARLOCK", title = "Destruction Warlock", co
         { id = 275973, slot = "FINGER", rank = 3, kind = "vendor", rep = { faction = 2819, name = "The Watchers", standing = 6 }, npc = "Nelanna Keeneye", zone = "Winterspring", note = "Reputation with The Watchers comes from the Barrow Deeps raid. The price is not known yet. Only one Watchers ring can be worn.", spot = { map = 1452, x = 52.8, y = 40.4, label = "Nelanna Keeneye" } },
         { id = 275969, slot = "FINGER", rank = 3, kind = "vendor", rep = { faction = 2819, name = "The Watchers", standing = 5 }, npc = "Nelanna Keeneye", zone = "Winterspring", note = "Reputation with The Watchers comes from the Barrow Deeps raid. The price is not known yet. Only one Watchers ring can be worn.", spot = { map = 1452, x = 52.8, y = 40.4, label = "Nelanna Keeneye" } },
         { id = 18403, slot = "FINGER", rank = 3, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Reward for turning in the Head of Onyxia." },
+        { id = 278498, slot = "FINGER", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Time-Lost Battalion" },
         { id = 278311, slot = "FINGER", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Anara Chillwind" },
         { id = 278547, slot = "FINGER", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
         { id = 278426, slot = "FINGER", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker" },

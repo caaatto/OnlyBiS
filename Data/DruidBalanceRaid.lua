@@ -67,6 +67,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "f
         { id = 278204, slot = "WAIST", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Bandalar" },
         { id = 278272, slot = "WAIST", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
         { id = 10255, slot = "WAIST", rank = 4, kind = "drop", boss = "World drop", note = "Only with the suffix of Magic." },
+        { id = 278428, slot = "WAIST", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Gharalis the Abyssal" },
         { id = 278414, slot = "LEGS", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker" },
         { id = 252486, slot = "LEGS", rank = 2, kind = "craft", dungeon = "Lower Blackrock Spire", boss = "Firebrand Invoker", trash = true, text = "Leatherworking 300, pattern from Firebrand Invoker in Lower Blackrock Spire", chance = "Pattern 4.8%", profession = { "Leatherworking", 300 }, spell = 1255012, recipe = 252895, reagents = { { 8170, 20 }, { 15420, 120 }, { 1529, 4 }, { 15407, 2 }, { 14341, 4 }, { 249429, 10 }, { 248825, 20 } }, spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
         { id = 10252, slot = "LEGS", rank = 2, kind = "drop", boss = "World drop", note = "Only with the suffix of Magic." },
@@ -93,6 +94,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "f
         { id = 19325, slot = "FINGER", rank = 3, kind = "vendor", pvp = true, rep = { faction = 729, name = "Frostwolf Clan", standing = 8 }, repAlliance = { faction = 730, name = "Stormpike Guard", standing = 8 }, npc = "Jekyll Flandring", npcAlliance = "Thanthaldis Snowgleam", zone = "Alterac Valley", copper = 717778, copperAlliance = 715789, spot = { map = 1416, x = 62.8, y = 59.3, label = "Jekyll Flandring" }, spotAlliance = { map = 1416, x = 39.5, y = 81.6, label = "Thanthaldis Snowgleam" } },
         { id = 862, slot = "FINGER", rank = 3, kind = "drop", dungeon = "Zul'Farrak", boss = "Trash", trash = true, note = "Only with the suffix of Magic.", spot = { map = 1446, x = 38.7, y = 20, label = "Zul'Farrak" } },
         { id = 13001, slot = "FINGER", rank = 3, kind = "drop", boss = "World drop" },
+        { id = 18403, slot = "FINGER", rank = 3, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Reward for turning in the Head of Onyxia." },
         { id = 22433, slot = "FINGER", rank = 4, kind = "drop", dungeon = "Scholomance", boss = "Darkmaster Gandling", spot = { map = 1422, x = 69.7, y = 73.2, label = "Scholomance" } },
         { id = 278304, slot = "TRINKET", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Anara Chillwind" },
         { id = 272438, slot = "TRINKET", rank = 1, kind = "vendor", npc = "Pix Xizzix", zone = "Stranglethorn Vale", currency = { 3469, 125 }, spot = { map = 1434, x = 28.4, y = 75.8, label = "Pix Xizzix" } },
@@ -166,6 +168,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "f
         { id = 11819, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Blackrock Depths", boss = "Golem Lord Argelmach", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
         { id = 278419, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker", note = "Situational, for elemental bosses." },
         { id = 275977, slot = "FINGER", rank = 4, kind = "vendor", rep = { faction = 2819, name = "The Watchers", standing = 7 }, npc = "Nelanna Keeneye", zone = "Winterspring", note = "Reputation with The Watchers comes from the Barrow Deeps raid. The price is not known yet. Only one Watchers ring can be worn.", spot = { map = 1452, x = 52.8, y = 40.4, label = "Nelanna Keeneye" } },
+        { id = 278498, slot = "FINGER", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Time-Lost Battalion" },
     },
     enchants = {
         { slot = "HEAD", enchant = 2544, item = 18330, kind = "quest", npc = "Lorekeeper Lydros", dungeon = "Dire Maul: North", quest = { 7484, "Libram of Focus" }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
