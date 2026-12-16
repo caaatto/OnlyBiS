@@ -76,7 +76,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Marksmanship Hunter", col
         { id = 867, slot = "HANDS", rank = 3, kind = "drop", boss = "World drop" },
         { id = 13255, slot = "HANDS", rank = 4, kind = "drop", dungeon = "Lower Blackrock Spire", boss = "Shadow Hunter Vosh'gajin", spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
         { id = 21278, slot = "HANDS", rank = 4, kind = "craft", text = "Leatherworking 290 (Elemental), pattern from Princess Tempestria in Winterspring or The Windreaver in Silithus", profession = { "Leatherworking", 290 }, spell = 26279, recipe = 21548, reagents = { { 12810, 6 }, { 7080, 4 }, { 7082, 4 }, { 15407, 2 }, { 14227, 2 } } },
-        { id = 280893, slot = "HANDS", rank = 4, kind = "drop", boss = "Raid", note = "Tier 1 set piece. Which boss drops its token is not known yet." },
+        { id = 280893, slot = "HANDS", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Ravus and Darlissa", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
         { id = 278390, slot = "HANDS", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Tracker Stillwind" },
         { id = 278308, slot = "WAIST", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Anara Chillwind" },
         { id = 278256, slot = "WAIST", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Time-Lost Battalion" },

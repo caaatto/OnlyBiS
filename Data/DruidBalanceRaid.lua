@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "ff7c0a", icon = "Interface\\Icons\\Spell_Nature_StarFall", phase = 1, tree = 1, labels = { RELIC = "Idol" }, combos = { { items = { 15067, 15066 } }, { items = { 278229 }, bis = true, covers = { "OFFHAND" } } }, stage = "raid", preliminary = "unknown",
+HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "ff7c0a", icon = "Interface\\Icons\\Spell_Nature_StarFall", phase = 1, tree = 1, labels = { RELIC = "Idol" }, combos = { { items = { 15067, 15066 } }, { items = { 278229 }, bis = true, covers = { "OFFHAND" } } }, stage = "raid",
     items = {
         { id = 278457, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Council of Thorns" },
         { id = 278615, slot = "HEAD", rank = 2, kind = "drop", dungeon = "Barrow Deeps", boss = "Chillhowl" },
@@ -11,7 +11,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "f
         { id = 10250, slot = "HEAD", rank = 3, kind = "drop", boss = "World drop", note = "Only with the suffix of Magic." },
         { id = 18727, slot = "HEAD", rank = 3, kind = "drop", dungeon = "Stratholme: Undead", boss = "Magistrate Barthilas", spot = { map = 1423, x = 41.6, y = 17.1, label = "Stratholme: Undead" } },
         { id = 13404, slot = "HEAD", rank = 4, kind = "drop", dungeon = "Stratholme: Living", boss = "The Unforgiven", spot = { map = 1423, x = 27.7, y = 10.4, label = "Stratholme: Living" } },
-        { id = 278495, slot = "NECK", rank = 1, kind = "drop", boss = "Raid", note = "New raid item. Its source is not known yet." },
+        { id = 278495, slot = "NECK", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 278546, slot = "NECK", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
         { id = 19426, slot = "NECK", rank = 2, kind = "quest", npc = "Gelvas Grimegate", text = "Quest: 1200 Tickets - Orb of the Darkmoon", note = "Costs 1200 Darkmoon Faire Prize Tickets. Only while the Darkmoon Faire is in town.", spot = { map = 1412, x = 37.2, y = 37.8, label = "Gelvas Grimegate" }, spotAlliance = { map = 1429, x = 41.4, y = 69, label = "Gelvas Grimegate" } },
         { id = 22403, slot = "NECK", rank = 2, kind = "drop", dungeon = "Stratholme: Living", boss = "Cannon Master Willey", spot = { map = 1423, x = 27.7, y = 10.4, label = "Stratholme: Living" } },
@@ -33,6 +33,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "f
         { id = 10249, slot = "BACK", rank = 3, kind = "drop", boss = "World drop", note = "Only with the suffix of Magic." },
         { id = 17078, slot = "BACK", rank = 3, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia" },
         { id = 18510, slot = "BACK", rank = 4, kind = "craft", dungeon = "Dire Maul: North", boss = "Knot Thimblejack's Cache", text = "Leatherworking 300 (Tribal), pattern from Knot Thimblejack's Cache in Dire Maul: North", profession = { "Leatherworking", 300 }, spell = 22927, recipe = 18518, reagents = { { 8170, 30 }, { 12803, 12 }, { 7080, 10 }, { 18512, 8 }, { 15407, 3 }, { 14341, 8 } }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
+        { id = 280205, slot = "BACK", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 278236, slot = "CHEST", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Ancient of Decay" },
         { id = 278307, slot = "CHEST", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Anara Chillwind" },
         { id = 278541, slot = "CHEST", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Elder Minderel" },
@@ -43,7 +44,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "f
         { id = 10246, slot = "CHEST", rank = 3, kind = "drop", boss = "World drop", note = "Only with the suffix of Magic." },
         { id = 18385, slot = "CHEST", rank = 4, kind = "drop", dungeon = "Dire Maul: West", boss = "Immol'thar", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: West" } },
         { id = 281000, slot = "CHEST", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
-        { id = 280208, slot = "WRIST", rank = 1, kind = "drop", boss = "Raid", note = "New raid item. Its source is not known yet." },
+        { id = 280208, slot = "WRIST", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 278210, slot = "WRIST", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Bandalar" },
         { id = 278542, slot = "WRIST", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Elder Minderel" },
         { id = 226775, slot = "WRIST", rank = 2, kind = "quest", npc = "Mokvar", npcAlliance = "Deliana", text = "An Earnest Proposition", upgrade = { 16714 }, pick = "Pick the Feralheart Wraps.", bring = { { 22381, 15 } }, bringAlliance = { { 21928, 15 } }, gold = 200000, t05 = 84203, t05Alliance = 84195, spot = { map = 1454, x = 35, y = 38.3, label = "Mokvar" }, spotAlliance = { map = 1455, x = 43.5, y = 52.6, label = "Deliana" }, chain = { { 84155, "An Earnest Proposition" } }, chainAlliance = { { 84147, "An Earnest Proposition" } } },
@@ -53,7 +54,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "f
         { id = 10800, slot = "WRIST", rank = 4, kind = "drop", dungeon = "Sunken Temple", boss = "Atal'alarion", note = "Only with the suffix of Magic.", spot = { map = 1435, x = 69.5, y = 53.5, label = "Sunken Temple" } },
         { id = 278552, slot = "HANDS", rank = 1, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia" },
         { id = 279485, slot = "HANDS", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Ancient of Decay" },
-        { id = 281003, slot = "HANDS", rank = 2, kind = "drop", boss = "Raid", note = "Tier 1 set piece. Which boss drops its token is not known yet." },
+        { id = 281003, slot = "HANDS", rank = 2, kind = "drop", dungeon = "Barrow Deeps", boss = "Ravus and Darlissa", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
         { id = 226777, slot = "HANDS", rank = 2, kind = "quest", npc = "Mokvar", npcAlliance = "Deliana", text = "Just Compensation", upgrade = { 16717, 16716 }, pick = "Pick the Astral Gloves and Belt Set.", t05 = 84203, t05Alliance = 84195, spot = { map = 1454, x = 35, y = 38.3, label = "Mokvar" }, spotAlliance = { map = 1455, x = 43.5, y = 52.6, label = "Deliana" }, chain = { { 84155, "An Earnest Proposition" }, { 8923, "A Supernatural Device" }, { 8921, "The Ectoplasmic Distiller" }, { 8924, "Hunting for Ectoplasm" }, { 8925, "A Portable Power Source" }, { 8928, "A Shifty Merchant" }, { 8978, "Return to Mokvar" }, { 84171, "Just Compensation" } }, chainAlliance = { { 84147, "An Earnest Proposition" }, { 8922, "A Supernatural Device" }, { 8921, "The Ectoplasmic Distiller" }, { 8924, "Hunting for Ectoplasm" }, { 8925, "A Portable Power Source" }, { 8928, "A Shifty Merchant" }, { 8977, "Return to Deliana" }, { 84163, "Just Compensation" } } },
         { id = 13258, slot = "HANDS", rank = 2, kind = "drop", dungeon = "Lower Blackrock Spire", boss = "Urok Doomhowl", note = "Only with the suffix of Magic.", spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
         { id = 13253, slot = "HANDS", rank = 3, kind = "drop", dungeon = "Lower Blackrock Spire", boss = "Quartermaster Zigris", spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
@@ -68,6 +69,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "f
         { id = 278272, slot = "WAIST", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
         { id = 10255, slot = "WAIST", rank = 4, kind = "drop", boss = "World drop", note = "Only with the suffix of Magic." },
         { id = 278428, slot = "WAIST", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Gharalis the Abyssal" },
+        { id = 278659, slot = "WAIST", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Khalith the Dreadspinner" },
         { id = 278414, slot = "LEGS", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker" },
         { id = 252486, slot = "LEGS", rank = 2, kind = "craft", dungeon = "Lower Blackrock Spire", boss = "Firebrand Invoker", trash = true, text = "Leatherworking 300, pattern from Firebrand Invoker in Lower Blackrock Spire", chance = "Pattern 4.8%", profession = { "Leatherworking", 300 }, spell = 1255012, recipe = 252895, reagents = { { 8170, 20 }, { 15420, 120 }, { 1529, 4 }, { 15407, 2 }, { 14341, 4 }, { 249429, 10 }, { 248825, 20 } }, spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
         { id = 10252, slot = "LEGS", rank = 2, kind = "drop", boss = "World drop", note = "Only with the suffix of Magic." },

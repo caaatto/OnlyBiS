@@ -70,7 +70,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", co
         { id = 279494, slot = "WRIST", rank = 3, kind = "drop", dungeon = "Barrow Deeps", boss = "Amethrax" },
         { id = 278502, slot = "WRIST", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Tracker Stillwind" },
         { id = 278542, slot = "WRIST", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Elder Minderel" },
-        { id = 280893, slot = "HANDS", rank = 1, kind = "drop", boss = "Raid", note = "Tier 1 set piece. Which boss drops its token is not known yet." },
+        { id = 280893, slot = "HANDS", rank = 1, kind = "drop", dungeon = "Barrow Deeps", boss = "Ravus and Darlissa", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
         { id = 278205, slot = "HANDS", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Bandalar" },
         { id = 15063, slot = "HANDS", rank = 2, kind = "craft", set = "Devilsaur set: (2) +2% hit.", text = "Leatherworking 265 (Tribal), pattern from Nergal in Un'Goro Crater", profession = { "Leatherworking", 265 }, spell = 19084, recipe = 15758, reagents = { { 8170, 30 }, { 15417, 8 }, { 14341, 1 } }, spot = { map = 1449, x = 43, y = 7, label = "Nergal" } },
         { id = 22343, slot = "HANDS", rank = 2, kind = "drop", dungeon = "Upper Blackrock Spire", boss = "Lord Valthalak", spot = { map = 1427, x = 34.8, y = 84, label = "Upper Blackrock Spire" } },

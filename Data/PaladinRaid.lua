@@ -72,7 +72,7 @@ HB.SPECS[#HB.SPECS + 1] = { title = "Holy Paladin", color = "f58cba", icon = "In
         { id = 13244, slot = "HANDS", rank = 2, kind = "drop", dungeon = "Lower Blackrock Spire", boss = "Mother Smolderweb", spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
         { id = 280028, slot = "HANDS", rank = 3, kind = "drop", dungeon = "Shaper's Terrace", boss = "Cinder / Vitrix", spot = { map = 1449, x = 48.1, y = 6.1, label = "Shaper's Terrace" } },
         { id = 13184, slot = "HANDS", rank = 3, kind = "drop", dungeon = "Lower Blackrock Spire", boss = "Crystal Fang", spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
-        { id = 280931, slot = "HANDS", rank = 3, kind = "drop", boss = "Raid", note = "Tier 1 set piece. Which boss drops its token is not known yet." },
+        { id = 280931, slot = "HANDS", rank = 3, kind = "drop", dungeon = "Barrow Deeps", boss = "Ravus and Darlissa", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
         { id = 278508, slot = "HANDS", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker" },
         { id = 278310, slot = "HANDS", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Anara Chillwind" },
         { id = 278272, slot = "WAIST", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
