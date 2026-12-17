@@ -52,6 +52,7 @@ Data\ShamanRaid.lua
 Data\ShamanElemental.lua
 Data\ShamanElementalRaid.lua
 Data\ShamanRestoration.lua
+Data\ShamanRestorationRaid.lua
 Data\Warlock.lua
 Data\WarlockRaid.lua
 Data\WarlockDemonology.lua

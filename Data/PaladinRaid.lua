@@ -152,6 +152,7 @@ HB.SPECS[#HB.SPECS + 1] = { title = "Holy Paladin", color = "f58cba", icon = "In
         { id = 18371, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Dire Maul: West", boss = "Magister Kalendris", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: West" } },
         { id = 19288, slot = "TRINKET", rank = 4, kind = "quest", text = "Quest: Darkmoon Beast Deck", bring = { { 19228, 1 } }, note = "The choice for mana regeneration. The Beasts Deck starts the quest and can be traded. Only while the Darkmoon Faire is in town.", chain = { { 7907, "Darkmoon Beast Deck" } } },
         { id = 10829, slot = "NECK", rank = 4, kind = "drop", dungeon = "Sunken Temple", boss = "Shade of Eranikus", spot = { map = 1435, x = 69.5, y = 53.5, label = "Sunken Temple" } },
+        { id = 278913, slot = "NECK", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Umbrinoth" },
         { id = 284079, slot = "FINGER", rank = 4, kind = "drop", boss = "Scarlet High Clerist", zone = "Western Plaguelands", chance = "33%", spot = { map = 1422, x = 54.2, y = 25.2, label = "Western Plaguelands" } },
         { id = 278498, slot = "FINGER", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Time-Lost Battalion" },
     },
