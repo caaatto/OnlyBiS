@@ -16,7 +16,7 @@ local SLOT_NAMES = {
     [11] = "Finger0Slot", [13] = "Trinket0Slot", [16] = "MainHandSlot", [17] = "SecondaryHandSlot", [18] = "RangedSlot",
 }
 
-local frame, left, right, planInset, detail, plan, goodsInset, goods
+local frame, left, right, planInset, detail, plan, goodsInset, goods, talentInset
 local slotRows, cards, groups, goodsTitles, goodsRows, setIcons = {}, {}, {}, {}, {}, {}
 local selected = "HEAD"
 local view = "gear"
@@ -931,13 +931,146 @@ local function buffsChanged()
     end)
 end
 
+local TALENT_ICON, TALENT_STEP_X, TALENT_STEP_Y = 32, 46, 48
+local TALENT_COLUMN = 244
+local talentBuild, talentSpec = 1
+local talentTrees, buildButtons = {}, {}
+
+local function talentEnter(self)
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:SetSpellByID(self.spell)
+    GameTooltip:AddLine(" ")
+    GameTooltip:AddLine(L["%d of %d points in this build"]:format(self.points, self.max), 1, 0.82, 0)
+    GameTooltip:Show()
+end
+
+local function talentButton(tree, i)
+    local b = tree.buttons[i]
+    if b then return b end
+    b = CreateFrame("Button", nil, tree)
+    b:SetSize(TALENT_ICON, TALENT_ICON)
+    b.edge = b:CreateTexture(nil, "BACKGROUND")
+    b.edge:SetPoint("TOPLEFT", -2, 2)
+    b.edge:SetPoint("BOTTOMRIGHT", 2, -2)
+    b.icon = b:CreateTexture(nil, "ARTWORK")
+    b.icon:SetAllPoints()
+    b.rank = text(b, "GameFontHighlightSmall")
+    b.rank:SetPoint("TOP", b, "BOTTOM", 0, -1)
+    b:SetScript("OnEnter", talentEnter)
+    b:SetScript("OnLeave", hideTooltip)
+    tree.buttons[i] = b
+    return b
+end
+
+local function talentTree(i)
+    local tree = talentTrees[i]
+    if tree then return tree end
+    tree = CreateFrame("Frame", nil, talentInset)
+    tree:SetSize(TALENT_COLUMN, 7 * TALENT_STEP_Y + 30)
+    tree:SetPoint("TOPLEFT", talentInset, "TOPLEFT", 9 + (i - 1) * TALENT_COLUMN, -44)
+    tree.bg = tree:CreateTexture(nil, "BACKGROUND")
+    tree.bg:SetPoint("TOPLEFT", 3, 0)
+    tree.bg:SetPoint("BOTTOMRIGHT", -3, 0)
+    tree.bg:SetColorTexture(1, 1, 1, 0.045)
+    tree.title = text(tree, "GameFontNormalLarge")
+    tree.title:SetPoint("TOPLEFT", 12, -7)
+    tree.spent = text(tree, "GameFontHighlightLarge")
+    tree.spent:SetPoint("TOPRIGHT", -12, -7)
+    tree.buttons = {}
+    talentTrees[i] = tree
+    return tree
+end
+
+local function refreshTalents()
+    local spec = HB.SPEC
+    local builds = HB.TALENT_BUILDS and HB.TALENT_BUILDS[spec.title]
+    local trees = HB.TALENT_TREES and HB.TALENT_TREES[spec.class]
+    if talentSpec ~= spec.title then
+        talentSpec = spec.title
+        talentBuild = 1
+    end
+    for _, b in ipairs(buildButtons) do b:Hide() end
+    for _, tree in ipairs(talentTrees) do tree:Hide() end
+    if not builds or not trees or not builds[talentBuild] then
+        talentInset.empty:Show()
+        talentInset.source:SetText("")
+        talentInset.link:Hide()
+        talentInset.linkLabel:Hide()
+        return
+    end
+    talentInset.empty:Hide()
+    talentInset.source:SetText(L["From Wowhead, updated %s"]:format(builds.updated))
+    local calc = builds[talentBuild].calc
+    talentInset.link.url = calc and ("https://www.wowhead.com/forever/talent-calc/" .. calc) or nil
+    talentInset.link:SetText(talentInset.link.url or "")
+    talentInset.link:SetCursorPosition(0)
+    talentInset.link:SetShown(calc ~= nil)
+    talentInset.linkLabel:SetShown(calc ~= nil)
+    local prev
+    for i, build in ipairs(builds) do
+        local b = buildButtons[i]
+        if not b then
+            b = panelButton(talentInset, "", function(self)
+                talentBuild = self.index
+                refreshTalents()
+            end, 54)
+            b.index = i
+            buildButtons[i] = b
+        end
+        b:SetText(L[build.label])
+        local fs = b:GetFontString()
+        b:SetWidth(math.max(54, (fs and fs:GetStringWidth() or 50) + 24))
+        b:ClearAllPoints()
+        if prev then b:SetPoint("LEFT", prev, "RIGHT", 4, 0) else b:SetPoint("TOPLEFT", talentInset, "TOPLEFT", 12, -12) end
+        if i == talentBuild then b:LockHighlight() else b:UnlockHighlight() end
+        b:Show()
+        prev = b
+    end
+    local build = builds[talentBuild]
+    for ti, data in ipairs(trees) do
+        local tree = talentTree(ti)
+        local points = build.points[ti] or ""
+        local spent = 0
+        for _, b in ipairs(tree.buttons) do b:Hide() end
+        for i, t in ipairs(data.talents) do
+            local n = tonumber(points:sub(i, i)) or 0
+            spent = spent + n
+            local b = talentButton(tree, i)
+            b.spell, b.points, b.max = t[4], n, t[3]
+            b.icon:SetTexture(C_Spell and C_Spell.GetSpellTexture and C_Spell.GetSpellTexture(t[4]) or 134400)
+            b.icon:SetDesaturated(n == 0)
+            b.icon:SetAlpha(n == 0 and 0.35 or 1)
+            b.edge:SetShown(n > 0)
+            if n >= t[3] then
+                b.edge:SetColorTexture(1, 0.82, 0, 1)
+                b.rank:SetTextColor(1, 0.82, 0)
+            else
+                b.edge:SetColorTexture(0.25, 1, 0.25, 1)
+                b.rank:SetTextColor(0.25, 1, 0.25)
+            end
+            b.rank:SetText(n > 0 and (n .. "/" .. t[3]) or "")
+            b:ClearAllPoints()
+            b:SetPoint("TOPLEFT", tree, "TOPLEFT", 33 + t[2] * TALENT_STEP_X, -34 - t[1] * TALENT_STEP_Y)
+            b:Show()
+        end
+        tree.title:SetText(L[data.name])
+        tree.spent:SetText(spent)
+        tree.bg:SetAlpha(spent > 0 and 1 or 0.4)
+        tree:Show()
+    end
+end
+
+Window.talentTrees = talentTrees
+Window.buildButtons = buildButtons
+
 local function setView(v)
     view = v
     left:SetShown(v == "gear")
     right:SetShown(v == "gear")
     planInset:SetShown(v == "plan")
     goodsInset:SetShown(v == "consumables")
-    for key, tab in pairs({ gear = frame.gearTab, plan = frame.planTab, consumables = frame.goodsTab }) do
+    talentInset:SetShown(v == "talents")
+    for key, tab in pairs({ gear = frame.gearTab, plan = frame.planTab, consumables = frame.goodsTab, talents = frame.talentTab }) do
         if key == v then tab:LockHighlight() else tab:UnlockHighlight() end
     end
     watchBuffs()
@@ -1015,7 +1148,12 @@ local function build()
     frame.goodsTab:SetPoint("LEFT", frame.planTab, "RIGHT", 4, 0)
 
     frame.filter = menuButton(frame, L["Filter"], filterMenu, 54)
-    frame.filter:SetPoint("LEFT", frame.goodsTab, "RIGHT", 8, 0)
+    frame.talentTab = panelButton(frame, L["Talents"], function()
+        setView("talents")
+        Window:Refresh()
+    end, 54)
+    frame.talentTab:SetPoint("LEFT", frame.goodsTab, "RIGHT", 4, 0)
+    frame.filter:SetPoint("LEFT", frame.talentTab, "RIGHT", 8, 0)
     if #HB.ClassSpecs > 1 then
         frame.spec = menuButton(frame, L["Spec"], specMenu, 54)
         frame.spec:SetPoint("LEFT", frame.filter, "RIGHT", 4, 0)
@@ -1043,6 +1181,33 @@ local function build()
     goodsInset:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -TOP)
     goodsInset:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -6, 4)
     goods = scrollArea(goodsInset, PLAN_W)
+
+    talentInset = CreateFrame("Frame", nil, frame, "InsetFrameTemplate")
+    talentInset:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -TOP)
+    talentInset:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -6, 4)
+    talentInset.source = text(talentInset, "GameFontDisableSmall")
+    talentInset.source:SetPoint("BOTTOMRIGHT", -12, 10)
+    talentInset.linkLabel = text(talentInset, "GameFontDisableSmall")
+    talentInset.linkLabel:SetPoint("BOTTOMLEFT", 14, 30)
+    talentInset.linkLabel:SetText(L["Build link for the Wowhead calculator, click it and press Ctrl+C"])
+    local link = CreateFrame("EditBox", nil, talentInset, "InputBoxTemplate")
+    link:SetSize(360, 20)
+    link:SetPoint("BOTTOMLEFT", 18, 8)
+    link:SetAutoFocus(false)
+    link:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
+    link:SetScript("OnMouseUp", function(self) self:HighlightText() end)
+    link:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    link:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
+    link:SetScript("OnTextChanged", function(self, user)
+        if user and self.url then
+            self:SetText(self.url)
+            self:HighlightText()
+        end
+    end)
+    talentInset.link = link
+    talentInset.empty = text(talentInset, "GameFontNormalLarge")
+    talentInset.empty:SetPoint("TOP", talentInset, "TOP", 0, -60)
+    talentInset.empty:SetText(L["No talent builds for this list yet."])
 
     Window:SpecChanged()
 
@@ -1087,6 +1252,8 @@ function Window:Refresh()
         refreshGear()
     elseif view == "plan" then
         refreshPlan()
+    elseif view == "talents" then
+        refreshTalents()
     else
         refreshGoods()
     end

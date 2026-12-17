@@ -53,11 +53,12 @@ Die Liste richtet sich automatisch nach deiner Klasse. Gibt es für deine Klasse
 - **Verzauberungen** je Slot, getrennt nach selbst machbar und von anderen Spielern. Das Addon erkennt, welche Verzauberung auf deiner Ausrüstung ist, und markiert fehlende oder andere im Fenster, im Charakterfenster und im Tooltip.
 - **Glaseffekt**: fahr im Charakterfenster oder im Addonfenster über ein angelegtes Item. Mit einer empfohlenen Verzauberung schimmern Symbol und Tooltip wie eine Holokarte und bewegen sich mit der Maus, ohne sie sehen sie aus wie Milchglas. Tooltip und Symbol haben je einen eigenen Schalter im Filtermenü (`/bis foil tooltip`, `/bis foil icon`), `/bis foil` schaltet beide.
 - **Verbrauchsgüter**: Fläschchen, Elixiere, Essen, Tränke und Waffenbuffs für deinen Spec, mit einem besten Set, das zusammen zählt, einem Hinweis bei allem, was sich überschneidet, was du in den Taschen hast und was gerade aktiv ist.
+- **Talente** (`/bis talents`): die empfohlenen Builds für deinen Spec von Wowhead, als Talentbäume dargestellt. Wechsle zwischen den Builds für Schlachtzug, Dungeon und PvP und kopiere den Link für den Wowhead-Rechner.
 - **Filter** für PvP-, Ruf-, Handwerks-, Münz- und Quest-Items und zum Ausblenden schlechterer Items.
 
 ## Befehle
 
-`/bis` öffnet das Fenster. `/bis plan`, `/bis consumables`, `/bis pvp`, `/bis rep`, `/bis craft`, `/bis coins`, `/bis quests`, `/bis worse`, `/bis glow`, `/bis doll`, `/bis foil`, `/bis foil tooltip`, `/bis foil icon`, `/bis minimap`, `/bis help`.
+`/bis` öffnet das Fenster. `/bis plan`, `/bis consumables`, `/bis talents`, `/bis pvp`, `/bis rep`, `/bis craft`, `/bis coins`, `/bis quests`, `/bis worse`, `/bis glow`, `/bis doll`, `/bis foil`, `/bis foil tooltip`, `/bis foil icon`, `/bis minimap`, `/bis help`.
 
 ## Quellen und Dank
 

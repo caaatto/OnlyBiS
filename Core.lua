@@ -1416,6 +1416,8 @@ SlashCmdList[SLASH_KEY] = function(msg)
         HB.Window:Show("plan")
     elseif msg == "consumables" or msg == "cons" then
         HB.Window:Show("consumables")
+    elseif msg == "talents" then
+        HB.Window:Show("talents")
     elseif msg == "pvp" then
         setFlag("pvp", "PvP items: %s")
     elseif msg == "rep" then
