@@ -33,6 +33,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Survival Hunter", color =
         { id = 18317, slot = "NECK", rank = 4, kind = "drop", dungeon = "Dire Maul: East", boss = "Hydrospawn", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: East" } },
         { id = 278271, slot = "NECK", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Ancient of Decay" },
         { id = 278546, slot = "NECK", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
+        { id = 18205, slot = "NECK", rank = 4, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia" },
         { id = 280897, slot = "SHOULDER", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Kathris the Haunted", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
         { id = 271956, slot = "SHOULDER", rank = 2, faction = "Alliance", kind = "vendor", pvp = true, rep = { faction = 2799, name = "Theramore Expeditionary Force", standing = 8 }, npc = "Bryanna Embreeze", copper = 191778, spot = { map = 1413, x = 63.4, y = 58.8, label = "Bryanna Embreeze" } },
         { id = 272106, slot = "SHOULDER", rank = 2, faction = "Horde", kind = "vendor", pvp = true, rep = { faction = 2798, name = "Darkspear Raiders", standing = 8 }, npc = "Creeg Bothunk", copper = 199595, spot = { map = 1413, x = 65.1, y = 34.6, label = "Creeg Bothunk" } },

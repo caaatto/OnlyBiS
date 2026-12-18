@@ -110,7 +110,7 @@ HB.TALENT_BUILDS = {
         { label = "PvP", points = { "0505301303121351", "252200013001200000", "0000000000000000" }, calc = "shaman/vgakgd0505301303121351-2522000130012_t0/0BE1BAD0ddgdddhKmhpQnrrnrrrsh1chJcPn" },
     },
     ["Enhancement Shaman"] = {
-        updated = "2026-12-12",
+        updated = "2026-12-16",
         { label = "Raid", points = { "0533031020000000", "053030310051212151", "0100000000000000" }, calc = "shaman/vgakgd053303102-053030310051212151-01_t0/1BEcchGcnMPsRqTv2b0BCFgdddJ" },
         { label = "Dungeon", points = { "0533031020000000", "053030310031202251", "0300000000000000" }, calc = "shaman/vgakgd053303102-053030310031202251-03_t0/1BEcchGcnPmmRSmT0BCFgdddJ1v2bbb" },
         { label = "PvP", points = { "0535031000100000", "250230013021212200", "0500020000000000" }, calc = "shaman/vgakgd05350310001-2502300130212122-050002_t0/1ABDEhjjPn0BFDCgm2BF1jmSRqm" },
@@ -152,8 +152,9 @@ HB.TALENT_BUILDS = {
         { label = "PvP", points = { "50320215022101251", "50020000000000000", "05230000200000000" }, calc = "paladin/vgakgd50320215022101251-5002-052300002_t0/0ADCHMgnkqRkfSt1A2BDCJ1D0f" },
     },
     ["Holy Priest"] = {
-        updated = "2026-12-05",
-        { label = "Raid", points = { "005005031030000000", "23505003030121531", "00000000000000000" }, calc = "priest/vgakgd00500503103-23505003030121531_t0/1BCEHnKqRPSt0CFMjH1aa" },
+        updated = "2026-12-17",
+        { label = "Raid", points = { "005005021330010000", "33205003030111531", "00000000000000000" } },
+        { label = "Raid 2", points = { "005005030330010000", "33500103130111531", "00000000000000000" } },
         { label = "Dungeon", points = { "005005031330001000", "03505003030121430", "00000000000000000" }, calc = "priest/vgakgd005005031330001-0350500303012143_t0/0CFMKjhh1BCEHnKPrrrS0hr1rq" },
         { label = "PvP", points = { "005305201333011331", "30205113020000000", "00000000000000000" }, calc = "priest/vgakgd005305201333011331-3020511302_t0/0CFKjMqNrsssTGv1AccEfgHkk0D" },
     },

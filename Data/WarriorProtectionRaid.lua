@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Protection Warrior", color = "c69b6d", icon = "Interface\\Icons\\Ability_Warrior_DefensiveStance", phase = 1, tree = 3, labels = { OFFHAND = "Shield", RELIC = "Ranged" }, stage = "raid", preliminary = "unknown",
+HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Protection Warrior", color = "c69b6d", icon = "Interface\\Icons\\Ability_Warrior_DefensiveStance", phase = 1, tree = 3, labels = { OFFHAND = "Shield", RELIC = "Ranged" }, stage = "raid",
     items = {
         { id = 280910, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
         { id = 278488, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King", note = "The choice for more threat." },
@@ -128,7 +128,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Protection Warrior", col
         { id = 278271, slot = "NECK", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Ancient of Decay" },
         { id = 13091, slot = "NECK", rank = 4, kind = "drop", boss = "World drop" },
         { id = 278933, slot = "NECK", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Well of Sorrow" },
-        { id = 280212, slot = "FINGER", rank = 1, kind = "drop", boss = "Raid", note = "New raid item. Its source is not known yet." },
+        { id = 280212, slot = "FINGER", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 278426, slot = "FINGER", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker" },
         { id = 275984, slot = "FINGER", rank = 1, kind = "vendor", rep = { faction = 2819, name = "The Watchers", standing = 8 }, npc = "Nelanna Keeneye", zone = "Winterspring", note = "Reputation with The Watchers comes from the Barrow Deeps raid. The price is not known yet. Only one Watchers ring can be worn.", spot = { map = 1452, x = 52.8, y = 40.4, label = "Nelanna Keeneye" } },
         { id = 278921, slot = "FINGER", rank = 1, kind = "drop", dungeon = "Barrow Deeps", boss = "Amethrax" },
