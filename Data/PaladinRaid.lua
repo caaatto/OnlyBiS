@@ -169,6 +169,7 @@ HB.SPECS[#HB.SPECS + 1] = { title = "Holy Paladin", color = "f58cba", icon = "In
         { slot = "MAINHAND", enchant = 8212, weapon = 1378, spell = 1248636, name = "Enchant 2H Weapon - Mighty Healing Power", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 248819, 4 }, { 16203, 6 }, { 249726, 4 }, { 249274, 4 }, { 20725, 4 }, { 248820, 4 } } },
         { slot = "MAINHAND", enchant = 8217, weapon = 189939, spell = 1248805, name = "Enchant Weapon - Revelation", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 11083, 8 }, { 11084, 6 }, { 11082, 2 }, { 249409, 4 }, { 249410, 4 } } },
         { slot = "OFFHAND", enchant = 7661, held = true, spell = 1219579, name = "Enchant Off-Hand - Wisdom", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 6 }, { 16204, 18 }, { 7082, 1 }, { 7080, 1 } } },
+        { slot = "OFFHAND", enchant = 7664, shield = true, spell = 1220623, name = "Enchant Shield - Critical Strike", kind = "craft", profession = { "Enchanting", 0 }, note = "For a shield. Adds 1% critical strike chance. Off-hand enchants only go on held items, not on shields." },
     },
     consumableSet = { 13511, 250333, 250341, 250337, 249870, 20747 },
     consumables = {

@@ -154,6 +154,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "SHAMAN", title = "Elemental Shaman", color 
         { slot = "MAINHAND", enchant = 7662, weapon = 1378, spell = 1219580, name = "Enchant 2H Weapon - Spellblasting", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 20725, 3 }, { 16204, 24 }, { 12938, 1 }, { 8831, 6 } } },
         { slot = "MAINHAND", enchant = 8217, weapon = 189939, spell = 1248805, name = "Enchant Weapon - Revelation", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 11083, 8 }, { 11084, 6 }, { 11082, 2 }, { 249409, 4 }, { 249410, 4 } } },
         { slot = "OFFHAND", enchant = 7661, held = true, spell = 1219579, name = "Enchant Off-Hand - Wisdom", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 6 }, { 16204, 18 }, { 7082, 1 }, { 7080, 1 } } },
+        { slot = "OFFHAND", enchant = 7664, shield = true, spell = 1220623, name = "Enchant Shield - Critical Strike", kind = "craft", profession = { "Enchanting", 0 }, note = "For a shield. Adds 1% critical strike chance. Off-hand enchants only go on held items, not on shields." },
     },
     consumableSet = { 13512, 13454, 250343, 250337, 250341, 8423, 13935, 20750 },
     consumables = {
