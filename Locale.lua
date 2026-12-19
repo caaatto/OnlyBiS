@@ -674,3 +674,5 @@ L["Upgrade of the rare Premier chestpiece. The price is for the rare piece, the 
 L["Upgrade of the rare Premier gauntlets. The price is for the rare piece, the seal costs another 2250 Honor and needs PvP rank 10."] = "Aufwertung der seltenen Premier-Handschuhe. Der Preis gilt für das seltene Teil, das Siegel kostet weitere 2250 Ehre und braucht PvP-Rang 10."
 L["Situational, only against demons."] = "Situativ, nur gegen Dämonen."
 L["For a shield. Adds 1% critical strike chance. Off-hand enchants only go on held items, not on shields."] = "Für einen Schild. Gibt 1% kritische Trefferchance. Schildhand-Verzauberungen gehen nur auf Gegenstände, die in der Schildhand gehalten werden, nicht auf Schilde."
+L["Only against humanoids. New raid item, its source is not known yet."] = "Nur gegen Humanoide. Neues Raidteil, die Quelle ist noch nicht bekannt."
+L["Only for a dagger build. Needs PvP rank 14."] = "Nur für einen Dolch-Build. Braucht PvP-Rang 14."
