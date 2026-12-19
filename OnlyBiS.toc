@@ -3,7 +3,7 @@
 ## Notes: Phase 1 best in slot lists for WoW Forever with sources, waypoints, quest chains and Dungeon Journal highlights.
 ## Notes-deDE: Best-in-Slot-Listen für Phase 1 auf WoW Forever, mit Quellen, Wegpunkten, Questreihen und Hinweisen im Dungeonjournal.
 ## Author: Catto
-## Version: 14.11.4
+## Version: 14.12.0
 ## IconTexture: Interface\Icons\INV_10_Specialization_ProfessionBook_Tailoring_Color2
 ## SavedVariablesPerCharacter: OnlyBiSCharDB
 ## OptionalDeps: ForeverDungeonJournal, TomTom
@@ -11,60 +11,87 @@
 Locale.lua
 Data\Druid.lua
 Data\DruidRaid.lua
+Data\DruidPvP.lua
 Data\DruidBear.lua
 Data\DruidBearRaid.lua
 Data\DruidRestoration.lua
 Data\DruidRestorationRaid.lua
+Data\DruidRestorationPvP.lua
 Data\DruidBalance.lua
 Data\DruidBalanceRaid.lua
+Data\DruidBalancePvP.lua
 Data\Hunter.lua
 Data\HunterRaid.lua
+Data\HunterPvP.lua
 Data\HunterMarksmanship.lua
 Data\HunterMarksmanshipRaid.lua
+Data\HunterMarksmanshipPvP.lua
 Data\HunterSurvival.lua
 Data\HunterSurvivalRaid.lua
+Data\HunterSurvivalPvP.lua
 Data\Mage.lua
 Data\MageRaid.lua
+Data\MagePvP.lua
 Data\MageArcane.lua
 Data\MageArcaneRaid.lua
+Data\MageArcanePvP.lua
 Data\MageFire.lua
 Data\MageFireRaid.lua
+Data\MageFirePvP.lua
 Data\Paladin.lua
 Data\PaladinRaid.lua
+Data\PaladinPvP.lua
 Data\PaladinRetribution.lua
 Data\PaladinRetributionRaid.lua
+Data\PaladinRetributionPvP.lua
 Data\PaladinProtection.lua
 Data\PaladinProtectionRaid.lua
+Data\PaladinProtectionPvP.lua
 Data\Priest.lua
 Data\PriestRaid.lua
+Data\PriestPvP.lua
 Data\PriestHoly.lua
 Data\PriestHolyRaid.lua
+Data\PriestHolyPvP.lua
 Data\PriestDiscipline.lua
 Data\PriestDisciplineRaid.lua
+Data\PriestDisciplinePvP.lua
 Data\Rogue.lua
 Data\RogueRaid.lua
+Data\RoguePvP.lua
 Data\RogueCombat.lua
 Data\RogueCombatRaid.lua
+Data\RogueCombatPvP.lua
 Data\RogueSubtlety.lua
 Data\RogueSubtletyRaid.lua
+Data\RogueSubtletyPvP.lua
 Data\Shaman.lua
 Data\ShamanRaid.lua
+Data\ShamanPvP.lua
 Data\ShamanElemental.lua
 Data\ShamanElementalRaid.lua
+Data\ShamanElementalPvP.lua
 Data\ShamanRestoration.lua
 Data\ShamanRestorationRaid.lua
+Data\ShamanRestorationPvP.lua
 Data\Warlock.lua
 Data\WarlockRaid.lua
+Data\WarlockPvP.lua
 Data\WarlockDemonology.lua
 Data\WarlockDemonologyRaid.lua
+Data\WarlockDemonologyPvP.lua
 Data\WarlockDestruction.lua
 Data\WarlockDestructionRaid.lua
+Data\WarlockDestructionPvP.lua
 Data\Warrior.lua
 Data\WarriorRaid.lua
+Data\WarriorPvP.lua
 Data\WarriorArms.lua
 Data\WarriorArmsRaid.lua
+Data\WarriorArmsPvP.lua
 Data\WarriorProtection.lua
 Data\WarriorProtectionRaid.lua
+Data\WarriorProtectionPvP.lua
 Data\Talents.lua
 Core.lua
 Tooltip.lua

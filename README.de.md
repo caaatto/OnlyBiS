@@ -62,7 +62,7 @@ Die Liste richtet sich automatisch nach deiner Klasse. Gibt es für deine Klasse
 
 ## Quellen und Dank
 
-Jede Spezialisierung hat eine Pre-Raid-Liste. Die meisten haben zusätzlich eine Raidliste für Phase 1, die du im Fenster auswählst: die Pre-Raid-Liste mit den besten Teilen aus den Barrow Deeps, vom Hyjalgipfel und aus Onyxias Hort darüber. Raidteile folgen den Raid-Guides von Wowhead, wo es sie gibt, sonst den Simulationen von MythicSim.
+Jede Spezialisierung hat eine Pre-Raid-Liste. Die meisten haben zusätzlich eine Raidliste für Phase 1, die du im Fenster auswählst: die Pre-Raid-Liste mit den besten Teilen aus den Barrow Deeps, vom Hyjalgipfel und aus Onyxias Hort darüber. Raidteile folgen den Raid-Guides von Wowhead, wo es sie gibt, sonst den Simulationen von MythicSim. Fast jede Spezialisierung hat außerdem eine PvP-Liste: das fertige Set auf Rang 14 mit den PvP-Verzauberungen, aus PvP-Guides und nicht aus einer Simulation.
 
 Die Itemlisten und Ränge folgen den BiS-Guides von Wowhead für WoW Forever, Phase 1, dazu kommen weitere Alternativen aus den Pre-Raid-Listen von Method und anderen Guides für WoW Forever. Quellen, Wegpunkte und Questreihen beruhen auf Daten aus [GearQuest Forever](https://www.curseforge.com/projects/1698950) von Henrik8210 und DungeonJournal von Exehn. Danke an beide. Wenn dir eine falsche Quelle oder ein fehlendes Item auffällt, mach bitte ein Issue auf.
 

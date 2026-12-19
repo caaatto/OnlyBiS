@@ -1126,10 +1126,11 @@ local function build()
     frame.stage = menuButton(frame, L[HB.STAGE_NAMES[HB.STAGE]], stageMenu, 110)
     frame.stage:SetWidth(110)
     frame.stage:SetScript("OnEnter", function(self)
-        local note = HB.PRELIMINARY_NOTES[HB.PRELIMINARY]
+        local pvp = HB.STAGE == "pvp"
+        local note = pvp and HB.PVP_NOTE or HB.PRELIMINARY_NOTES[HB.PRELIMINARY]
         if not note then return end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        GameTooltip:SetText(L["Preliminary"], 1, 0.82, 0)
+        GameTooltip:SetText(L[pvp and "PvP" or "Preliminary"], 1, 0.82, 0)
         GameTooltip:AddLine(L[note], 1, 1, 1, true)
         GameTooltip:Show()
     end)

@@ -19,8 +19,9 @@ local specs = {}
 local stageLists = {}
 HB.ClassSpecs = specs
 HB.StageLists = stageLists
-HB.STAGES = { "preraid", "raid" }
-HB.STAGE_NAMES = { preraid = "Pre-Raid", raid = "Raid" }
+HB.STAGES = { "preraid", "raid", "pvp" }
+HB.STAGE_NAMES = { preraid = "Pre-Raid", raid = "Raid", pvp = "PvP" }
+HB.PVP_NOTE = "Taken from PvP guides, not from a simulation. This is the finished set at rank 14."
 HB.PRELIMINARY_NOTES = {
     source = "The guide behind this raid list calls it experimental.",
     planner = "This raid list comes from a gear planner set, not from a ranked table.",
@@ -259,7 +260,7 @@ end
 
 function HB:Filtered(e)
     local db = self.db or defaults
-    if e.pvp and not db.pvp then return true end
+    if e.pvp and not db.pvp and self.STAGE ~= "pvp" then return true end
     if e.rep and not db.rep then return true end
     if e.kind == "craft" and not db.craft then return true end
     if e.currency and not db.coins then return true end

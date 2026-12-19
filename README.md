@@ -62,7 +62,7 @@ The list follows your class automatically. If your class has more than one list,
 
 ## Sources and credits
 
-Every spec has a Pre-Raid list. Most specs also have a Phase 1 raid list that you pick in the window: the Pre-Raid list with the best items from Barrow Deeps, Hyjal Summit and Onyxia's Lair on top. Raid items follow the Wowhead raid guides where they exist and the MythicSim simulations otherwise.
+Every spec has a Pre-Raid list. Most specs also have a Phase 1 raid list that you pick in the window: the Pre-Raid list with the best items from Barrow Deeps, Hyjal Summit and Onyxia's Lair on top. Raid items follow the Wowhead raid guides where they exist and the MythicSim simulations otherwise. Almost every spec also has a PvP list: the finished rank 14 set with its PvP enchants, taken from PvP guides and not from a simulation.
 
 The item lists and ranks follow the Wowhead WoW Forever BiS guides for Phase 1, with extra alternatives from the pre-raid lists on Method and other WoW Forever guides. Sources, waypoints and quest chains build on data from [GearQuest Forever](https://www.curseforge.com/projects/1698950) by Henrik8210 and DungeonJournal by Exehn. Thanks to both. If you see a wrong source or a missing item, please open an issue.
 
