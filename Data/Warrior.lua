@@ -170,5 +170,6 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Fury Warrior", color = "
         { cat = "WEAPON", rank = 1, item = 12404, stats = { { "damage", 8 } }, note = "For sharp weapons.", minutes = 30, temp = 1643, profession = "Blacksmithing", reagents = { { 12365, 1 } } },
         { cat = "BOMB", rank = 1, item = 18641, stats = { { "fire", "340-460" } }, note = "Only for engineers.", profession = "Engineering", reagents = { { 15992, 2 }, { 14047, 3 } } },
         { cat = "BOMB", rank = 1, item = 10646, stats = { { "fire", "450-750" } }, note = "Only for engineers. Also deals 375 to 625 damage to you.", profession = "Engineering", reagents = { { 4338, 1 }, { 10505, 3 }, { 10560, 1 } } },
+        { cat = "FLASK", rank = 1, item = 274274, stats = { { "sta", 30 }, { "crit", 2 } }, note = "The second bonus only counts in Mount Hyjal, Hyjal Summit and the Barrow Deeps. The source of the recipe is not known yet.", minutes = 120, buff = 1293741, profession = "Alchemy", reagents = { { 248822, 1 }, { 248821, 18 }, { 13465, 6 }, { 18256, 1 } } },
     },
 }

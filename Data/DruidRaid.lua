@@ -114,6 +114,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Feral Druid (Cat)", color 
         { id = 278475, slot = "NECK", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Nythus the Dreambound" },
         { id = 279498, slot = "NECK", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Ravus and Darlissa" },
         { id = 278298, slot = "NECK", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
+        { id = 18205, slot = "NECK", rank = 4, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia" },
         { id = 278426, slot = "FINGER", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker" },
         { id = 19325, slot = "FINGER", rank = 1, kind = "vendor", pvp = true, rep = { faction = 729, name = "Frostwolf Clan", standing = 8 }, repAlliance = { faction = 730, name = "Stormpike Guard", standing = 8 }, npc = "Jekyll Flandring", npcAlliance = "Thanthaldis Snowgleam", zone = "Alterac Valley", copper = 717778, copperAlliance = 715789, spot = { map = 1416, x = 62.8, y = 59.3, label = "Jekyll Flandring" }, spotAlliance = { map = 1416, x = 39.5, y = 81.6, label = "Thanthaldis Snowgleam" } },
         { id = 278433, slot = "FINGER", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Gharalis the Abyssal" },

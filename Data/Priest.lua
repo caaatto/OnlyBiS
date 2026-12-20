@@ -174,5 +174,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "PRIEST", title = "Shadow Priest", color = "
         { cat = "WEAPON", rank = 1, item = 20750, stats = { { "sp", 24 } }, minutes = 30, temp = 2627, profession = "Enchanting", reagents = { { 16204, 3 }, { 4625, 2 }, { 8925, 1 } } },
         { cat = "POTION", rank = 2, item = 250954, note = "Only raises spell damage against elementals.", minutes = 5, buff = 1252558, profession = "Alchemy", reagents = { { 4625, 2 }, { 3819, 2 }, { 8925, 1 } } },
         { cat = "POTION", rank = 2, item = 250953, note = "Fire damage in a cone, for large packs.", seconds = 8, buff = 1252554, profession = "Alchemy", reagents = { { 13465, 2 }, { 4625, 2 }, { 8925, 1 } } },
+        { cat = "BOMB", rank = 1, item = 18641, stats = { { "fire", "340-460" } }, note = "Only for engineers.", profession = "Engineering", reagents = { { 15992, 2 }, { 14047, 3 } } },
+        { cat = "BOMB", rank = 1, item = 260814, stats = { { "fire", "340-460" } }, note = "Works without Engineering.", profession = "Engineering", reagents = { { 15992, 2 }, { 14047, 3 }, { 260813, 1 } } },
     },
 }
