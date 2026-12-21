@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Feral Druid (Cat)", color = "ff7c0a", icon = "Interface\\Icons\\Ability_Druid_CatForm", phase = 1, tree = 2, skip = { OFFHAND = true }, labels = { MAINHAND = "Two-Hand", RELIC = "Idol" }, combos = { { items = { 15063, 15062 } } }, stage = "raid",
+HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Feral Druid (Cat)", color = "ff7c0a", icon = "Interface\\Icons\\Ability_Druid_CatForm", phase = 1, tree = 2, skip = { OFFHAND = true }, labels = { MAINHAND = "Two-Hand", RELIC = "Idol" }, combos = { { items = { 15063, 15062 } } }, stage = "raid", preliminary = "planner",
     items = {
         { id = 278488, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 280992, slot = "HEAD", rank = 2, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },

@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Survival Hunter", color = "abd473", icon = "Interface\\Icons\\Ability_Hunter_SwiftStrike", phase = 1, tree = 3, extra = { QUIVER = true }, labels = { RELIC = "Ranged" }, combos = {  }, stage = "raid",
+HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Survival Hunter", color = "abd473", icon = "Interface\\Icons\\Ability_Hunter_SwiftStrike", phase = 1, tree = 3, extra = { QUIVER = true }, labels = { RELIC = "Ranged" }, combos = {  }, stage = "raid", preliminary = "planner",
     items = {
         { id = 278488, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 252605, slot = "HEAD", rank = 2, kind = "craft", dungeon = "Upper Blackrock Spire", boss = "Blackhand Assassin", trash = true, text = "Leatherworking 300, pattern from Blackhand Assassin in Upper Blackrock Spire", chance = "Pattern 9.7%", profession = { "Leatherworking", 300 }, spell = 1254968, recipe = 252939, reagents = { { 8170, 20 }, { 15416, 40 }, { 12810, 12 }, { 15407, 4 }, { 249429, 10 }, { 14341, 2 }, { 248825, 20 } }, spot = { map = 1427, x = 34.8, y = 84, label = "Upper Blackrock Spire" } },
@@ -207,6 +207,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Survival Hunter", color =
         { id = 286613, slot = "OFFHAND", rank = 4, kind = "drop", boss = "King Mosh", zone = "Un'Goro Crater", chance = "39%" },
         { id = 278666, slot = "RELIC", rank = 1, kind = "drop", dungeon = "Barrow Deeps", boss = "Chillhowl" },
         { id = 278219, slot = "RELIC", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong", note = "The best pick for melee weaving." },
+        { id = 278957, slot = "RELIC", rank = 2, kind = "drop", dungeon = "Barrow Deeps", boss = "Sonya Darkhallow", note = "The best pick for melee weaving." },
         { id = 18323, slot = "RELIC", rank = 2, kind = "drop", dungeon = "Dire Maul: East", boss = "Zevrim Thornhoof", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: East" } },
         { id = 12651, slot = "RELIC", rank = 2, kind = "drop", dungeon = "Lower Blackrock Spire", boss = "Shadow Hunter Vosh'gajin", spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
         { id = 280020, slot = "RELIC", rank = 3, kind = "drop", dungeon = "Shaper's Terrace", boss = "Thunderhoof", spot = { map = 1449, x = 48.1, y = 6.1, label = "Shaper's Terrace" } },
@@ -237,7 +238,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Survival Hunter", color =
         { slot = "RELIC", enchant = 8720, weapon = 262156, item = 279272, spell = 1306546, kind = "craft", profession = { "Engineering", 300 }, reagents = { { 251290, 1 }, { 251291, 12 } }, note = "An engineer makes the scope, anyone can attach it. The schematic drops from trash in the raids." },
         { slot = "RELIC", enchant = 664, weapon = 262156, item = 10548, spell = 12620, kind = "craft", profession = { "Engineering", 240 }, reagents = { { 10559, 1 }, { 7910, 1 }, { 6037, 2 } }, note = "An engineer makes the scope, anyone can attach it. The schematic is a world drop." },
     },
-    sets = { { name = "Full Melee", items = { HEAD = { 278488 }, NECK = { 279498 }, SHOULDER = { 280897 }, BACK = { 18204 }, CHEST = { 278935 }, WRIST = { 278499 }, HANDS = { 278205 }, WAIST = { 278308 }, LEGS = { 278436 }, FEET = { 280894 }, FINGER = { 278945, 278433 }, TRINKET = { 22321, 19289 }, MAINHAND = { 17068 }, OFFHAND = { 18202 }, RELIC = { 278666 }, QUIVER = { 19319 } } }, { name = "Melee Weaving", items = { HEAD = { 280898 }, NECK = { 279498 }, SHOULDER = { 280897 }, BACK = { 278962 }, CHEST = { 280896 }, WRIST = { 278499 }, HANDS = { 280893 }, WAIST = { 278308 }, LEGS = { 278436 }, FEET = { 280894 }, FINGER = { 19325, 278433 }, TRINKET = { 22321, 13965 }, MAINHAND = { 278614 }, QUIVER = { 19319 } } } },
+    sets = { { name = "Full Melee", items = { HEAD = { 278488 }, NECK = { 279498 }, SHOULDER = { 280897 }, BACK = { 18204 }, CHEST = { 278935 }, WRIST = { 278499 }, HANDS = { 278205 }, WAIST = { 278308 }, LEGS = { 278436 }, FEET = { 280894 }, FINGER = { 278945, 278433 }, TRINKET = { 22321, 19289 }, MAINHAND = { 17068 }, OFFHAND = { 18202 }, RELIC = { 278666 }, QUIVER = { 19319 } } }, { name = "Melee Weaving", items = { HEAD = { 280898 }, NECK = { 279498 }, SHOULDER = { 280897 }, BACK = { 278962 }, CHEST = { 280896 }, WRIST = { 278499 }, HANDS = { 280893 }, WAIST = { 278308 }, LEGS = { 278436 }, FEET = { 280894 }, FINGER = { 19325, 278433 }, TRINKET = { 22321, 13965 }, MAINHAND = { 278614 }, RELIC = { 278957 }, QUIVER = { 19319 } } } },
     consumableSet = { 274275, 13452, 250341, 250335, 12460, 8412, 250072, 12217, 274387, 274388, 18262 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 274275, stats = { { "sta", 30 }, { "avoided", 2 } }, note = "The second bonus only counts in Mount Hyjal, Hyjal Summit and the Barrow Deeps. The source of the recipe is not known yet.", minutes = 120, buff = 1293742, profession = "Alchemy", reagents = { { 248822, 1 }, { 248823, 12 }, { 13463, 9 }, { 18256, 1 } } },

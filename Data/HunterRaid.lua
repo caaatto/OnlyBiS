@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", color = "abd473", icon = "Interface\\Icons\\Ability_Hunter_BeastTaming", phase = 1, tree = 1, skip = { OFFHAND = true }, extra = { QUIVER = true }, labels = { MAINHAND = "Two-Hand", RELIC = "Ranged" }, combos = {  }, stage = "raid",
+HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", color = "abd473", icon = "Interface\\Icons\\Ability_Hunter_BeastTaming", phase = 1, tree = 1, skip = { OFFHAND = true }, extra = { QUIVER = true }, labels = { MAINHAND = "Two-Hand", RELIC = "Ranged" }, combos = {  }, stage = "raid", preliminary = "planner",
     items = {
         { id = 280898, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
         { id = 252605, slot = "HEAD", rank = 2, kind = "craft", dungeon = "Upper Blackrock Spire", boss = "Blackhand Assassin", trash = true, text = "Leatherworking 300, pattern from Blackhand Assassin in Upper Blackrock Spire", chance = "Pattern 9.7%", profession = { "Leatherworking", 300 }, spell = 1254968, recipe = 252939, reagents = { { 8170, 20 }, { 15416, 40 }, { 12810, 12 }, { 15407, 4 }, { 249429, 10 }, { 14341, 2 }, { 248825, 20 } }, spot = { map = 1427, x = 34.8, y = 84, label = "Upper Blackrock Spire" } },
@@ -54,9 +54,10 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", co
         { id = 278275, slot = "CHEST", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
         { id = 278449, slot = "CHEST", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Kathris the Haunted" },
         { id = 278544, slot = "CHEST", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Elder Minderel" },
-        { id = 278499, slot = "WRIST", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
+        { id = 278977, slot = "WRIST", rank = 1, kind = "drop", dungeon = "Barrow Deeps", boss = "Sonya Darkhallow" },
         { id = 278473, slot = "WRIST", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Nythus the Dreambound" },
         { id = 278435, slot = "WRIST", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Gharalis the Abyssal" },
+        { id = 278499, slot = "WRIST", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
         { id = 18296, slot = "WRIST", rank = 2, kind = "drop", dungeon = "Dire Maul: East", boss = "Trash", trash = true, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: East" } },
         { id = 13211, slot = "WRIST", rank = 2, kind = "drop", dungeon = "Lower Blackrock Spire", boss = "Halycon", spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
         { id = 226885, slot = "WRIST", rank = 2, kind = "quest", set = "Beastmaster set: (3) 8 mana per 5 sec, (4) auto attacks can restore 200 mana, (6) +40 attack power.", npc = "Mokvar", npcAlliance = "Deliana", text = "An Earnest Proposition", upgrade = { 16681 }, bring = { { 22381, 15 } }, bringAlliance = { { 21928, 15 } }, gold = 200000, t05 = 84204, t05Alliance = 84196, spot = { map = 1454, x = 35, y = 38.3, label = "Mokvar" }, spotAlliance = { map = 1455, x = 43.5, y = 52.6, label = "Deliana" }, chain = { { 84156, "An Earnest Proposition" } }, chainAlliance = { { 84148, "An Earnest Proposition" } } },
@@ -122,7 +123,8 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", co
         { id = 13967, slot = "FEET", rank = 4, kind = "drop", dungeon = "Scholomance", boss = "Kirtonos the Herald", bring = { { 13523, 1 } }, note = "Kirtonos has to be summoned: place the Blood of Innocents in the brazier on the Scholomance porch. Eva Sarkhoff in Caer Darrow gives it with the quest Kirtonos the Herald, the third of her Scholomance quests.", spot = { map = 1422, x = 69.7, y = 73.2, label = "Scholomance" }, chain = { { 5382, "Doctor Theolen Krastinov, the Butcher" }, { 5515, "Krastinov's Bag of Horrors" }, { 5384, "Kirtonos the Herald" } } },
         { id = 13284, slot = "FEET", rank = 4, kind = "drop", dungeon = "Lower Blackrock Spire", boss = "Spirestone Battle Lord", spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
         { id = 278274, slot = "FEET", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
-        { id = 18404, slot = "NECK", rank = 1, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Reward for turning in the Head of Onyxia." },
+        { id = 279498, slot = "NECK", rank = 1, kind = "drop", dungeon = "Barrow Deeps", boss = "Ravus and Darlissa" },
+        { id = 18404, slot = "NECK", rank = 2, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Reward for turning in the Head of Onyxia." },
         { id = 278271, slot = "NECK", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Ancient of Decay" },
         { id = 15411, slot = "NECK", rank = 2, kind = "quest", npc = "Tirion Fordring", zone = "Eastern Plaguelands", text = "Quest: In Dreams", note = "Pick the Mark of Fordring.", spot = { map = 1423, x = 7.6, y = 43.6, label = "Tirion Fordring" }, chain = { { 5542, "Demon Dogs" }, { 5543, "Blood Tinged Skies" }, { 5544, "Carrion Grubbage" }, { 5742, "Redemption" }, { 5781, "Of Forgotten Memories" }, { 5845, "Of Lost Honor" }, { 5846, "Of Love and Family" }, { 5848, "Of Love and Family" }, { 5861, "Find Myranda" }, { 5862, "Scarlet Subterfuge" }, { 5944, "In Dreams" } } },
         { id = 19491, slot = "NECK", rank = 2, kind = "quest", npc = "Gelvas Grimegate", text = "Quest: 1200 Tickets - Amulet of the Darkmoon", note = "Costs 1200 Darkmoon Faire Prize Tickets. Only while the Darkmoon Faire is in town.", spot = { map = 1412, x = 37.2, y = 37.8, label = "Gelvas Grimegate" }, spotAlliance = { map = 1429, x = 41.4, y = 69, label = "Gelvas Grimegate" } },
@@ -137,10 +139,10 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", co
         { id = 1443, slot = "NECK", rank = 4, kind = "drop", boss = "World drop", spot = { map = 1452, x = 54.2, y = 20.6, label = "" } },
         { id = 278546, slot = "NECK", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
         { id = 18205, slot = "NECK", rank = 4, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia" },
-        { id = 279498, slot = "NECK", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Ravus and Darlissa" },
+        { id = 280212, slot = "FINGER", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 278433, slot = "FINGER", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Gharalis the Abyssal" },
-        { id = 19325, slot = "FINGER", rank = 1, kind = "vendor", pvp = true, rep = { faction = 729, name = "Frostwolf Clan", standing = 8 }, repAlliance = { faction = 730, name = "Stormpike Guard", standing = 8 }, npc = "Jekyll Flandring", npcAlliance = "Thanthaldis Snowgleam", zone = "Alterac Valley", copper = 717778, copperAlliance = 715789, spot = { map = 1416, x = 62.8, y = 59.3, label = "Jekyll Flandring" }, spotAlliance = { map = 1416, x = 39.5, y = 81.6, label = "Thanthaldis Snowgleam" } },
         { id = 278426, slot = "FINGER", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker" },
+        { id = 19325, slot = "FINGER", rank = 2, kind = "vendor", pvp = true, rep = { faction = 729, name = "Frostwolf Clan", standing = 8 }, repAlliance = { faction = 730, name = "Stormpike Guard", standing = 8 }, npc = "Jekyll Flandring", npcAlliance = "Thanthaldis Snowgleam", zone = "Alterac Valley", copper = 717778, copperAlliance = 715789, spot = { map = 1416, x = 62.8, y = 59.3, label = "Jekyll Flandring" }, spotAlliance = { map = 1416, x = 39.5, y = 81.6, label = "Thanthaldis Snowgleam" } },
         { id = 272408, slot = "FINGER", rank = 2, kind = "vendor", npc = "Pix Xizzix", zone = "Stranglethorn Vale", currency = { 3469, 75 }, spot = { map = 1434, x = 28.4, y = 75.8, label = "Pix Xizzix" } },
         { id = 18500, slot = "FINGER", rank = 2, kind = "drop", dungeon = "Dire Maul: North", boss = "Gordok Tribute Chest", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
         { id = 17713, slot = "FINGER", rank = 2, kind = "drop", dungeon = "Maraudon", boss = "Princess Theradras", spot = { map = 1443, x = 29.1, y = 62.5, label = "Maraudon" } },
@@ -214,7 +216,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", co
         { slot = "RELIC", enchant = 8720, weapon = 262156, item = 279272, spell = 1306546, kind = "craft", profession = { "Engineering", 300 }, reagents = { { 251290, 1 }, { 251291, 12 } }, note = "An engineer makes the scope, anyone can attach it. The schematic drops from trash in the raids." },
         { slot = "RELIC", enchant = 664, weapon = 262156, item = 10548, spell = 12620, kind = "craft", profession = { "Engineering", 240 }, reagents = { { 10559, 1 }, { 7910, 1 }, { 6037, 2 } }, note = "An engineer makes the scope, anyone can attach it. The schematic is a world drop." },
     },
-    sets = { { name = "Phase 1 BiS", items = { HEAD = { 280898 }, NECK = { 18404 }, SHOULDER = { 280897 }, BACK = { 278962 }, CHEST = { 280896 }, WRIST = { 278499 }, HANDS = { 280893 }, WAIST = { 278308 }, LEGS = { 278436 }, FEET = { 280894 }, FINGER = { 278433, 19325 }, TRINKET = { 13965 }, MAINHAND = { 278669 }, RELIC = { 272841 }, QUIVER = { 19319 } } } },
+    sets = { { name = "Phase 1 BiS", items = { HEAD = { 280898 }, NECK = { 279498 }, SHOULDER = { 280897 }, BACK = { 278962 }, CHEST = { 280896 }, WRIST = { 278977 }, HANDS = { 280893 }, WAIST = { 278308 }, LEGS = { 278436 }, FEET = { 280894 }, FINGER = { 278433, 280212 }, TRINKET = { 22321, 13965 }, MAINHAND = { 278669 }, RELIC = { 272841 }, QUIVER = { 19319 } } } },
     consumableSet = { 13511, 13452, 250341, 250335, 12460, 8412, 250072, 12217, 20747, 274387, 274388 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 274274, stats = { { "sta", 30 }, { "crit", 2 } }, note = "The second bonus only counts in Mount Hyjal, Hyjal Summit and the Barrow Deeps. The source of the recipe is not known yet.", minutes = 120, buff = 1293741, profession = "Alchemy", reagents = { { 248822, 1 }, { 248821, 18 }, { 13465, 6 }, { 18256, 1 } } },
