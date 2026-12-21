@@ -181,6 +181,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARLOCK", title = "Affliction Warlock", col
         { slot = "MAINHAND", enchant = 8217, weapon = 189939, spell = 1248805, name = "Enchant Weapon - Revelation", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 11083, 8 }, { 11084, 6 }, { 11082, 2 }, { 249409, 2 }, { 249410, 4 } } },
         { slot = "OFFHAND", enchant = 7659, held = true, spell = 1219577, name = "Enchant Off-Hand - Superior Intellect", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 20725, 2 }, { 16204, 18 }, { 7082, 2 } } },
     },
+    sets = { { name = "Pre-raid Technical", items = { HEAD = { 22267 }, NECK = { 18691 }, SHOULDER = { 19050 }, BACK = { 272411 }, CHEST = { 14153 }, WRIST = { 19595 }, HANDS = { 18407 }, WAIST = { 18405 }, LEGS = { 22342 }, FEET = { 10247 }, FINGER = { 12545, 272406 }, TRINKET = { 272438, 18467 }, MAINHAND = { 20220 }, RELIC = { 13396 } } }, { name = "Pre-raid Realistic", items = { HEAD = { 22267 }, NECK = { 18691 }, SHOULDER = { 14112 }, BACK = { 272411 }, CHEST = { 14136 }, WRIST = { 18497 }, HANDS = { 18407 }, WAIST = { 272393 }, LEGS = { 22342 }, FEET = { 11822 }, FINGER = { 12545, 272406 }, TRINKET = { 272438, 18467 }, MAINHAND = { 18534 }, RELIC = { 13396 } } } },
     consumableSet = { 13512, 13454, 9264, 250337, 250341, 8423, 13935, 20750, 13603 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 13512, stats = { { "sp", 150 } }, minutes = 120, buff = 17628, profession = "Alchemy", reagents = { { 13463, 20 }, { 13465, 6 }, { 13468, 1 }, { 8925, 1 } } },

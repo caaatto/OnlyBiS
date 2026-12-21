@@ -254,6 +254,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARLOCK", title = "Destruction Warlock", co
         { slot = "MAINHAND", enchant = 8217, weapon = 189939, spell = 1248805, name = "Enchant Weapon - Revelation", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 11083, 8 }, { 11084, 6 }, { 11082, 2 }, { 249409, 2 }, { 249410, 4 } } },
         { slot = "OFFHAND", enchant = 7659, held = true, spell = 1219577, name = "Enchant Off-Hand - Superior Intellect", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 20725, 2 }, { 16204, 18 }, { 7082, 2 } } },
     },
+    sets = { { name = "Raid BiS", items = { HEAD = { 280887 }, NECK = { 278495 }, SHOULDER = { 280882 }, BACK = { 278270 }, CHEST = { 280883 }, WRIST = { 279047 }, HANDS = { 278971 }, WAIST = { 18405 }, LEGS = { 280886 }, FEET = { 280889 }, FINGER = { 275982, 278981 }, TRINKET = { 18467, 272438 }, MAINHAND = { 278229 }, RELIC = { 278226 } } } },
     consumableSet = { 13512, 13454, 9264, 250337, 250341, 8423, 13935, 20750 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 13512, stats = { { "sp", 150 } }, minutes = 120, buff = 17628, profession = "Alchemy", reagents = { { 13463, 20 }, { 13465, 6 }, { 13468, 1 }, { 8925, 1 } } },

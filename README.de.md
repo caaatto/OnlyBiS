@@ -54,6 +54,7 @@ Die Liste richtet sich automatisch nach deiner Klasse. Gibt es für deine Klasse
 - **Glaseffekt**: fahr im Charakterfenster oder im Addonfenster über ein angelegtes Item. Mit einer empfohlenen Verzauberung schimmern Symbol und Tooltip wie eine Holokarte und bewegen sich mit der Maus, ohne sie sehen sie aus wie Milchglas. Tooltip und Symbol haben je einen eigenen Schalter im Filtermenü (`/bis foil tooltip`, `/bis foil icon`), `/bis foil` schaltet beide.
 - **Verbrauchsgüter**: Fläschchen, Elixiere, Essen, Tränke und Waffenbuffs für deinen Spec, mit einem besten Set, das zusammen zählt, einem Hinweis bei allem, was sich überschneidet, was du in den Taschen hast und was gerade aktiv ist.
 - **Talente** (`/bis talents`): die empfohlenen Builds für deinen Spec von Wowhead, als Talentbäume dargestellt. Wechsle zwischen den Builds für Schlachtzug, Dungeon und PvP und kopiere den Link für den Wowhead-Rechner.
+- **Sets**: ein Dropdown über der Slotliste wechselt vom besten Teil je Platz zu einem der fertigen Sets aus dem Wowhead-Guide, zum Beispiel ein Budget-Set oder eine zweite Spielweise. Das gewählte Set ist dein Ziel im Fenster, am Charakterbogen und in Tooltips.
 - **Filter** für PvP-, Ruf-, Handwerks-, Münz- und Quest-Items und zum Ausblenden schlechterer Items.
 
 ## Befehle

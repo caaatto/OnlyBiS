@@ -215,6 +215,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "PRIEST", title = "Shadow Priest", color = "
         { slot = "MAINHAND", enchant = 8216, weapon = 189939, spell = 1248757, name = "Enchant Weapon - Insight", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 10940, 10 }, { 11084, 4 }, { 11082, 4 }, { 249391, 4 }, { 249399, 4 } } },
         { slot = "OFFHAND", enchant = 7661, held = true, spell = 1219579, name = "Enchant Off-Hand - Wisdom", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 6 }, { 16204, 18 }, { 7082, 1 }, { 7080, 1 } } },
     },
+    sets = { { name = "Raid Best-in-Slot", items = { HEAD = { 278615 }, NECK = { 278546 }, SHOULDER = { 278946 }, BACK = { 278270 }, CHEST = { 278236 }, WRIST = { 278210 }, HANDS = { 278971 }, WAIST = { 18405 }, LEGS = { 279495 }, FEET = { 278463 }, FINGER = { 278981, 275982 }, TRINKET = { 272438, 278304 }, MAINHAND = { 278229 }, RELIC = { 278226 } } } },
     consumableSet = { 13512, 13454, 9264, 250337, 250341, 250335, 8423, 13935, 20750 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 13512, stats = { { "sp", 150 } }, minutes = 120, buff = 17628, profession = "Alchemy", reagents = { { 13463, 20 }, { 13465, 6 }, { 13468, 1 }, { 8925, 1 } } },

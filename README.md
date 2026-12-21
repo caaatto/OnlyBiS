@@ -54,6 +54,7 @@ The list follows your class automatically. If your class has more than one list,
 - **Glass effect**: hover a worn item on the character frame or in the window. With a recommended enchant, icon and tooltip shine like a holo card that moves with your mouse, without one they look like frosted glass. Tooltip and icon have their own switch in the filter menu (`/bis foil tooltip`, `/bis foil icon`), `/bis foil` switches both.
 - **Consumables**: flask, elixirs, food, potions and weapon buffs for your spec, with a best set that adds up, a note on every item that overlaps with another one, what you have in your bags and what is active.
 - **Talents** (`/bis talents`): the recommended builds for your spec from Wowhead, shown as talent trees. Switch between the raid, dungeon and PvP builds and copy the link for the Wowhead calculator.
+- **Sets**: a dropdown above the slot list switches from the best item per slot to one of the complete sets from the Wowhead guide, for example a budget set or a second playstyle. The set you pick becomes your goal in the window, on the character sheet and in tooltips.
 - **Filters** for PvP, reputation, crafted, coin and quest items, and to hide worse items.
 
 ## Commands

@@ -270,6 +270,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "PALADIN", title = "Retribution Paladin", co
         { slot = "MAINHAND", enchant = 1900, weapon = 189939, spell = 20034, name = "Enchant Weapon - Crusader", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 4 }, { 12811, 2 } } },
         { slot = "MAINHAND", enchant = 7662, weapon = 1378, spell = 1219580, name = "Enchant 2H Weapon - Spellblasting", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 20725, 3 }, { 16204, 24 }, { 12938, 1 }, { 8831, 6 } } },
     },
+    sets = { { name = "Best in Slot (UW)", items = { HEAD = { 278488 }, NECK = { 279498 }, SHOULDER = { 280929 }, BACK = { 278446 }, CHEST = { 280928 }, WRIST = { 279494 }, HANDS = { 280925 }, WAIST = { 278308 }, LEGS = { 280927 }, FEET = { 280926 }, FINGER = { 280212, 278921 }, TRINKET = { 19289, 22321 }, MAINHAND = { 278217 }, RELIC = { 272435 } } }, { name = "Best in Slot (Shockadin)", items = { HEAD = { 278488 }, NECK = { 278495 }, BACK = { 278539 }, CHEST = { 278935 }, WRIST = { 279494 }, WAIST = { 279497 }, LEGS = { 278932 }, FINGER = { 280212, 278921 }, TRINKET = { 19289, 22321 }, MAINHAND = { 278217 }, RELIC = { 272435 } } } },
     consumableSet = { 13512, 21546, 13454, 13452, 250329, 12451, 12460, 8410, 13933, 12217, 21151, 3824 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 13512, stats = { { "sp", 150 } }, minutes = 120, buff = 17628, profession = "Alchemy", reagents = { { 13463, 20 }, { 13465, 6 }, { 13468, 1 }, { 8925, 1 } } },

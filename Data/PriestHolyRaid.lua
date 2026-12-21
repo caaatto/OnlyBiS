@@ -160,6 +160,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "PRIEST", title = "Holy Priest", color = "ff
         { slot = "OFFHAND", enchant = 7661, held = true, spell = 1219579, name = "Enchant Off-Hand - Wisdom", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 6 }, { 16204, 18 }, { 7082, 1 }, { 7080, 1 } } },
         { slot = "OFFHAND", enchant = 7660, held = true, spell = 1219578, name = "Enchant Off-Hand - Excellent Spirit", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 20725, 2 }, { 16204, 18 }, { 7080, 2 } }, note = "The alternative." },
     },
+    sets = { { name = "Raid BiS", items = { HEAD = { 278318 }, NECK = { 1443 }, SHOULDER = { 280917 }, BACK = { 278317 }, CHEST = { 14154 }, WRIST = { 278505 }, HANDS = { 280913 }, WAIST = { 278272 }, LEGS = { 278448 }, FEET = { 278455 }, FINGER = { 278498, 275983 }, TRINKET = { 19288, 11832 }, MAINHAND = { 278223 }, OFFHAND = { 15805 }, RELIC = { 279246 } } } },
     consumableSet = { 13511, 250333, 250341, 250348, 249870, 18284, 20747 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 13511, stats = { { "maxmana", 2000 } }, minutes = 120, buff = 17627, profession = "Alchemy", reagents = { { 13463, 20 }, { 13467, 6 }, { 13468, 1 }, { 8925, 1 } } },

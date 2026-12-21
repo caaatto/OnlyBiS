@@ -149,6 +149,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Fury Warrior", color = "
         { slot = "MAINHAND", enchant = 1900, weapon = 189939, spell = 20034, name = "Enchant Weapon - Crusader", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 4 }, { 12811, 2 } } },
         { slot = "OFFHAND", enchant = 1900, weapon = 189939, spell = 20034, name = "Enchant Weapon - Crusader", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 4 }, { 12811, 2 } } },
     },
+    sets = { { name = "Pre Raid BiS", items = { HEAD = { 12640 }, NECK = { 15411 }, SHOULDER = { 22241 }, BACK = { 272414 }, CHEST = { 252484 }, WRIST = { 12936 }, HANDS = { 15063 }, WAIST = { 272403 }, LEGS = { 15062 }, FEET = { 226857 }, FINGER = { 272408, 19325 }, TRINKET = { 22321, 13965 }, MAINHAND = { 22384 }, OFFHAND = { 871 }, RELIC = { 12651 } } } },
     consumableSet = { 13510, 12451, 13452, 12460, 250329, 247755, 8410, 20452, 12217, 12643, 12404 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 13510, stats = { { "maxhealth", 1200 } }, minutes = 120, buff = 17626, profession = "Alchemy", reagents = { { 8846, 20 }, { 13423, 6 }, { 13468, 1 }, { 8925, 1 } } },

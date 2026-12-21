@@ -702,3 +702,6 @@ L["For the off hand. 15% chance on hit to cast a Shadow Bolt."] = "Für die Schi
 L["Raises the damage of Dragonbreath Chili."] = "Erhöht den Schaden von Drachenodemchili."
 L["Only raises Fire spells."] = "Erhöht nur Feuerzauber."
 L["Your own spell Create Firestone"] = "Dein eigener Zauber Feuerstein herstellen"
+L["Set"] = "Set"
+L["Best item per slot"] = "Bestes Teil je Platz"
+L["Complete sets from the Wowhead guide. The set you pick decides which items count as your goal."] = "Fertige Sets aus dem Wowhead-Guide. Das gewählte Set bestimmt, welche Teile als dein Ziel gelten."

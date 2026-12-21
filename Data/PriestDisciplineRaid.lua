@@ -149,6 +149,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "PRIEST", title = "Discipline Priest", color
         { slot = "MAINHAND", enchant = 8212, weapon = 1378, spell = 1248636, name = "Enchant 2H Weapon - Mighty Healing Power", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 248819, 4 }, { 16203, 6 }, { 249726, 4 }, { 249274, 4 }, { 20725, 4 }, { 248820, 4 } }, note = "Only on a two-hander." },
         { slot = "OFFHAND", enchant = 7661, held = true, spell = 1219579, name = "Enchant Off-Hand - Wisdom", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 6 }, { 16204, 18 }, { 7082, 1 }, { 7080, 1 } } },
     },
+    sets = { { name = "Best in Slot", items = { HEAD = { 278318 }, NECK = { 18723 }, SHOULDER = { 280917 }, BACK = { 278317 }, CHEST = { 280912 }, WRIST = { 278505 }, HANDS = { 280913 }, WAIST = { 278272 }, LEGS = { 280915 }, FEET = { 280914 }, FINGER = { 275983, 278519 }, TRINKET = { 19288, 272439 }, MAINHAND = { 278551 }, OFFHAND = { 15805 }, RELIC = { 279246 } } } },
     consumableSet = { 13511, 250333, 250341, 250348, 249870, 18284, 20747 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 13511, stats = { { "maxmana", 2000 } }, minutes = 120, buff = 17627, profession = "Alchemy", reagents = { { 13463, 20 }, { 13467, 6 }, { 13468, 1 }, { 8925, 1 } } },

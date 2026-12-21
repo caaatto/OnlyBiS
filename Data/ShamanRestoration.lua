@@ -130,6 +130,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "SHAMAN", title = "Restoration Shaman", colo
         { slot = "MAINHAND", enchant = 8212, weapon = 1378, spell = 1248636, name = "Enchant 2H Weapon - Mighty Healing Power", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 248819, 4 }, { 16203, 6 }, { 249726, 4 }, { 249274, 4 }, { 20725, 4 }, { 248820, 4 } } },
         { slot = "OFFHAND", enchant = 7661, held = true, spell = 1219579, name = "Enchant Off-Hand - Wisdom", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 6 }, { 16204, 18 }, { 7082, 1 }, { 7080, 1 } } },
     },
+    sets = { { name = "Pre-Raid", items = { HEAD = { 252561 }, NECK = { 18723 }, SHOULDER = { 274222 }, BACK = { 18510 }, CHEST = { 13346 }, WRIST = { 13969 }, HANDS = { 12554 }, WAIST = { 14553 }, LEGS = { 18386 }, FEET = { 274217 }, FINGER = { 22334, 16058 }, TRINKET = { 272439, 11819 }, MAINHAND = { 13360 }, OFFHAND = { 19312 }, RELIC = { 249398 } } } },
     consumableSet = { 13511, 250341, 250333, 250338, 250329, 3826, 8424, 249870, 18284, 20747 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 13511, stats = { { "maxmana", 2000 } }, minutes = 120, buff = 17627, profession = "Alchemy", reagents = { { 13463, 20 }, { 13467, 6 }, { 13468, 1 }, { 8925, 1 } } },

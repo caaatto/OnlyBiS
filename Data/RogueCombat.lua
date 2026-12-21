@@ -154,6 +154,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "ROGUE", title = "Combat Rogue", color = "ff
         { slot = "OFFHAND", enchant = 1900, weapon = 189939, spell = 20034, name = "Enchant Weapon - Crusader", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 4 }, { 12811, 2 } } },
         { slot = "OFFHAND", enchant = 2564, weapon = 58867, spell = 23800, name = "Enchant Weapon - Agility", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 6 }, { 16203, 6 }, { 16204, 4 }, { 7082, 2 } }, note = "The alternative." },
     },
+    sets = { { name = "Pre-Raid Best in Slot", items = { HEAD = { 226829 }, NECK = { 15411 }, SHOULDER = { 226826 }, BACK = { 272414 }, CHEST = { 252483 }, WRIST = { 226830 }, HANDS = { 15063 }, WAIST = { 272395 }, LEGS = { 15062 }, FEET = { 226831 }, FINGER = { 19325, 272408 }, TRINKET = { 19289, 22321 }, MAINHAND = { 22384 }, OFFHAND = { 871 }, RELIC = { 18323 } } } },
     consumableSet = { 13510, 13452, 12451, 250329, 12460, 8412, 250072, 12217, 8928, 8985, 18262 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 274275, stats = { { "sta", 30 }, { "avoided", 2 } }, note = "The second bonus only counts in Mount Hyjal, Hyjal Summit and the Barrow Deeps. The source of the recipe is not known yet.", minutes = 120, buff = 1293742, profession = "Alchemy", reagents = { { 248822, 1 }, { 248823, 12 }, { 13463, 9 }, { 18256, 1 } } },

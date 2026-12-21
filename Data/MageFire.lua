@@ -160,6 +160,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "MAGE", title = "Fire Mage", color = "3fc7eb
         { slot = "MAINHAND", enchant = 8217, weapon = 189939, spell = 1248805, name = "Enchant Weapon - Revelation", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 11083, 8 }, { 11084, 6 }, { 11082, 2 }, { 249409, 2 }, { 249410, 4 } } },
         { slot = "OFFHAND", enchant = 7661, held = true, spell = 1219579, name = "Enchant Off-Hand - Wisdom", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 6 }, { 16204, 18 }, { 7082, 1 }, { 7080, 1 } } },
     },
+    sets = { { name = "Pre-Raid Best in Slot", items = { HEAD = { 226935 }, NECK = { 22403 }, SHOULDER = { 226936 }, BACK = { 272411 }, CHEST = { 14152 }, WRIST = { 226929 }, HANDS = { 226930 }, WAIST = { 11662 }, LEGS = { 226933 }, FEET = { 226931 }, FINGER = { 272406, 22339 }, TRINKET = { 272438, 13968 }, MAINHAND = { 944 }, RELIC = { 13938 } } }, { name = "Budget Pre-Raid", items = { HEAD = { 22267 }, NECK = { 22403 }, SHOULDER = { 18720 }, BACK = { 272411 }, CHEST = { 280057 }, WRIST = { 10248 }, HANDS = { 18408 }, WAIST = { 11662 }, LEGS = { 13170 }, FEET = { 22231 }, FINGER = { 272406, 22339 }, TRINKET = { 272438, 13968 }, MAINHAND = { 22335 }, RELIC = { 13938 } } } },
     consumableSet = { 13512, 250337, 13454, 250341, 250335, 13935, 20750 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 13512, stats = { { "sp", 150 } }, minutes = 120, buff = 17628, profession = "Alchemy", reagents = { { 13463, 20 }, { 13465, 6 }, { 13468, 1 }, { 8925, 1 } } },

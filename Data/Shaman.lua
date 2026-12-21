@@ -107,6 +107,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "SHAMAN", title = "Enhancement Shaman", colo
         { slot = "MAINHAND", enchant = 1900, weapon = 189939, spell = 20034, name = "Enchant Weapon - Crusader", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 4 }, { 12811, 2 } } },
         { slot = "MAINHAND", enchant = 7662, weapon = 1378, spell = 1219580, name = "Enchant 2H Weapon - Spellblasting", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 20725, 3 }, { 16204, 24 }, { 12938, 1 }, { 8831, 6 } }, note = "The alternative." },
     },
+    sets = { { name = "Pre-Raid BiS", items = { HEAD = { 252605 }, NECK = { 22403 }, SHOULDER = { 227019 }, BACK = { 272411 }, CHEST = { 227024 }, WRIST = { 227017 }, HANDS = { 227006 }, WAIST = { 227018 }, LEGS = { 252486 }, FEET = { 227023 }, FINGER = { 272406, 19325 }, TRINKET = { 22321, 13965 }, MAINHAND = { 19323 }, RELIC = { 272432 } } } },
     consumableSet = { 13512, 13452, 12451, 13454, 250341, 250329, 12460, 8410, 13928, 12217, 3824 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 13512, stats = { { "sp", 150 } }, minutes = 120, buff = 17628, profession = "Alchemy", reagents = { { 13463, 20 }, { 13465, 6 }, { 13468, 1 }, { 8925, 1 } } },

@@ -174,6 +174,7 @@ HB.SPECS[#HB.SPECS + 1] = { title = "Holy Paladin", color = "f58cba", icon = "In
         { slot = "OFFHAND", enchant = 7661, held = true, spell = 1219579, name = "Enchant Off-Hand - Wisdom", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 6 }, { 16204, 18 }, { 7082, 1 }, { 7080, 1 } } },
         { slot = "OFFHAND", enchant = 7664, shield = true, spell = 1220623, name = "Enchant Shield - Critical Strike", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 5 }, { 16204, 15 }, { 12938, 1 } }, note = "For a shield. Adds 1% critical strike chance. Off-hand enchants only go on held items, not on shields." },
     },
+    sets = { { name = "Wowhead set", items = { HEAD = { 226981 }, NECK = { 278453 }, SHOULDER = { 280935 }, BACK = { 18510 }, CHEST = { 280934 }, WRIST = { 278321 }, HANDS = { 273329 }, WAIST = { 278272 }, LEGS = { 280933 }, FEET = { 280932 }, FINGER = { 280213, 275983 }, TRINKET = { 272439, 18472 }, MAINHAND = { 278551 }, OFFHAND = { 279262 }, RELIC = { 279248 } } } },
     consumableSet = { 13511, 250333, 250341, 250337, 249870, 20747 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 13511, stats = { { "maxmana", 2000 } }, minutes = 120, buff = 17627, profession = "Alchemy", reagents = { { 13463, 20 }, { 13467, 6 }, { 13468, 1 }, { 8925, 1 } } },

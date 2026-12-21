@@ -104,6 +104,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Feral Druid (Bear)", color
         { slot = "MAINHAND", enchant = 2646, weapon = 1378, spell = 27837, name = "Enchant 2H Weapon - Agility", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 10 }, { 16203, 6 }, { 16204, 14 }, { 7082, 4 } }, note = "The defensive choice." },
         { slot = "MAINHAND", enchant = 1896, weapon = 1378, spell = 20030, name = "Enchant 2H Weapon - Superior Impact", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 4 }, { 16204, 10 } }, note = "The choice for threat." },
     },
+    sets = { { name = "Pre-Raid BIS", items = { HEAD = { 226801 }, NECK = { 275736 }, SHOULDER = { 226798 }, BACK = { 272415 }, CHEST = { 226804 }, WRIST = { 226796 }, HANDS = { 13258 }, WAIST = { 287040 }, LEGS = { 226799 }, FEET = { 226803 }, FINGER = { 260216, 15855 }, TRINKET = { 272437, 20071 }, MAINHAND = { 18531 }, RELIC = { 23198 } } } },
     consumableSet = { 13510, 250329, 13452, 9088, 247755, 12451, 12460, 250341, 8411, 250081, 12217, 21151, 12643, 12404 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 13510, stats = { { "maxhealth", 1200 } }, note = "When you need the health.", minutes = 120, buff = 17626, profession = "Alchemy", reagents = { { 8846, 20 }, { 13423, 6 }, { 13468, 1 }, { 8925, 1 } } },

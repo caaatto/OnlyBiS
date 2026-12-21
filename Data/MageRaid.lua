@@ -214,6 +214,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "MAGE", title = "Frost Mage", color = "3fc7e
         { slot = "MAINHAND", enchant = 8217, weapon = 189939, spell = 1248805, name = "Enchant Weapon - Revelation", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 11083, 8 }, { 11084, 6 }, { 11082, 2 }, { 249409, 2 }, { 249410, 4 } } },
         { slot = "OFFHAND", enchant = 7661, held = true, spell = 1219579, name = "Enchant Off-Hand - Wisdom", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 14344, 6 }, { 16204, 18 }, { 7082, 1 }, { 7080, 1 } } },
     },
+    sets = { { name = "Raid Best in Slot", items = { HEAD = { 280455 }, NECK = { 278546 }, SHOULDER = { 280454 }, BACK = { 280205 }, CHEST = { 14152 }, WRIST = { 280208 }, HANDS = { 280451 }, WAIST = { 18405 }, LEGS = { 280453 }, FEET = { 280452 }, FINGER = { 275982, 278981 }, TRINKET = { 272438, 278304 }, MAINHAND = { 228166 }, RELIC = { 278226 } } } },
     consumableSet = { 13512, 250337, 13454, 250341, 250335, 13935, 20750 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 13512, stats = { { "sp", 150 } }, minutes = 120, buff = 17628, profession = "Alchemy", reagents = { { 13463, 20 }, { 13465, 6 }, { 13468, 1 }, { 8925, 1 } } },

@@ -5,7 +5,8 @@ local L = HB.L
 local Window = {}
 HB.Window = Window
 
-local WIDTH, HEIGHT = 760, 520
+local WIDTH, HEIGHT = 760, 552
+local ROWS_TOP = 37
 local LEFT_W = 200
 local TOP = 56
 local DETAIL_W = WIDTH - LEFT_W - 4 - 4 - 6 - 6 - 30
@@ -238,6 +239,14 @@ local function stageMenu(root)
     end
 end
 
+local function setMenu(root)
+    root:CreateRadio(L[HB.SET_DEFAULT], function() return HB.SET == nil end, function() HB:ChooseSet(nil) end)
+    for _, set in ipairs(HB:Sets()) do
+        local name = set.name
+        root:CreateRadio(name, function() return HB.SET ~= nil and HB.SET.name == name end, function() HB:ChooseSet(name) end)
+    end
+end
+
 local function menuButton(parent, label, build, width)
     local b = panelButton(parent, label, function(self) openMenu(self, build) end, width)
     b.menu = build
@@ -247,7 +256,7 @@ end
 local function newSlotRow(index)
     local row = CreateFrame("Button", nil, left)
     row:SetHeight(28)
-    row:SetPoint("TOPLEFT", left, "TOPLEFT", 4, -5 - (index - 1) * 29)
+    row:SetPoint("TOPLEFT", left, "TOPLEFT", 4, -ROWS_TOP - (index - 1) * 29)
     row:SetPoint("RIGHT", left, "RIGHT", -4, 0)
     row.sel = row:CreateTexture(nil, "BACKGROUND")
     row.sel:SetAllPoints()
@@ -1091,6 +1100,11 @@ function Window:SpecChanged()
     frame:SetTitle(HB.TITLE .. ": " .. HB.SPEC_NAME .. "  |cffbbbbbb" .. L["Phase %d"]:format(HB.PHASE) .. "|r" .. (HB.PRELIMINARY and ("  |cffffd100" .. L["Preliminary"] .. "|r") or ""))
     if frame.SetPortraitToAsset then frame:SetPortraitToAsset(HB.ICON) end
     frame.stage:SetText(L[HB.STAGE_NAMES[HB.STAGE]])
+    if frame.set.GenerateMenu then
+        frame.set:GenerateMenu()
+    else
+        frame.set:SetText(HB.SET and HB.SET.name or L[HB.SET_DEFAULT])
+    end
     for i, slot in ipairs(HB.SLOTS) do
         local row = slotRows[i] or newSlotRow(i)
         slotRows[i] = row
@@ -1169,6 +1183,24 @@ local function build()
     left:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -TOP)
     left:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 4, 4)
     left:SetWidth(LEFT_W)
+
+    local made, dropdown = pcall(CreateFrame, "DropdownButton", nil, left, "WowStyle1DropdownTemplate")
+    if made and dropdown and dropdown.SetupMenu then
+        dropdown:SetupMenu(function(_, root) setMenu(root) end)
+        dropdown.menu = setMenu
+    else
+        dropdown = menuButton(left, L[HB.SET_DEFAULT], setMenu, LEFT_W - 12)
+    end
+    dropdown:SetWidth(LEFT_W - 12)
+    dropdown:SetPoint("TOPLEFT", left, "TOPLEFT", 6, -7)
+    dropdown:HookScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(L["Set"], 1, 0.82, 0)
+        GameTooltip:AddLine(L[HB.SET_NOTE], 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    dropdown:HookScript("OnLeave", hideTooltip)
+    frame.set = dropdown
 
     right = CreateFrame("Frame", nil, frame, "InsetFrameTemplate")
     right:SetPoint("TOPLEFT", left, "TOPRIGHT", 4, 0)

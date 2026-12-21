@@ -195,6 +195,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Balance Druid", color = "f
         { slot = "MAINHAND", enchant = 7662, weapon = 1378, spell = 1219580, name = "Enchant 2H Weapon - Spellblasting", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 20725, 3 }, { 16204, 24 }, { 12938, 1 }, { 8831, 6 } } },
         { slot = "MAINHAND", enchant = 8217, weapon = 189939, spell = 1248805, name = "Enchant Weapon - Revelation", kind = "craft", profession = { "Enchanting", 0 }, reagents = { { 11083, 8 }, { 11084, 6 }, { 11082, 2 }, { 249409, 2 }, { 249410, 4 } } },
     },
+    sets = { { name = "Active BiS", items = { HEAD = { 278457 }, NECK = { 278495 }, SHOULDER = { 278946 }, BACK = { 278270 }, CHEST = { 278307 }, WRIST = { 280208 }, HANDS = { 278941 }, WAIST = { 18405 }, LEGS = { 278414 }, FEET = { 278274 }, FINGER = { 278395, 278981 }, TRINKET = { 272438, 278304 }, MAINHAND = { 278229 }, RELIC = { 272430 } } } },
     consumableSet = { 13512, 13454, 250343, 250337, 250341, 8423, 13935, 20750 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 13512, stats = { { "sp", 150 } }, minutes = 120, buff = 17628, profession = "Alchemy", reagents = { { 13463, 20 }, { 13465, 6 }, { 13468, 1 }, { 8925, 1 } } },

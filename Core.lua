@@ -21,6 +21,8 @@ HB.ClassSpecs = specs
 HB.StageLists = stageLists
 HB.STAGES = { "preraid", "raid", "pvp" }
 HB.STAGE_NAMES = { preraid = "Pre-Raid", raid = "Raid", pvp = "PvP" }
+HB.SET_DEFAULT = "Best item per slot"
+HB.SET_NOTE = "Complete sets from the Wowhead guide. The set you pick decides which items count as your goal."
 HB.PVP_NOTE = "Taken from PvP guides, not from a simulation. This is the finished set at rank 14."
 HB.PRELIMINARY_NOTES = {
     source = "The guide behind this raid list calls it experimental.",
@@ -128,9 +130,75 @@ local function useItems(spec)
     end
 end
 
+local function setKey(spec)
+    return spec.title .. "/" .. (spec.stage or "preraid")
+end
+
+local function setsOf(spec)
+    local list = {}
+    for _, set in ipairs(spec.sets or {}) do
+        if not set.faction or set.faction == HB.faction then list[#list + 1] = set end
+    end
+    return list
+end
+
+local function activeSet(spec)
+    local name = HB.db and HB.db.sets and HB.db.sets[setKey(spec)]
+    if not name then return nil end
+    for _, set in ipairs(setsOf(spec)) do
+        if set.name == name then return set end
+    end
+    return nil
+end
+
+local function useSet(spec)
+    for _, e in ipairs(spec.items) do
+        e.base = e.base or e.rank
+        e.rank = e.base
+    end
+    local set = activeSet(spec)
+    HB.SET = set
+    if not set then return end
+    for key, ids in pairs(set.items) do
+        local list = bySlot[key]
+        local chosen, any = {}, false
+        for _, e in ipairs(list or {}) do
+            for _, id in ipairs(ids) do
+                if e.id == id and HB:Owns(e) then
+                    chosen[e] = true
+                    any = true
+                end
+            end
+        end
+        if any then
+            local first, rest = {}, {}
+            for _, e in ipairs(list) do
+                if chosen[e] then
+                    e.rank = 1
+                    first[#first + 1] = e
+                else
+                    if e.rank == 1 then e.rank = 2 end
+                    rest[#rest + 1] = e
+                end
+            end
+            for i = 2, #rest do
+                local e, j = rest[i], i - 1
+                while j >= 1 and rest[j].rank > e.rank do
+                    rest[j + 1] = rest[j]
+                    j = j - 1
+                end
+                rest[j + 1] = e
+            end
+            wipe(list)
+            for _, e in ipairs(first) do list[#list + 1] = e end
+            for _, e in ipairs(rest) do list[#list + 1] = e end
+        end
+    end
+end
+
 local function useCombos(spec)
     for _, combo in ipairs(spec.combos or {}) do
-        local c = { bis = combo.bis, name = combo.name, need = combo.need or #combo.items, entries = {}, covers = {} }
+        local c = { bis = combo.bis and not HB.SET, name = combo.name, need = combo.need or #combo.items, entries = {}, covers = {} }
         for _, id in ipairs(combo.items) do
             local e = byID[id]
             c.entries[#c.entries + 1] = e
@@ -160,6 +228,7 @@ local function useSpec(spec)
     for _, map in ipairs({ HB.SLOTS, byID, bySlot, slotByKey, slotByInv, byRecipe, combosBySlot, combosByEntry, enchantsBySlot, enchantByItem, consumableByItem }) do wipe(map) end
     useSlots(spec)
     useItems(spec)
+    useSet(spec)
     useCombos(spec)
     for _, en in ipairs(HB.Enchants) do
         push(enchantsBySlot, en.slot, en)
@@ -1362,9 +1431,19 @@ function HB:ChooseStage(key)
     self:UpdateSpec()
 end
 
-function HB:UpdateSpec()
+function HB:Sets()
+    return setsOf(self.SPEC)
+end
+
+function HB:ChooseSet(name)
+    self.db.sets = self.db.sets or {}
+    self.db.sets[setKey(self.SPEC)] = name
+    self:UpdateSpec(true)
+end
+
+function HB:UpdateSpec(force)
     local spec = staged(#specs < 2 and specs[1] or wantedSpec())
-    if spec == self.SPEC then return false end
+    if spec == self.SPEC and not force then return false end
     useSpec(spec)
     compartment.icon = self.ICON
     requestItems()
@@ -1474,7 +1553,7 @@ events:SetScript("OnEvent", function(_, event, ...)
         HB.db = db
         local faction = HB.Plain(UnitFactionGroup("player"))
         if faction == "Alliance" or faction == "Horde" then HB.faction = faction end
-        if not HB:UpdateSpec() then requestItems() end
+        if not HB:UpdateSpec(db.sets ~= nil) then requestItems() end
         if #specs > 1 then
             for name in pairs(TALENT_EVENTS) do pcall(events.RegisterEvent, events, name) end
         end

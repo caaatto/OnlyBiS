@@ -156,6 +156,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "HUNTER", title = "Beast Mastery Hunter", co
         { slot = "RELIC", enchant = 8720, weapon = 262156, item = 279272, spell = 1306546, kind = "craft", profession = { "Engineering", 300 }, reagents = { { 251290, 1 }, { 251291, 12 } }, note = "An engineer makes the scope, anyone can attach it. The schematic drops from trash in the raids." },
         { slot = "RELIC", enchant = 664, weapon = 262156, item = 10548, spell = 12620, kind = "craft", profession = { "Engineering", 240 }, reagents = { { 10559, 1 }, { 7910, 1 }, { 6037, 2 } }, note = "An engineer makes the scope, anyone can attach it. The schematic is a world drop." },
     },
+    sets = { { name = "pre-BiS", items = { HEAD = { 252605 }, NECK = { 15411 }, SHOULDER = { 272106 }, BACK = { 13340 }, CHEST = { 252483 }, WRIST = { 18296 }, HANDS = { 15063 }, WAIST = { 22232 }, LEGS = { 15062 }, FEET = { 226881 }, FINGER = { 272408, 19325 }, TRINKET = { 13965, 22321 }, MAINHAND = { 250619 }, RELIC = { 19107 }, QUIVER = { 19319 } } } },
     consumableSet = { 13511, 13452, 250341, 250335, 12460, 8412, 250072, 12217, 20747, 274387, 274388 },
     consumables = {
         { cat = "FLASK", rank = 1, item = 274274, stats = { { "sta", 30 }, { "crit", 2 } }, note = "The second bonus only counts in Mount Hyjal, Hyjal Summit and the Barrow Deeps. The source of the recipe is not known yet.", minutes = 120, buff = 1293741, profession = "Alchemy", reagents = { { 248822, 1 }, { 248821, 18 }, { 13465, 6 }, { 18256, 1 } } },
