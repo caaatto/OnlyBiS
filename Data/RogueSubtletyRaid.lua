@@ -126,6 +126,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "ROGUE", title = "Subtlety Rogue", color = "
         { id = 11933, slot = "NECK", rank = 3, kind = "drop", dungeon = "Blackrock Depths", boss = "Emperor Dagran Thaurissan", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
         { id = 18205, slot = "NECK", rank = 3, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia" },
         { id = 278980, slot = "NECK", rank = 3, kind = "drop", dungeon = "Barrow Deeps", boss = "Sonya Darkhallow" },
+        { id = 13089, slot = "NECK", rank = 4, kind = "drop", boss = "World drop" },
         { id = 278933, slot = "NECK", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Well of Sorrow" },
         { id = 280212, slot = "FINGER", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 278433, slot = "FINGER", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Gharalis the Abyssal" },

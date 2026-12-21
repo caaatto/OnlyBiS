@@ -44,6 +44,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Protection Warrior", col
         { id = 20073, slot = "BACK", rank = 4, faction = "Alliance", kind = "vendor", pvp = true, rep = { faction = 509, name = "League of Arathor", standing = 8 }, npc = "Samuel Hawke", zone = "Refuge Pointe", copper = 121395, spot = { map = 1417, x = 46, y = 45.2, label = "Samuel Hawke" } },
         { id = 22337, slot = "BACK", rank = 4, kind = "drop", dungeon = "Upper Blackrock Spire", boss = "Lord Valthalak", spot = { map = 1427, x = 34.8, y = 84, label = "Upper Blackrock Spire" } },
         { id = 13340, slot = "BACK", rank = 4, kind = "drop", dungeon = "Stratholme: Undead", boss = "Baron Rivendare", spot = { map = 1423, x = 41.6, y = 17.1, label = "Stratholme: Undead" } },
+        { id = 18328, slot = "BACK", rank = 4, kind = "drop", dungeon = "Dire Maul: East", boss = "Alzzin the Wildshaper", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: East" } },
         { id = 278539, slot = "BACK", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Time-Lost Battalion" },
         { id = 280902, slot = "CHEST", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
         { id = 279486, slot = "CHEST", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Ancient of Decay" },

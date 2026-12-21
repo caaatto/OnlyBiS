@@ -26,6 +26,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Fury Warrior", color = "
         { id = 20073, slot = "BACK", rank = 2, faction = "Alliance", kind = "vendor", pvp = true, rep = { faction = 509, name = "League of Arathor", standing = 8 }, npc = "Samuel Hawke", zone = "Refuge Pointe", copper = 121395, spot = { map = 1417, x = 46, y = 45.2, label = "Samuel Hawke" } },
         { id = 11626, slot = "BACK", rank = 3, kind = "drop", dungeon = "Blackrock Depths", boss = "High Interrogator Gerstahn", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
         { id = 272698, horde = 272578, slot = "BACK", rank = 3, kind = "vendor", pvp = true, npc = "Brave Stonehide", npcAlliance = "Master Sergeant Biggins", note = "Costs 4500 Honor and 10 Arathi Basin Marks of Honor." },
+        { id = 18496, slot = "BACK", rank = 3, kind = "drop", dungeon = "Dire Maul: North", boss = "Guard Mol'dar / Guard Fengus / Guard Slip'kik", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
         { id = 22337, slot = "BACK", rank = 4, kind = "drop", dungeon = "Upper Blackrock Spire", boss = "Lord Valthalak", spot = { map = 1427, x = 34.8, y = 84, label = "Upper Blackrock Spire" } },
         { id = 252484, slot = "CHEST", rank = 1, kind = "craft", dungeon = "Blackmaw Hold", boss = "Blackmaw Druid", trash = true, text = "Leatherworking 300, pattern from Blackmaw Druid in Blackmaw Hold", chance = "Pattern 7%", profession = { "Leatherworking", 300 }, spell = 1255014, recipe = 252893, reagents = { { 12810, 6 }, { 12804, 20 }, { 12803, 20 }, { 249429, 10 }, { 15407, 4 }, { 14341, 10 }, { 248825, 20 } }, spot = { map = 1447, x = 38.6, y = 33.2, label = "Blackmaw Hold" } },
         { id = 252483, slot = "CHEST", rank = 2, kind = "craft", text = "Leatherworking 300, pattern from Gordok Ogre-Mage at Dire Maul", chance = "Pattern 1.5%", profession = { "Leatherworking", 300 }, spell = 1255015, recipe = 252892, reagents = { { 12810, 6 }, { 12809, 10 }, { 7080, 20 }, { 249429, 10 }, { 15407, 4 }, { 14341, 10 }, { 248825, 20 } }, spot = { map = 1444, x = 59.2, y = 45.1, label = "" } },
@@ -135,6 +136,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Fury Warrior", color = "
         { id = 10624, slot = "RELIC", rank = 2, kind = "drop", dungeon = "Sunken Temple", boss = "Trash", trash = true, spot = { map = 1435, x = 69.5, y = 53.5, label = "Sunken Temple" } },
         { id = 12653, slot = "RELIC", rank = 2, kind = "drop", dungeon = "Lower Blackrock Spire", boss = "Shadow Hunter Vosh'gajin", spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
         { id = 13039, slot = "RELIC", rank = 2, kind = "drop", boss = "World drop" },
+        { id = 13139, slot = "RELIC", rank = 2, kind = "drop", boss = "World drop" },
     },
     enchants = {
         { slot = "HEAD", enchant = 2543, item = 18329, kind = "quest", npc = "Lorekeeper Lydros", dungeon = "Dire Maul: North", quest = { 7483, "Libram of Rapidity" }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
