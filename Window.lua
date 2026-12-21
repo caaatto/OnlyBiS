@@ -1187,7 +1187,6 @@ local function build()
     local made, dropdown = pcall(CreateFrame, "DropdownButton", nil, left, "WowStyle1DropdownTemplate")
     if made and dropdown and dropdown.SetupMenu then
         dropdown:SetupMenu(function(_, root) setMenu(root) end)
-        dropdown.menu = setMenu
     else
         dropdown = menuButton(left, L[HB.SET_DEFAULT], setMenu, LEFT_W - 12)
     end
@@ -1200,6 +1199,7 @@ local function build()
         GameTooltip:Show()
     end)
     dropdown:HookScript("OnLeave", hideTooltip)
+    dropdown.sets = setMenu
     frame.set = dropdown
 
     right = CreateFrame("Frame", nil, frame, "InsetFrameTemplate")
