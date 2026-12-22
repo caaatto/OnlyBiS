@@ -11,6 +11,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "SHAMAN", title = "Restoration Shaman", colo
         { id = 12960, slot = "HEAD", rank = 2, kind = "drop", dungeon = "Upper Blackrock Spire", boss = "Gyth", spot = { map = 1427, x = 34.8, y = 84, label = "Upper Blackrock Spire" } },
         { id = 254137, slot = "HEAD", rank = 3, kind = "craft", text = "Tailoring 260, pattern drops from Searing Ghouls in the Western Plaguelands", profession = { "Tailoring", 260 }, spell = 1257494, recipe = 254138, reagents = { { 14048, 6 }, { 7076, 3 }, { 14341, 1 } } },
         { id = 18727, slot = "HEAD", rank = 3, kind = "drop", dungeon = "Stratholme: Undead", boss = "Magistrate Barthilas", spot = { map = 1423, x = 41.6, y = 17.1, label = "Stratholme: Undead" } },
+        { id = 16693, slot = "HEAD", rank = 4, kind = "drop", dungeon = "Scholomance", boss = "Darkmaster Gandling", spot = { map = 1422, x = 69.7, y = 73.2, label = "Scholomance" } },
         { id = 13102, slot = "HEAD", rank = 4, kind = "drop", boss = "World drop" },
         { id = 9534, slot = "HEAD", rank = 4, kind = "quest", zone = "Tanaris", text = "Quest: Divino-matic Rod", spot = { map = 1446, x = 52.4, y = 28.4, label = "Chief Engineer Bilgewhizzle" } },
         { id = 278481, slot = "SHOULDER", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },

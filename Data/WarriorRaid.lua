@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Fury Warrior", color = "c69b6d", icon = "Interface\\Icons\\Ability_Warrior_InnerRage", phase = 1, tree = 2, labels = { RELIC = "Ranged" }, combos = { { items = { 12940, 12939 } } }, stage = "raid", preliminary = "unknown",
+HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Fury Warrior", color = "c69b6d", icon = "Interface\\Icons\\Ability_Warrior_InnerRage", phase = 1, tree = 2, labels = { RELIC = "Ranged" }, combos = { { items = { 12940, 12939 } } }, stage = "raid",
     items = {
         { id = 278488, slot = "HEAD", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 12640, slot = "HEAD", rank = 1, kind = "craft", text = "Blacksmithing 300 (Armorsmith), plans are a world drop", profession = { "Blacksmithing", 300 }, spell = 16729, recipe = 12717, reagents = { { 12359, 80 }, { 12360, 12 }, { 8146, 40 }, { 12361, 10 }, { 12800, 4 } } },
@@ -41,7 +41,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Fury Warrior", color = "
         { id = 278962, slot = "BACK", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Elder Tangleclaw" },
         { id = 278215, slot = "BACK", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Bandalar" },
         { id = 278514, slot = "BACK", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker" },
-        { id = 278452, slot = "CHEST", rank = 1, kind = "drop", boss = "Raid", note = "New raid item. Its source is not known yet." },
+        { id = 278452, slot = "CHEST", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Nythus the Dreambound" },
         { id = 252484, slot = "CHEST", rank = 1, kind = "craft", dungeon = "Blackmaw Hold", boss = "Blackmaw Druid", trash = true, text = "Leatherworking 300, pattern from Blackmaw Druid in Blackmaw Hold", chance = "Pattern 7%", profession = { "Leatherworking", 300 }, spell = 1255014, recipe = 252893, reagents = { { 12810, 6 }, { 12804, 20 }, { 12803, 20 }, { 249429, 10 }, { 15407, 4 }, { 14341, 10 }, { 248825, 20 } }, spot = { map = 1447, x = 38.6, y = 33.2, label = "Blackmaw Hold" } },
         { id = 280902, slot = "CHEST", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
         { id = 252483, slot = "CHEST", rank = 2, kind = "craft", text = "Leatherworking 300, pattern from Gordok Ogre-Mage at Dire Maul", chance = "Pattern 1.5%", profession = { "Leatherworking", 300 }, spell = 1255015, recipe = 252892, reagents = { { 12810, 6 }, { 12809, 10 }, { 7080, 20 }, { 249429, 10 }, { 15407, 4 }, { 14341, 10 }, { 248825, 20 } }, spot = { map = 1444, x = 59.2, y = 45.1, label = "" } },

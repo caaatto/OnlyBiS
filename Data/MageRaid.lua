@@ -107,7 +107,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "MAGE", title = "Frost Mage", color = "3fc7e
         { id = 22311, slot = "FEET", rank = 3, kind = "drop", dungeon = "Upper Blackrock Spire", boss = "The Beast", spot = { map = 1427, x = 34.8, y = 84, label = "Upper Blackrock Spire" } },
         { id = 18307, slot = "FEET", rank = 4, kind = "drop", dungeon = "Dire Maul: East", boss = "Hydrospawn", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: East" } },
         { id = 254129, slot = "FEET", rank = 4, kind = "craft", text = "Tailoring 255, pattern is a world drop", profession = { "Tailoring", 255 }, spell = 1257490, recipe = 254130, reagents = { { 14048, 4 }, { 9210, 2 }, { 14227, 1 }, { 8170, 2 }, { 14341, 1 } } },
-        { id = 278976, slot = "FEET", rank = 4, kind = "drop", boss = "Raid", note = "Only against humanoids. New raid item, its source is not known yet." },
+        { id = 278976, slot = "FEET", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Sonya Darkhallow", note = "Only against humanoids." },
         { id = 278546, slot = "NECK", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
         { id = 18404, slot = "NECK", rank = 2, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Reward for turning in the Head of Onyxia." },
         { id = 278495, slot = "NECK", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },

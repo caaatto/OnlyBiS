@@ -98,6 +98,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "PALADIN", title = "Protection Paladin", col
         { id = 272405, slot = "WAIST", rank = 3, kind = "vendor", npc = "Pix Xizzix", zone = "Stranglethorn Vale", currency = { 3469, 100 }, spot = { map = 1434, x = 28.4, y = 75.8, label = "Pix Xizzix" } },
         { id = 278303, slot = "WAIST", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Anara Chillwind" },
         { id = 278916, slot = "WAIST", rank = 3, kind = "drop", dungeon = "Barrow Deeps", boss = "Ravus and Darlissa" },
+        { id = 20042, slot = "WAIST", rank = 4, faction = "Alliance", kind = "vendor", pvp = true, rep = { faction = 509, name = "League of Arathor", standing = 6 }, npc = "Samuel Hawke", copper = 60323, spot = { map = 1417, x = 46, y = 45.2, label = "Samuel Hawke" } },
         { id = 20204, slot = "WAIST", rank = 4, faction = "Horde", kind = "vendor", pvp = true, rep = { faction = 510, name = "The Defilers", standing = 6 }, npc = "Rutherford Twing", zone = "Hammerfall", copper = 56148, spot = { map = 1417, x = 73.4, y = 29.7, label = "Rutherford Twing" } },
         { id = 20041, slot = "WAIST", rank = 4, faction = "Alliance", kind = "vendor", pvp = true, rep = { faction = 509, name = "League of Arathor", standing = 6 }, npc = "Samuel Hawke", zone = "Refuge Pointe", copper = 56764, spot = { map = 1417, x = 46, y = 45.2, label = "Samuel Hawke" } },
         { id = 278268, slot = "WAIST", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Time-Lost Battalion" },
