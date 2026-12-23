@@ -705,3 +705,4 @@ L["Your own spell Create Firestone"] = "Dein eigener Zauber Feuerstein herstelle
 L["Set"] = "Set"
 L["Best item per slot"] = "Bestes Teil je Platz"
 L["Complete sets from the Wowhead guide. The set you pick decides which items count as your goal."] = "Fertige Sets aus dem Wowhead-Guide. Das gewählte Set bestimmt, welche Teile als dein Ziel gelten."
+L["The choice for Dwarves, their racial brings 1% hit."] = "Die Wahl für Zwerge, ihre Volksfähigkeit bringt 1 % Trefferchance."

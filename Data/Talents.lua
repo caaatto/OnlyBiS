@@ -88,8 +88,8 @@ HB.TALENT_BUILDS = {
         { label = "PvP", points = { "32501020201000000", "3203002202000000000", "023213231020101000" }, calc = "rogue/vgakgd32501020201-3203002202-023213231020101_t0" },
     },
     ["Demonology Warlock"] = {
-        updated = "2026-11-04",
-        { label = "Raid and Dungeon", points = { "01100000000000000", "0305003201220301351", "0050055003000000" }, calc = "warlock/vgakgd011-0305003201220301351-0050055003_t0" },
+        updated = "2026-12-22",
+        { label = "Raid and Dungeon", points = { "01100000000000000", "0305003201220301351", "0050055003000000" } },
         { label = "PvP", points = { "00520303130210000", "0050233201201131151", "0000000000000000" }, calc = "warlock/vgakgd0052030313021-0050233201201131151_t0" },
     },
     ["Destruction Warlock"] = {
@@ -179,7 +179,7 @@ HB.TALENT_BUILDS = {
         { label = "Fury-prot", points = { "30000000000000000", "050501350122120031", "050230120301000000" }, calc = "warrior/vgakgd3-050501350122120031-050230120301_t0/0A1BDGHkMpQfTNv2BEddgHKn" },
         { label = "Dual Wield", points = { "35303013002000000", "050530055120100031", "000000000000000000" }, calc = "warrior/vgakgd35303013002-050530055120100031_t0/0A1BDHkMeepejjjTjjv0BCEgHM" },
         { label = "Dungeon", points = { "04000000000000000", "050500050000000000", "050233120301021351" }, calc = "warrior/vgakgd04-05050005-050233120301021351_t0/2BEffHfkknkgddrSqTvq1BDH0bbbb" },
-        { label = "PvP", points = { "00000000000000000", "050501350000000000", "055030123001201351" }, calc = "warrior/vgakgd-05050135-055030123001201351_t0/1B2BCEgHJnPSrTv1DGHf" },
+        { label = "PvP", points = { "00000000000000000", "050501350000000000", "053030123001201300" } },
     },
     ["Restoration Druid"] = {
         updated = "2026-12-15",

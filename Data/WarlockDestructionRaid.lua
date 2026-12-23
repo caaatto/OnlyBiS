@@ -45,7 +45,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARLOCK", title = "Destruction Warlock", co
         { id = 272411, slot = "BACK", rank = 2, kind = "vendor", npc = "Pix Xizzix", zone = "Stranglethorn Vale", currency = { 3469, 75 }, spot = { map = 1434, x = 28.4, y = 75.8, label = "Pix Xizzix" } },
         { id = 17078, slot = "BACK", rank = 3, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia" },
         { id = 280205, slot = "BACK", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
-        { id = 278917, slot = "BACK", rank = 3, kind = "drop", boss = "Raid", note = "New raid item. Its source is not known yet." },
+        { id = 278917, slot = "BACK", rank = 3, kind = "drop", dungeon = "Barrow Deeps", boss = "Umbrinoth" },
         { id = 13386, slot = "BACK", rank = 4, kind = "drop", dungeon = "Stratholme: Living", boss = "Archivist Galford", note = "Only with the suffix of Magic.", spot = { map = 1423, x = 27.7, y = 10.4, label = "Stratholme: Living" } },
         { id = 10249, slot = "BACK", rank = 4, kind = "drop", boss = "World drop", note = "Only with the suffix of Magic." },
         { id = 18350, slot = "BACK", rank = 4, kind = "drop", dungeon = "Dire Maul: West", boss = "Magister Kalendris", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: West" } },
