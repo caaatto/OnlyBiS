@@ -139,6 +139,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "PRIEST", title = "Holy Priest", color = "ff
         { id = 19526, slot = "BACK", rank = 4, faction = "Horde", kind = "vendor", pvp = true, rep = { faction = 889, name = "Warsong Outriders", standing = 6 }, npc = "Kelm Hargunth", zone = "Mor'shan Base Camp", copper = 95347, spot = { map = 1413, x = 46.7, y = 8.4, label = "Kelm Hargunth" } },
         { id = 19530, slot = "BACK", rank = 4, faction = "Alliance", kind = "vendor", pvp = true, rep = { faction = 890, name = "Silverwing Sentinels", standing = 6 }, npc = "Illiyana Moonblaze", zone = "Ashenvale", copper = 89991, spot = { map = 1440, x = 61.5, y = 83.9, label = "Illiyana Moonblaze" } },
         { id = 284079, slot = "FINGER", rank = 4, kind = "drop", boss = "Scarlet High Clerist", zone = "Western Plaguelands", chance = "33%", spot = { map = 1422, x = 54.2, y = 25.2, label = "Western Plaguelands" } },
+        { id = 18022, slot = "FINGER", rank = 4, faction = "Horde", kind = "quest", npc = "Nathanos Blightcaller", zone = "Eastern Plaguelands", text = "Quest: Ramstein", note = "Kill Ramstein the Gorger in Stratholme. Pick the Royal Seal of Alexis.", chain = { { 6163, "Ramstein" } } },
     },
     enchants = {
         { slot = "HEAD", enchant = 1510, item = 11649, kind = "quest", reagents = { { 11737, 1 }, { 11754, 1 }, { 11951, 4 }, { 11563, 4 } }, copper = 300000, npc = "Mathredis Firestar", quest = { 4484, "Libram of Voracity" }, spot = { map = 1428, x = 65.1, y = 23.6, label = "Mathredis Firestar" } },
