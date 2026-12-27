@@ -126,6 +126,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Arms Warrior", color = "
         { id = 280083, slot = "RELIC", rank = 3, kind = "drop", dungeon = "Blackmaw Hold", boss = "Sabella No-Eyes", spot = { map = 1447, x = 38.6, y = 33.2, label = "Blackmaw Hold" } },
         { id = 16996, slot = "RELIC", rank = 3, faction = "Horde", kind = "quest", npc = "Nathanos Blightcaller", zone = "Eastern Plaguelands", text = "Quest: The Scarlet Oracle, Demetria", spot = { map = 1423, x = 26.4, y = 74.8, label = "Nathanos Blightcaller" }, chain = { { 6144, "The Call to Command" }, { 6145, "The Crimson Courier" }, { 6146, "Nathanos' Ruse" }, { 6147, "Return to Nathanos" }, { 6148, "The Scarlet Oracle, Demetria" } } },
         { id = 12651, slot = "RELIC", rank = 3, kind = "drop", dungeon = "Lower Blackrock Spire", boss = "Shadow Hunter Vosh'gajin", spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
+        { id = 10624, slot = "RELIC", rank = 3, kind = "drop", dungeon = "Sunken Temple", boss = "Trash", trash = true, spot = { map = 1435, x = 69.5, y = 53.5, label = "Sunken Temple" } },
         { id = 2100, slot = "RELIC", rank = 4, kind = "drop", boss = "World drop", spot = { map = 1422, x = 35.4, y = 56.2, label = "" } },
     },
     enchants = {

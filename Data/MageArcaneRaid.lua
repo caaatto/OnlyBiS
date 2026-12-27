@@ -169,7 +169,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "MAGE", title = "Arcane Mage", color = "3fc7
         { id = 291869, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King", note = "Situational, only against beasts." },
         { id = 278476, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Nythus the Dreambound", note = "The best trinket against dragonkin." },
         { id = 278419, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker", note = "The best trinket against elementals." },
-        { id = 278990, slot = "TRINKET", rank = 4, kind = "drop", boss = "Raid", note = "Situational, only against demons. New raid item, its source is not known yet." },
+        { id = 278990, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Umbrinoth", note = "Situational, only against demons." },
         { id = 278229, slot = "MAINHAND", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Kathris the Haunted", note = "Two-hander, takes both hands." },
         { id = 228166, slot = "MAINHAND", rank = 1, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Two-hander, takes both hands." },
         { id = 278221, slot = "MAINHAND", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Anara Chillwind", note = "The best one-hander against undead." },

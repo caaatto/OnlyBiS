@@ -165,7 +165,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "MAGE", title = "Frost Mage", color = "3fc7e
         { id = 278975, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Del'lynar Songwood" },
         { id = 291869, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King", note = "Situational, only against beasts." },
         { id = 278419, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker", note = "The best trinket against elementals." },
-        { id = 278990, slot = "TRINKET", rank = 4, kind = "drop", boss = "Raid", note = "Situational, only against demons. New raid item, its source is not known yet." },
+        { id = 278990, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Umbrinoth", note = "Situational, only against demons." },
         { id = 228166, slot = "MAINHAND", rank = 1, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Two-hander, takes both hands." },
         { id = 278229, slot = "MAINHAND", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Kathris the Haunted", note = "Two-hander, takes both hands." },
         { id = 278671, slot = "MAINHAND", rank = 2, kind = "drop", dungeon = "Barrow Deeps", boss = "Del'lynar Songwood", note = "Two-hander, takes both hands." },

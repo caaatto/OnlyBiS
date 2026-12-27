@@ -1,7 +1,7 @@
 local _, HB = ...
 
 HB.SPECS = HB.SPECS or {}
-HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Feral Druid (Bear)", color = "ff7c0a", icon = "Interface\\Icons\\Ability_Racial_BearForm", phase = 1, tree = 2, skip = { OFFHAND = true }, labels = { MAINHAND = "Two-Hand", RELIC = "Idol" }, stage = "raid", preliminary = "unknown",
+HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Feral Druid (Bear)", color = "ff7c0a", icon = "Interface\\Icons\\Ability_Racial_BearForm", phase = 1, tree = 2, skip = { OFFHAND = true }, labels = { MAINHAND = "Two-Hand", RELIC = "Idol" }, stage = "raid",
     items = {
         { id = 278228, slot = "MAINHAND", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Gharalis the Abyssal" },
         { id = 11809, slot = "MAINHAND", rank = 1, kind = "drop", dungeon = "Blackrock Depths", boss = "Ambassador Flamelash", note = "For fights with many enemies.", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
@@ -44,7 +44,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Feral Druid (Bear)", color
         { id = 252541, slot = "WRIST", rank = 3, kind = "craft", text = "Leatherworking 225, pattern from Pawani in the Barrens", textAlliance = "Leatherworking 225, pattern from Daniel Stitchsong in the Redridge Mountains", profession = { "Leatherworking", 225 }, spell = 1255052, recipe = 252855, reagents = { { 4304, 12 }, { 4236, 4 }, { 249428, 6 }, { 8343, 2 }, { 7067, 2 }, { 249427, 3 } }, spot = { map = 1413, x = 49.6, y = 29.7, label = "Pawani" }, spotAlliance = { map = 1433, x = 10, y = 72.7, label = "Daniel Stitchsong" } },
         { id = 272754, horde = 272518, slot = "WRIST", rank = 3, kind = "pvp", pvp = true, npc = "Lady Palanseer", npcAlliance = "Captain Dirgehammer", honor = 4500, marks = { 20558, 10 }, note = "Upgrade of the rare Premier piece. The Premier Emboldened Wrist Seal for it needs rank 8 and costs 1200 Honor on top.", spot = { map = 1454, x = 37.1, y = 64.6, label = "Lady Palanseer" }, spotAlliance = { map = 1453, x = 76, y = 66.7, label = "Captain Dirgehammer" } },
         { id = 280991, slot = "HANDS", rank = 1, kind = "drop", dungeon = "Barrow Deeps", boss = "Ravus and Darlissa", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
-        { id = 279503, slot = "HANDS", rank = 1, kind = "drop", boss = "Raid", note = "New raid item. Its source is not known yet." },
+        { id = 279503, slot = "HANDS", rank = 1, kind = "drop", dungeon = "Barrow Deeps", boss = "Sonya Darkhallow" },
         { id = 278464, slot = "HANDS", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Nythus the Dreambound" },
         { id = 13258, slot = "HANDS", rank = 2, kind = "drop", dungeon = "Lower Blackrock Spire", boss = "Urok Doomhowl", note = "Only with the suffix of the Bear, the Monkey, the Champion, the Beast, the Bandit or of Stamina.", spot = { map = 1427, x = 34.8, y = 84, label = "Lower Blackrock Spire" } },
         { id = 252549, slot = "HANDS", rank = 2, kind = "craft", text = "Leatherworking 250, pattern drops from many dungeon bosses", profession = { "Leatherworking", 250 }, spell = 1255038, recipe = 252869, reagents = { { 4304, 16 }, { 8172, 2 }, { 7067, 2 } }, note = "Binds when picked up, only for leatherworkers." },

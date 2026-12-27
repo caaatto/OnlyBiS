@@ -162,7 +162,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "PRIEST", title = "Shadow Priest", color = "
         { id = 11819, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Blackrock Depths", boss = "Golem Lord Argelmach", spot = { map = 1427, x = 34.8, y = 84, label = "Blackrock Depths" } },
         { id = 291869, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King", note = "Situational, only against beasts." },
         { id = 278975, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Del'lynar Songwood" },
-        { id = 278990, slot = "TRINKET", rank = 4, kind = "drop", boss = "Raid", note = "Situational, only against demons. New raid item, its source is not known yet." },
+        { id = 278990, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Barrow Deeps", boss = "Umbrinoth", note = "Situational, only against demons." },
         { id = 279513, slot = "MAINHAND", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Trash" },
         { id = 278454, slot = "MAINHAND", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Council of Thorns" },
         { id = 278229, slot = "MAINHAND", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Kathris the Haunted", note = "Two-hander, takes both hands." },
