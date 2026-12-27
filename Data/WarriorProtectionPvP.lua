@@ -88,5 +88,12 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Protection Warrior", col
         { cat = "BOMB", rank = 1, item = 18641, stats = { { "fire", "340-460" } }, note = "Only for engineers.", profession = "Engineering", reagents = { { 15992, 2 }, { 14047, 3 } } },
         { cat = "BOMB", rank = 1, item = 16040, note = "Only for engineers. Burns mana and silences for 5 sec.", seconds = 5, buff = 19821, profession = "Engineering", reagents = { { 16006, 1 }, { 12359, 3 }, { 14047, 1 } } },
         { cat = "BOMB", rank = 2, item = 260814, stats = { { "fire", "340-460" } }, note = "Works without Engineering.", profession = "Engineering", reagents = { { 15992, 2 }, { 14047, 3 }, { 260813, 1 } } },
+        { cat = "ELIXIR", rank = 1, item = 13454, stats = { { "sp", 35 } }, note = "Raises the damage of Dragonbreath Chili.", minutes = 60, buff = 17539, profession = "Alchemy", reagents = { { 13463, 2 }, { 13465, 1 }, { 8925, 1 } } },
+        { cat = "ELIXIR", rank = 1, item = 6373, stats = { { "firesp", 10 } }, note = "Raises the damage of Dragonbreath Chili.", minutes = 60, buff = 7844, profession = "Alchemy", reagents = { { 6371, 2 }, { 3356, 1 }, { 3372, 1 } } },
+        { cat = "POTION", rank = 1, item = 250951, note = "For groups of enemies. The cloud deals damage every second for 12 sec.", profession = "Alchemy", reagents = { { 8845, 2 }, { 3369, 2 }, { 8925, 1 } } },
+        { cat = "POTION", rank = 1, item = 250953, note = "Fire damage in a cone, for large packs.", seconds = 8, buff = 1252554, profession = "Alchemy", reagents = { { 13465, 2 }, { 4625, 2 }, { 8925, 1 } } },
+        { cat = "POTION", rank = 1, item = 5633, stats = { { "rage", "30-60" } }, profession = "Alchemy", reagents = { { 5637, 1 }, { 3356, 1 }, { 3372, 1 } } },
+        { cat = "POTION", rank = 1, item = 20008, note = "Removes stuns and slows and makes you immune to them for 5 sec.", seconds = 5, buff = 24364, profession = "Alchemy", reagents = { { 13467, 2 }, { 13465, 2 }, { 10286, 2 }, { 8925, 1 } } },
+        { cat = "WEAPON", rank = 1, item = 18262, stats = { { "crit", 2 } }, minutes = 30, temp = 2506, profession = "Blacksmithing", reagents = { { 7067, 2 }, { 12365, 3 } } },
     },
 }
