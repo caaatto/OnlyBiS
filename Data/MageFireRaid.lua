@@ -107,6 +107,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "MAGE", title = "Fire Mage", color = "3fc7eb
         { id = 16682, slot = "FEET", rank = 4, kind = "drop", dungeon = "Stratholme: Living", boss = "Hearthsinger Forresten", spot = { map = 1423, x = 27.7, y = 10.4, label = "Stratholme: Living" } },
         { id = 275606, slot = "FEET", rank = 4, kind = "craft", rep = { faction = 609, name = "Cenarion Circle", standing = 6 }, text = "Tailoring 295, pattern from Mishta in Silithus", profession = { "Tailoring", 295 }, spell = 1297122, recipe = 275582, reagents = { { 14048, 5 }, { 14343, 1 }, { 7082, 3 }, { 14341, 6 } }, spot = { map = 1451, x = 49.9, y = 36.3, label = "Mishta" } },
         { id = 278455, slot = "FEET", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Council of Thorns" },
+        { id = 278501, slot = "FEET", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Elder Minderel" },
         { id = 278495, slot = "NECK", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 18404, slot = "NECK", rank = 2, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia", note = "Reward for turning in the Head of Onyxia." },
         { id = 278546, slot = "NECK", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },

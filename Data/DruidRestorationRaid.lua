@@ -83,7 +83,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Restoration Druid", color 
         { id = 18327, slot = "WAIST", rank = 4, kind = "drop", dungeon = "Dire Maul: East", boss = "Alzzin the Wildshaper", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: East" } },
         { id = 18391, slot = "WAIST", rank = 4, kind = "drop", dungeon = "Dire Maul: West", boss = "Immol'thar", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: West" } },
         { id = 280971, slot = "LEGS", rank = 1, kind = "drop", dungeon = "Barrow Deeps", boss = "Sonya Darkhallow", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
-        { id = 278408, slot = "LEGS", rank = 2, kind = "drop", boss = "Raid", note = "New raid item. Its source is not known yet." },
+        { id = 278408, slot = "LEGS", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Nythus the Dreambound" },
         { id = 278448, slot = "LEGS", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Nythus the Dreambound" },
         { id = 273892, slot = "LEGS", rank = 2, kind = "craft", text = "Leatherworking 300, pattern from Aisarra Nightmeadow in Mount Hyjal", profession = { "Leatherworking", 300 }, spell = 1292929, recipe = 273960, reagents = { { 274030, 5 }, { 15407, 4 }, { 248825, 24 }, { 14341, 8 } }, note = "The pattern costs one Seal of Armorcrafting and needs Friendly with the Guardians of Hyjal.", spot = { map = 2482, x = 71, y = 51.2, label = "Aisarra Nightmeadow" } },
         { id = 16694, slot = "LEGS", rank = 2, kind = "drop", dungeon = "Stratholme: Undead", boss = "Baron Rivendare", spot = { map = 1423, x = 41.6, y = 17.1, label = "Stratholme: Undead" } },

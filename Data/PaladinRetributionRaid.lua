@@ -81,7 +81,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "PALADIN", title = "Retribution Paladin", co
         { id = 280210, slot = "CHEST", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 279486, slot = "CHEST", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Ancient of Decay" },
         { id = 278236, slot = "CHEST", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Ancient of Decay" },
-        { id = 278608, slot = "CHEST", rank = 3, kind = "drop", boss = "Raid", note = "New raid item. Its source is not known yet." },
+        { id = 278608, slot = "CHEST", rank = 3, kind = "drop", dungeon = "Barrow Deeps", boss = "Umbrinoth" },
         { id = 278973, slot = "CHEST", rank = 3, kind = "drop", dungeon = "Barrow Deeps", boss = "Umbrinoth" },
         { id = 278956, slot = "CHEST", rank = 3, kind = "drop", dungeon = "Barrow Deeps", boss = "Umbrinoth" },
         { id = 278314, slot = "CHEST", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Elder Minderel" },

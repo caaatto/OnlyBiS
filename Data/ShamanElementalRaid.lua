@@ -138,6 +138,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "SHAMAN", title = "Elemental Shaman", color 
         { id = 10039, slot = "FEET", rank = 3, kind = "craft", text = "Tailoring 205, pattern from Hatecrest Serpent Guard in Feralas", profession = { "Tailoring", 205 }, spell = 12090, recipe = 254686, reagents = { { 4339, 6 }, { 7079, 6 }, { 8343, 3 }, { 4304, 2 } } },
         { id = 275606, slot = "FEET", rank = 3, kind = "craft", rep = { faction = 609, name = "Cenarion Circle", standing = 6 }, text = "Tailoring 295, pattern from Mishta in Silithus", profession = { "Tailoring", 295 }, spell = 1297122, recipe = 275582, reagents = { { 14048, 5 }, { 14343, 1 }, { 7082, 3 }, { 14341, 6 } }, spot = { map = 1451, x = 49.9, y = 36.3, label = "Mishta" } },
         { id = 278976, slot = "FEET", rank = 3, kind = "drop", dungeon = "Barrow Deeps", boss = "Sonya Darkhallow" },
+        { id = 278501, slot = "FEET", rank = 4, kind = "drop", dungeon = "Hyjal Summit", boss = "Elder Minderel" },
         { id = 278495, slot = "NECK", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 278546, slot = "NECK", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Sylvestris Dusksong" },
         { id = 22403, slot = "NECK", rank = 2, kind = "drop", dungeon = "Stratholme: Living", boss = "Cannon Master Willey", spot = { map = 1423, x = 27.7, y = 10.4, label = "Stratholme: Living" } },
