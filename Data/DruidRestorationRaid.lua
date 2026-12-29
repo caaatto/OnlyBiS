@@ -42,6 +42,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "DRUID", title = "Restoration Druid", color 
         { id = 19530, slot = "BACK", rank = 4, faction = "Alliance", kind = "vendor", pvp = true, rep = { faction = 890, name = "Silverwing Sentinels", standing = 6 }, npc = "Illiyana Moonblaze", zone = "Ashenvale", copper = 89991, spot = { map = 1440, x = 61.5, y = 83.9, label = "Illiyana Moonblaze" } },
         { id = 19526, slot = "BACK", rank = 4, faction = "Horde", kind = "vendor", pvp = true, rep = { faction = 889, name = "Warsong Outriders", standing = 6 }, npc = "Kelm Hargunth", zone = "Mor'shan Base Camp", copper = 95347, spot = { map = 1413, x = 46.7, y = 8.4, label = "Kelm Hargunth" } },
         { id = 280974, slot = "CHEST", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
+        { id = 278608, slot = "CHEST", rank = 2, kind = "drop", dungeon = "Barrow Deeps", boss = "Umbrinoth" },
         { id = 278420, slot = "CHEST", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Old Gloomlurker" },
         { id = 278255, slot = "CHEST", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Time-Lost Battalion" },
         { id = 12462, slot = "CHEST", rank = 2, kind = "drop", dungeon = "Sunken Temple", boss = "Avatar of Hakkar", chance = "1.9%", spot = { map = 1435, x = 69.5, y = 53.5, label = "Sunken Temple" } },

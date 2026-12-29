@@ -124,6 +124,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "SHAMAN", title = "Restoration Shaman", colo
         { id = 228176, slot = "RELIC", rank = 4, kind = "vendor", npc = "Pix Xizzix", zone = "Stranglethorn Vale", currency = { 3469, 15 }, note = "Enchanters can also make it for themselves.", spot = { map = 1434, x = 28.4, y = 75.8, label = "Pix Xizzix" } },
         { id = 23199, slot = "RELIC", rank = 4, kind = "drop", boss = "World drop" },
         { id = 272433, slot = "RELIC", rank = 4, kind = "vendor", npc = "Pix Xizzix", zone = "Stranglethorn Vale", currency = { 3469, 50 }, spot = { map = 1434, x = 28.4, y = 75.8, label = "Pix Xizzix" } },
+        { id = 272432, slot = "RELIC", rank = 4, kind = "vendor", npc = "Pix Xizzix", zone = "Stranglethorn Vale", currency = { 3469, 50 }, spot = { map = 1434, x = 28.4, y = 75.8, label = "Pix Xizzix" } },
     },
     enchants = {
         { slot = "HEAD", enchant = 2544, item = 18330, kind = "quest", npc = "Lorekeeper Lydros", dungeon = "Dire Maul: North", quest = { 7484, "Libram of Focus" }, spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: North" } },
