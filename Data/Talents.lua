@@ -116,7 +116,7 @@ HB.TALENT_BUILDS = {
         { label = "PvP", points = { "0535031000100000", "250230013021212200", "0500020000000000" }, calc = "shaman/vgakgd05350310001-2502300130212122-050002_t0/1ABDEhjjPn0BFDCgm2BF1jmSRqm" },
     },
     ["Feral Druid (Bear)"] = {
-        updated = "2026-12-06",
+        updated = "2026-12-31",
         { label = "Raid and Dungeon", points = { "0500220000000000", "50230302123110124011", "0550000000000000" }, calc = "druid/vgakgd050022-50230302123110124011-055_t0/0BEF1AC2BC1DFHjKnprSMttttwz" },
         { label = "PvP", points = { "0532220110000000", "05212000100000000000", "5553300100110000" }, calc = "druid/vgakgd053222011-052120001-555330010011_t5/0BFEDChj1BECdj2BACDEhmn" },
     },
@@ -159,12 +159,14 @@ HB.TALENT_BUILDS = {
         { label = "PvP", points = { "005305201333011331", "30205113020000000", "00000000000000000" }, calc = "priest/vgakgd005305201333011331-3020511302_t0/0CFKjMqNrsssTGv1AccEfgHkk0D" },
     },
     ["Marksmanship Hunter"] = {
-        updated = "2026-12-17",
-        { label = "Raid and Dungeon", points = { "5020000000000000", "0053552501520051", "500000000000000000" }, calc = "hunter/vgakgd502-0053552501520051-5_t0/1CFGhhhkMNhhRs0A1E2A1D0C" },
+        updated = "2026-12-29",
+        { label = "Pet", points = { "5020000000000000", "0053252501523051", "500000000000000000" } },
+        { label = "Pet and Hawk", points = { "5120200500100000", "0053052001523051", "300000000000000000" } },
+        { label = "Lone Wolf", points = { "5000000000000000", "0053352511523051", "500000000000000000" } },
         { label = "PvP", points = { "0000000000000000", "0553050511503151", "500050001000000000" }, calc = "hunter/vgakgd-0553050511503151-500050001_t0/1CFjD2A1hMkPhRshhhqB2Ej" },
     },
     ["Protection Paladin"] = {
-        updated = "2026-11-04",
+        updated = "2026-12-30",
         { label = "Raid", points = { "00000000000000000", "05302102313501531", "50233000201000000" }, calc = "paladin/vgakgd-05302102313501531-50233000201_t0/1BCEfHjjkMnqRSnt2ACDEJm1nnnj" },
         { label = "Shockprot", points = { "05025211220021000", "05302102213101520", "00000000000000000" }, calc = "paladin/vgakgd05025211220021-0530210221310152_t0/0BEFJDgKhqP1BECfHjjkMnqRss" },
         { label = "Retprot", points = { "00000000000000000", "05302102213101000", "52233301201000350" }, calc = "paladin/vgakgd-05302102213101-5223330120100035_t0/2AEDChJmFRbbS1BCEfHjjMknq" },
@@ -173,7 +175,7 @@ HB.TALENT_BUILDS = {
         { label = "PvP", points = { "50325210020021000", "50322130013021500", "00000000000000000" }, calc = "paladin/vgakgd50325210020021-503221300130215_t0/0AEFDgCKqP1ADEcfGccmkmmqRP" },
     },
     ["Protection Warrior"] = {
-        updated = "2026-11-04",
+        updated = "2026-12-30",
         { label = "Raid", points = { "04000000000000000", "050500050000000000", "050530120301021351" }, calc = "warrior/vgakgd04-05050005-050530120301021351_t0/2BEddHgKndddQrssTv1BDH0bbbb2s" },
         { label = "Impale", points = { "35301003002000000", "020000000000000000", "050530120301021351" }, calc = "warrior/vgakgd35301003002-02-050530120301021351_t0/2BEddHgKndddQrssTv0BCeaH1bb0aaM2s" },
         { label = "Fury-prot", points = { "30000000000000000", "050501350122120031", "050230120301000000" }, calc = "warrior/vgakgd3-050501350122120031-050230120301_t0/0A1BDGHkMpQfTNv2BEddgHKn" },
