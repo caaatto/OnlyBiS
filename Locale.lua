@@ -708,3 +708,7 @@ L["Complete sets from the Wowhead guide. The set you pick decides which items co
 L["The choice for Dwarves, their racial brings 1% hit."] = "Die Wahl für Zwerge, ihre Volksfähigkeit bringt 1 % Trefferchance."
 L["Pick the Warblade of Caer Darrow."] = "Wähle die Warblade of Caer Darrow."
 L["The feathers drop from the trolls in the Sunken Temple. Pick the Enamored Water Spirit."] = "Die Federn droppen bei den Trollen im Versunkenen Tempel. Wähle den Enamored Water Spirit."
+L["The choice with Seal of Command."] = "Die Wahl mit Siegel des Befehls."
+L["The choice for more threat while you lack expertise."] = "Die Wahl für mehr Bedrohung, solange dir Waffenkunde fehlt."
+L["The choice for more threat once you have enough expertise."] = "Die Wahl für mehr Bedrohung, sobald du genug Waffenkunde hast."
+L["The choice with Seal of Command. The Elementals Deck starts the quest and can be traded. Only while the Darkmoon Faire is in town."] = "Die Wahl mit Siegel des Befehls. Das Elementals Deck startet die Quest und ist handelbar. Nur solange der Dunkelmond-Jahrmarkt in der Stadt ist."
