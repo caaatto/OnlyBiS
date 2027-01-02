@@ -162,6 +162,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "WARRIOR", title = "Fury Warrior", color = "
         { id = 12929, slot = "NECK", rank = 4, kind = "drop", dungeon = "Upper Blackrock Spire", boss = "Pyroguard Emberseer", spot = { map = 1427, x = 34.8, y = 84, label = "Upper Blackrock Spire" } },
         { id = 22340, slot = "NECK", rank = 4, kind = "drop", dungeon = "Upper Blackrock Spire", boss = "Lord Valthalak", spot = { map = 1427, x = 34.8, y = 84, label = "Upper Blackrock Spire" } },
         { id = 13089, slot = "NECK", rank = 4, kind = "drop", boss = "World drop", spot = { map = 1422, x = 35.4, y = 56.2, label = "" } },
+        { id = 276740, slot = "NECK", rank = 4, kind = "drop", dungeon = "Alcaz Prison", boss = "Katerina the Cleaner", spot = { map = 1445, x = 75.3, y = 14.1, label = "Alcaz Prison" } },
         { id = 280212, slot = "FINGER", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King" },
         { id = 278311, slot = "FINGER", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Anara Chillwind" },
         { id = 278433, slot = "FINGER", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Gharalis the Abyssal" },

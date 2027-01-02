@@ -143,6 +143,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "SHAMAN", title = "Restoration Shaman", colo
         { id = 19288, slot = "TRINKET", rank = 2, kind = "quest", text = "Quest: Darkmoon Beast Deck", bring = { { 19228, 1 } }, note = "The choice for mana regeneration. The Beasts Deck starts the quest and can be traded. Only while the Darkmoon Faire is in town.", chain = { { 7907, "Darkmoon Beast Deck" } } },
         { id = 18371, slot = "TRINKET", rank = 4, kind = "drop", dungeon = "Dire Maul: West", boss = "Magister Kalendris", spot = { map = 1444, x = 59, y = 45, label = "Dire Maul: West" } },
         { id = 11302, slot = "TRINKET", rank = 4, kind = "drop", boss = "World drop" },
+        { id = 272438, slot = "TRINKET", rank = 4, kind = "vendor", npc = "Pix Xizzix", zone = "Stranglethorn Vale", currency = { 3469, 125 }, spot = { map = 1434, x = 28.4, y = 75.8, label = "Pix Xizzix" } },
         { id = 278664, slot = "MAINHAND", rank = 1, kind = "drop", dungeon = "Barrow Deeps", boss = "Khalith the Dreadspinner", note = "Two-hander, takes both hands." },
         { id = 278223, slot = "MAINHAND", rank = 1, kind = "drop", dungeon = "Hyjal Summit", boss = "Elder Minderel" },
         { id = 278551, slot = "MAINHAND", rank = 1, kind = "drop", dungeon = "Onyxia's Lair", boss = "Onyxia" },

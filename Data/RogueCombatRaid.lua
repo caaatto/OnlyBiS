@@ -42,6 +42,7 @@ HB.SPECS[#HB.SPECS + 1] = { class = "ROGUE", title = "Combat Rogue", color = "ff
         { id = 278446, slot = "BACK", rank = 3, kind = "drop", dungeon = "Hyjal Summit", boss = "Council of Thorns" },
         { id = 284866, slot = "BACK", rank = 4, kind = "drop", boss = "Arash-ethis", zone = "Feralas", chance = "27%", spot = { map = 1444, x = 46.2, y = 25.4, label = "Arash-ethis" } },
         { id = 10267, slot = "BACK", rank = 4, kind = "drop", boss = "World drop", note = "Only with the suffix of the Tiger, from level 50 up." },
+        { id = 22269, slot = "BACK", rank = 4, kind = "drop", dungeon = "Upper Blackrock Spire", boss = "General Drakkisath", spot = { map = 1427, x = 34.8, y = 84, label = "Upper Blackrock Spire" } },
         { id = 278935, slot = "CHEST", rank = 1, kind = "drop", dungeon = "Barrow Deeps", boss = "Khalith the Dreadspinner" },
         { id = 280879, slot = "CHEST", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "The Wild King", note = "Tier 1 set piece. Trade in the Corrupted token that drops from this boss." },
         { id = 278509, slot = "CHEST", rank = 2, kind = "drop", dungeon = "Hyjal Summit", boss = "Bandalar" },
